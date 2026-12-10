@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>管理員後台｜暖冬手作坊 · 2026 創意慈善展賣會</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS, Lucide Icons & Pinned Supabase JS SDK -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              950: '#0B1813',
+              900: '#12261F',
+              800: '#1A362C',
+              700: '#244A3D',
+              600: '#2F604F',
+            },
+            ivory: {
+              50: '#FFFDF9',
+              100: '#FAF6EF',
+              200: '#F2EAE0',
+              300: '#E6DACA',
+            },
+            gold: {
+              300: '#E8D2A3',
+              400: '#D4B475',
+              500: '#C5A059',
+              600: '#A07C36',
+            },
+            berry: {
+              600: '#A33030',
+              700: '#892424',
+            },
+            ink: {
+              900: '#1D2320',
+              600: '#4F5A54',
+              400: '#7B857F',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            atelier: '0 26px 64px -24px rgba(11, 24, 19, 0.28)',
+            card: '0 14px 36px -14px rgba(18, 38, 31, 0.13)',
+            gold: '0 16px 40px -14px rgba(197, 160, 89, 0.42)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: light; }
+    body {
+      background-color: #FAF6EF;
+      color: #1D2320;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .atelier-grain {
+      background-image: radial-gradient(rgba(197, 160, 89, 0.09) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212, 180, 117, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(163, 48, 48, 0.16) 0%, transparent 42%),
+        linear-gradient(155deg, #0B1813 0%, #142B22 50%, #1D3B30 100%);
+    }
+    .wax-tile-cream {
+      background: linear-gradient(145deg, #FFF8E3 0%, #F2DFB4 58%, #E0C284 100%);
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      color: #6B4E1B;
+    }
+    .wax-tile-herbal {
+      background: linear-gradient(145deg, #E8F2E6 0%, #BBD5B8 58%, #93B890 100%);
+      border: 1px solid rgba(98, 148, 110, 0.55);
+      color: #1D4231;
+    }
+    .wax-tile-goldfoil {
+      background: linear-gradient(145deg, #FFF5D0 0%, #E7C36A 55%, #C69334 100%);
+      border: 1px solid rgba(232, 210, 163, 0.85);
+      color: #4A3009;
+    }
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-break-avoid { break-inside: avoid; }
+      .print-flat { box-shadow: none !important; border-color: #CCCCCC !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col atelier-grain">
+
+  <!-- ================= HEADER ================= -->
+  <header class="hero-bg text-ivory-50 border-b border-gold-400/20 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.2em] text-gold-300">Warm Winter Atelier · Admin</div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold text-ivory-50">暖冬手作坊 · 雲端預約管理後台</h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span id="realtime-pill" class="hidden px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-xs font-medium inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>即時同步中</span>
+        </span>
+        <span id="admin-user-pill" class="hidden px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-ivory-100 text-xs font-medium"></span>
+        <a href="./index.html"
+          class="px-3.5 py-2 rounded-full border border-white/20 text-ivory-100 text-xs font-medium hover:border-gold-400 hover:text-gold-300 transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>返回前台</span>
+        </a>
+        <button type="button" id="signout-btn"
+          class="hidden px-3.5 py-2 rounded-full bg-berry-700/80 hover:bg-berry-700 text-ivory-50 text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>登出</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- LOADING VIEW -->
+    <section id="view-loading" class="max-w-md mx-auto py-20 text-center space-y-3">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-pine-900 text-gold-300 flex items-center justify-center shadow-card">
+        <i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>
+      </div>
+      <p class="font-serif text-lg font-bold text-pine-900">正在檢查管理員登入狀態…</p>
+      <p class="text-xs text-ink-400">連線至 Supabase 雲端資料庫</p>
+    </section>
+
+    <!-- AUTH VIEW -->
+    <section id="view-auth" class="hidden max-w-md mx-auto py-8">
+      <div class="rounded-3xl bg-ivory-50 border border-ivory-300 shadow-atelier overflow-hidden">
+        <div class="bg-pine-900 text-ivory-50 px-6 py-5">
+          <div class="text-[11px] uppercase tracking-[0.2em] text-gold-300">Admin Authentication</div>
+          <h2 class="font-serif text-2xl font-bold mt-1">管理員登入</h2>
+          <p class="text-xs text-ivory-200/75 mt-1">僅限資料庫白名單內且已驗證的組員信箱讀取預約資料。</p>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-2 gap-1.5 rounded-full bg-ivory-200 p-1">
+            <button type="button" id="auth-mode-login"
+              class="py-2 rounded-full text-xs font-bold bg-pine-900 text-ivory-50 transition-all">
+              密碼登入
+            </button>
+            <button type="button" id="auth-mode-signup"
+              class="py-2 rounded-full text-xs font-bold text-ink-600 hover:text-pine-900 transition-all">
+              首次註冊 / 設密碼
+            </button>
+          </div>
+
+          <form id="auth-form" class="space-y-4">
+            <div>
+              <label for="auth-email" class="block text-xs font-semibold text-pine-900 mb-1.5">管理員信箱</label>
+              <input id="auth-email" type="email" required autocomplete="email" placeholder="keller2052@gmail.com"
+                class="w-full rounded-xl border border-ivory-300 bg-white px-3.5 py-2.5 text-sm text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+
+            <div>
+              <label for="auth-password" class="block text-xs font-semibold text-pine-900 mb-1.5">密碼</label>
+              <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="請輸入密碼（至少 6 碼）"
+                class="w-full rounded-xl border border-ivory-300 bg-white px-3.5 py-2.5 text-sm text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+
+            <div id="auth-message" class="hidden rounded-2xl px-4 py-3 text-xs leading-relaxed"></div>
+
+            <button type="submit" id="auth-submit-btn"
+              class="w-full py-3 rounded-full bg-gradient-to-r from-pine-900 to-pine-700 text-ivory-50 font-semibold text-sm shadow-card hover:brightness-110 transition-all">
+              登入後台
+            </button>
+          </form>
+
+          <!-- Collapsible 10-second setup tip -->
+          <details class="rounded-2xl bg-ivory-100 border border-ivory-300 p-3.5 text-xs text-ink-600">
+            <summary class="font-semibold text-pine-900 cursor-pointer select-none">首次開通密碼最快方式（10 秒免收驗證信）</summary>
+            <ol class="mt-2.5 space-y-1.5 list-decimal list-inside leading-relaxed">
+              <li>開啟 <a href="https://supabase.com/dashboard/project/fqvrgooyscejjaijwblt/auth/users" target="_blank" rel="noopener noreferrer" class="underline font-medium text-pine-900">Supabase Users 後台</a>。</li>
+              <li>點擊右上角 <strong>Add user → Create new user</strong>。</li>
+              <li>輸入白名單信箱（如 <code class="px-1 py-0.5 rounded bg-white border border-ivory-300">keller2052@gmail.com</code>）與自訂密碼，保持勾選 <strong>Auto Confirm User</strong> 後送出。</li>
+              <li>回到本頁直接輸入信箱與密碼登入即可！</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNAUTHORIZED VIEW -->
+    <section id="view-unauthorized" class="hidden max-w-md mx-auto py-12">
+      <div class="rounded-3xl bg-ivory-50 border border-berry-600/30 shadow-atelier p-7 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-berry-600/10 text-berry-700 flex items-center justify-center">
+          <i data-lucide="shield-alert" class="w-7 h-7"></i>
+        </div>
+        <h2 class="font-serif text-xl font-bold text-pine-900">此帳號不在管理員白名單中</h2>
+        <p class="text-xs text-ink-600 leading-relaxed">
+          目前登入信箱 <strong id="unauth-email" class="text-pine-900"></strong> 沒有讀取預約訂單的權限，或尚未完成信箱驗證。
+          請改用白名單管理員帳號登入，或在 Supabase 中將此信箱加入 <code class="px-1 py-0.5 rounded bg-ivory-200">private.admin_emails</code>。
+        </p>
+        <button type="button" id="unauth-signout-btn"
+          class="w-full py-2.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors">
+          登出並切換帳號
+        </button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="hidden space-y-6">
+
+      <!-- Top Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-pine-900">預約總覽與備料看板</h2>
+          <p id="last-updated-text" class="text-xs text-ink-400 mt-0.5">載入中…</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="refresh-btn"
+            class="px-4 py-2 rounded-full bg-white border border-ivory-300 text-pine-900 text-xs font-semibold hover:border-pine-900 transition-colors inline-flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>重新整理</span>
+          </button>
+          <button type="button" id="export-csv-btn"
+            class="px-4 py-2 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors inline-flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-gold-300"></i>
+            <span>匯出 CSV</span>
+          </button>
+          <button type="button" id="print-btn"
+            class="px-4 py-2 rounded-full border border-pine-900 text-pine-900 text-xs font-semibold hover:bg-pine-900/5 transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>列印備料清單</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print-break-avoid">
+        <div class="rounded-2xl bg-ivory-50 border border-ivory-300 p-5 shadow-card print-flat">
+          <div class="text-xs font-semibold text-ink-400">有效預約單數</div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="kpi-active-count" class="font-serif text-3xl font-bold text-pine-900">0</span>
+            <span class="text-xs text-ink-400">筆</span>
+          </div>
+          <div id="kpi-status-breakdown" class="mt-2 text-[11px] text-ink-600 leading-relaxed">待備貨 0 · 已打包 0 · 已取貨 0 · 已取消 0</div>
+        </div>
+
+        <div class="rounded-2xl bg-ivory-50 border border-ivory-300 p-5 shadow-card print-flat">
+          <div class="text-xs font-semibold text-ink-400">預計總善款（含未取）</div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpi-total-amount" class="font-serif text-3xl font-bold text-berry-700">0</span>
+            <span class="text-xs text-pine-900 font-semibold">元</span>
+          </div>
+          <div id="kpi-collected-amount" class="mt-2 text-[11px] text-emerald-800 font-medium">已取貨實收：0 元</div>
+        </div>
+
+        <div class="rounded-2xl bg-ivory-50 border border-ivory-300 p-5 shadow-card print-flat">
+          <div class="text-xs font-semibold text-ink-400">防蚊磚總需求</div>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="kpi-brick-qty" class="font-serif text-3xl font-bold text-pine-900">0</span>
+            <span class="text-xs text-ink-400">塊</span>
+          </div>
+          <div id="kpi-brick-pending" class="mt-2 text-[11px] text-ink-600">尚待備貨/打包：0 塊</div>
+        </div>
+
+        <div class="rounded-2xl bg-ivory-50 border border-ivory-300 p-5 shadow-card print-flat">
+          <div class="text-xs font-semibold text-ink-400">手工皂 &amp; 傳國玉璽</div>
+          <div class="mt-2 flex items-baseline gap-4">
+            <div>
+              <span id="kpi-soap-qty" class="font-serif text-2xl font-bold text-pine-900">0</span>
+              <span class="text-xs text-ink-400 ml-0.5">塊皂</span>
+            </div>
+            <div>
+              <span id="kpi-seal-qty" class="font-serif text-2xl font-bold text-gold-600">0</span>
+              <span class="text-xs text-ink-400 ml-0.5">尊玉璽</span>
+            </div>
+          </div>
+          <div id="kpi-soap-seal-pending" class="mt-2 text-[11px] text-ink-600">尚待備貨：0 皂 · 0 玉璽</div>
+        </div>
+      </div>
+
+      <!-- 26-Letter Production Tally -->
+      <div class="rounded-3xl bg-ivory-50 border border-ivory-300 p-5 sm:p-6 shadow-card print-flat print-break-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-ivory-300">
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-pine-900">26 字母防蚊磚備料統計</h3>
+            <p id="letter-tally-meta" class="text-xs text-ink-600 mt-0.5">統計各英文字母需製作塊數（支援讀取表單拼字與備註）</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <select id="tally-date-filter"
+              class="rounded-full border border-ivory-300 bg-white px-3.5 py-1.5 text-xs font-medium text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+              <option value="all">全部取貨日期</option>
+              <option value="2026-12-14（週一 · 開幕日）">12月14日（週一）</option>
+              <option value="2026-12-15（週二）">12月15日（週二）</option>
+              <option value="2026-12-16（週三）">12月16日（週三）</option>
+              <option value="2026-12-17（週四）">12月17日（週四）</option>
+              <option value="2026-12-18（週五 · 閉幕日）">12月18日（週五）</option>
+            </select>
+            <select id="tally-status-filter"
+              class="rounded-full border border-ivory-300 bg-white px-3.5 py-1.5 text-xs font-medium text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+              <option value="todo">待備貨 + 已打包</option>
+              <option value="active">全部有效單（含已取貨）</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="letter-tally-grid" class="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-[repeat(13,minmax(0,1fr))] gap-2 mt-4"></div>
+      </div>
+
+      <!-- Orders Filter & List -->
+      <div class="rounded-3xl bg-ivory-50 border border-ivory-300 p-5 sm:p-6 shadow-card print-flat space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-ivory-300 no-print">
+          <!-- Status Tabs -->
+          <div id="order-status-tabs" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-status-tab="active" class="status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pine-900 text-ivory-50">全部有效</button>
+            <button type="button" data-status-tab="pending" class="status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900">待備貨</button>
+            <button type="button" data-status-tab="packed" class="status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900">已打包</button>
+            <button type="button" data-status-tab="picked_up" class="status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900">已取貨</button>
+            <button type="button" data-status-tab="cancelled" class="status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900">已取消</button>
+            <button type="button" data-status-tab="all" class="status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900">全部</button>
+          </div>
+
+          <!-- Search + Date Filter -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 sm:flex-initial">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="order-search-input" type="text" placeholder="搜尋編號、班級、姓名、字母或備註…"
+                class="w-full sm:w-64 rounded-full border border-ivory-300 bg-white pl-9 pr-4 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+            <select id="order-date-filter"
+              class="rounded-full border border-ivory-300 bg-white px-3.5 py-1.5 text-xs font-medium text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+              <option value="all">全部取貨日期</option>
+              <option value="2026-12-14（週一 · 開幕日）">12月14日（週一）</option>
+              <option value="2026-12-15（週二）">12月15日（週二）</option>
+              <option value="2026-12-16（週三）">12月16日（週三）</option>
+              <option value="2026-12-17（週四）">12月17日（週四）</option>
+              <option value="2026-12-18（週五 · 閉幕日）">12月18日（週五）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-ink-600">
+          <span id="order-list-summary">顯示 0 筆預約</span>
+          <span class="hidden sm:inline text-ink-400">可點擊狀態按鈕快速核銷，或於備註欄填寫打包位置</span>
+        </div>
+
+        <div id="orders-container" class="space-y-3.5"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-sm w-full p-6 shadow-atelier border border-berry-600/30 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-berry-600/10 text-berry-700 text-xs font-bold">永久刪除確認</span>
+        <button type="button" id="close-delete-modal" class="w-8 h-8 rounded-full hover:bg-ivory-200 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div>
+        <h3 class="font-serif text-lg font-bold text-pine-900">確定要從資料庫永久刪除此訂單？</h3>
+        <p id="delete-modal-desc" class="text-xs text-ink-600 mt-1.5 leading-relaxed"></p>
+      </div>
+      <p class="text-[11px] text-ink-400">建議僅用於清除測試單或重複誤單；若是一般取消，推薦改標記為「已取消」以保留統計紀錄。</p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="cancel-delete-btn"
+          class="py-2.5 rounded-full border border-pine-900/30 text-pine-900 text-xs font-semibold hover:bg-ivory-200 transition-colors">
+          保留紀錄
+        </button>
+        <button type="button" id="confirm-delete-btn"
+          class="py-2.5 rounded-full bg-berry-700 text-ivory-50 text-xs font-bold hover:brightness-110 transition-all">
+          確認永久刪除
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 no-print">
+    <div class="px-5 py-3 rounded-full bg-pine-950 text-ivory-50 text-xs sm:text-sm font-medium shadow-atelier border border-gold-400/35 flex items-center gap-2 whitespace-nowrap">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-300"></i>
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SUPABASE_URL = 'https://fqvrgooyscejjaijwblt.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pkksZxZktWfIsZF3rch_sg_L19_437G';
+
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+      const STATUS_META = {
+        pending:   { label: '待備貨', cls: 'bg-amber-100 text-amber-900 border-amber-300' },
+        packed:    { label: '已打包', cls: 'bg-sky-100 text-sky-900 border-sky-300' },
+        picked_up: { label: '已取貨', cls: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
+        cancelled: { label: '已取消', cls: 'bg-rose-100 text-rose-800 border-rose-200' }
+      };
+
+      const FINISH_META = {
+        cream:    { label: '暖杏', tileCls: 'wax-tile-cream' },
+        herbal:   { label: '草本綠', tileCls: 'wax-tile-herbal' },
+        goldfoil: { label: '金箔感', tileCls: 'wax-tile-goldfoil' }
+      };
+
+      const adminState = {
+        authMode: 'login',
+        session: null,
+        orders: [],
+        statusTab: 'active',
+        dateFilter: 'all',
+        searchQuery: '',
+        tallyDateFilter: 'all',
+        tallyStatusFilter: 'todo',
+        pendingDeleteId: null,
+        realtimeChannel: null,
+        lastSyncAt: null
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatExactChange(amount) {
+        let rem = Math.max(0, Math.round(Number(amount) || 0));
+        if (rem === 0) return '0 元';
+        const denoms = [
+          { val: 100, label: '100元紙幣' },
+          { val: 50, label: '50元紙幣' },
+          { val: 20, label: '20元紙幣' },
+          { val: 10, label: '10元' },
+          { val: 5, label: '5元' }
+        ];
+        const parts = [];
+        for (const d of denoms) {
+          const cnt = Math.floor(rem / d.val);
+          if (cnt > 0) {
+            parts.push(`${cnt}×${d.label}`);
+            rem -= cnt * d.val;
+          }
+        }
+        if (rem > 0) parts.push(`${rem}×1元`);
+        return parts.join(' + ');
+      }
+
+      function formatTime(iso) {
+        if (!iso) return '-';
+        try {
+          return new Intl.DateTimeFormat('zh-HK', {
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date(iso));
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function extractOrderLetters(row) {
+        const direct = String(row.letters || '').toUpperCase().replace(/[^A-Z]/g, '');
+        if (direct) return direct.split('');
+        const notes = String(row.notes || '');
+        const match = notes.match(/自訂字母[：:]\s*([A-Za-z]+)/);
+        if (match && match[1]) return match[1].toUpperCase().split('');
+        return [];
+      }
+
+      function formatOwner(row) {
+        const cls = (row.class_name || '').trim();
+        const nm = (row.name || '').trim();
+        if (cls && nm) return `${cls} · ${nm}`;
+        if (cls) return cls;
+        if (nm) return nm;
+        return '匿名（憑編號自助取貨）';
+      }
+
+      function showView(viewName) {
+        ['loading', 'auth', 'unauthorized', 'dashboard'].forEach(name => {
+          document.getElementById(`view-${name}`).classList.toggle('hidden', name !== viewName);
+        });
+        const isDash = viewName === 'dashboard';
+        document.getElementById('realtime-pill').classList.toggle('hidden', !isDash);
+        document.getElementById('admin-user-pill').classList.toggle('hidden', !isDash);
+        document.getElementById('signout-btn').classList.toggle('hidden', !isDash);
+      }
+
+      function setAuthMessage(text, isError) {
+        const el = document.getElementById('auth-message');
+        if (!text) {
+          el.classList.add('hidden');
+          el.textContent = '';
+          return;
+        }
+        el.textContent = text;
+        el.className = isError
+          ? 'rounded-2xl px-4 py-3 text-xs leading-relaxed bg-rose-50 border border-rose-200 text-rose-800'
+          : 'rounded-2xl px-4 py-3 text-xs leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+      }
+
+      function setAuthMode(mode) {
+        adminState.authMode = mode;
+        const loginBtn = document.getElementById('auth-mode-login');
+        const signupBtn = document.getElementById('auth-mode-signup');
+        const submitBtn = document.getElementById('auth-submit-btn');
+        const pwdInput = document.getElementById('auth-password');
+        setAuthMessage('');
+        if (mode === 'login') {
+          loginBtn.className = 'py-2 rounded-full text-xs font-bold bg-pine-900 text-ivory-50 transition-all';
+          signupBtn.className = 'py-2 rounded-full text-xs font-bold text-ink-600 hover:text-pine-900 transition-all';
+          submitBtn.textContent = '登入後台';
+          pwdInput.setAttribute('autocomplete', 'current-password');
+        } else {
+          signupBtn.className = 'py-2 rounded-full text-xs font-bold bg-pine-900 text-ivory-50 transition-all';
+          loginBtn.className = 'py-2 rounded-full text-xs font-bold text-ink-600 hover:text-pine-900 transition-all';
+          submitBtn.textContent = '註冊管理員帳號並寄出驗證信';
+          pwdInput.setAttribute('autocomplete', 'new-password');
+        }
+      }
+
+      function stopRealtime() {
+        if (adminState.realtimeChannel) {
+          sb.removeChannel(adminState.realtimeChannel);
+          adminState.realtimeChannel = null;
+        }
+      }
+
+      function startRealtime() {
+        stopRealtime();
+        adminState.realtimeChannel = sb
+          .channel('admin-reservations-live')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'reservations' },
+            (payload) => {
+              if (payload.eventType === 'INSERT' && payload.new) {
+                const exists = adminState.orders.some(o => o.id === payload.new.id);
+                if (!exists) {
+                  adminState.orders.unshift(payload.new);
+                  showToast(`收到新預約：${payload.new.code}`);
+                }
+              } else if (payload.eventType === 'UPDATE' && payload.new) {
+                const idx = adminState.orders.findIndex(o => o.id === payload.new.id);
+                if (idx >= 0) adminState.orders[idx] = payload.new;
+                else adminState.orders.unshift(payload.new);
+              } else if (payload.eventType === 'DELETE' && payload.old) {
+                adminState.orders = adminState.orders.filter(o => o.id !== payload.old.id);
+              }
+              adminState.lastSyncAt = new Date();
+              renderDashboard();
+            }
+          )
+          .subscribe();
+      }
+
+      async function fetchOrders() {
+        const refreshIcon = document.querySelector('#refresh-btn svg');
+        if (refreshIcon) refreshIcon.classList.add('animate-spin');
+        const { data, error } = await sb
+          .from('reservations')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+
+        if (error) {
+          showToast('讀取雲端訂單失敗：' + error.message);
+          return;
+        }
+        adminState.orders = Array.isArray(data) ? data : [];
+        adminState.lastSyncAt = new Date();
+        renderDashboard();
+      }
+
+      function renderKpis() {
+        const orders = adminState.orders;
+        const active = orders.filter(o => o.status !== 'cancelled');
+        const pending = orders.filter(o => o.status === 'pending');
+        const packed = orders.filter(o => o.status === 'packed');
+        const pickedUp = orders.filter(o => o.status === 'picked_up');
+        const cancelled = orders.filter(o => o.status === 'cancelled');
+        const todo = orders.filter(o => o.status === 'pending' || o.status === 'packed');
+
+        const sumField = (list, key) => list.reduce((acc, o) => acc + (Number(o[key]) || 0), 0);
+
+        document.getElementById('kpi-active-count').textContent = active.length;
+        document.getElementById('kpi-status-breakdown').textContent =
+          `待備貨 ${pending.length} · 已打包 ${packed.length} · 已取貨 ${pickedUp.length} · 已取消 ${cancelled.length}`;
+
+        document.getElementById('kpi-total-amount').textContent = sumField(active, 'total');
+        document.getElementById('kpi-collected-amount').textContent = `已取貨實收：${sumField(pickedUp, 'total')} 元`;
+
+        document.getElementById('kpi-brick-qty').textContent = sumField(active, 'brick_qty');
+        document.getElementById('kpi-brick-pending').textContent = `尚待備貨/打包：${sumField(todo, 'brick_qty')} 塊`;
+
+        document.getElementById('kpi-soap-qty').textContent = sumField(active, 'soap_qty');
+        document.getElementById('kpi-seal-qty').textContent = sumField(active, 'seal_qty');
+        document.getElementById('kpi-soap-seal-pending').textContent =
+          `尚待備貨：${sumField(todo, 'soap_qty')} 皂 · ${sumField(todo, 'seal_qty')} 玉璽`;
+
+        if (adminState.lastSyncAt) {
+          document.getElementById('last-updated-text').textContent =
+            `最後同步時間：${formatTime(adminState.lastSyncAt.toISOString())}（雲端共 ${orders.length} 筆紀錄）`;
+        }
+      }
+
+      function renderLetterTally() {
+        const counts = {};
+        for (let i = 65; i <= 90; i++) counts[String.fromCharCode(i)] = 0;
+
+        let matchingOrders = adminState.orders.filter(o => {
+          if (adminState.tallyStatusFilter === 'todo') {
+            return o.status === 'pending' || o.status === 'packed';
+          }
+          return o.status !== 'cancelled';
+        });
+
+        if (adminState.tallyDateFilter !== 'all') {
+          matchingOrders = matchingOrders.filter(o => o.pickup_date === adminState.tallyDateFilter);
+        }
+
+        let specifiedLetters = 0;
+        let unspecifiedBricks = 0;
+        let totalBricksInScope = 0;
+
+        for (const row of matchingOrders) {
+          const brickQty = Number(row.brick_qty) || 0;
+          totalBricksInScope += brickQty;
+          const letters = extractOrderLetters(row);
+          for (const ch of letters) {
+            if (counts[ch] !== undefined) {
+              counts[ch]++;
+              specifiedLetters++;
+            }
+          }
+          unspecifiedBricks += Math.max(0, brickQty - letters.length);
+        }
+
+        document.getElementById('letter-tally-meta').textContent =
+          `篩選範圍共 ${matchingOrders.length} 筆・防蚊磚合計 ${totalBricksInScope} 塊（已指定字母 ${specifiedLetters} 個，未指定/現場任選 ${unspecifiedBricks} 塊）`;
+
+        const grid = document.getElementById('letter-tally-grid');
+        grid.innerHTML = Object.keys(counts).map(letter => {
+          const cnt = counts[letter];
+          const activeCls = cnt > 0
+            ? 'bg-pine-900 text-ivory-50 border-pine-900 shadow-sm'
+            : 'bg-white text-ink-400 border-ivory-300 opacity-65';
+          const countCls = cnt > 0 ? 'text-gold-300' : 'text-ink-400';
+          return `
+            <div class="rounded-xl border px-2 py-2 text-center ${activeCls}">
+              <div class="font-serif text-base font-bold leading-none">${letter}</div>
+              <div class="text-[11px] font-mono font-bold mt-1 ${countCls}">×${cnt}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function getFilteredOrders() {
+        const q = adminState.searchQuery.trim().toLowerCase();
+        return adminState.orders.filter(row => {
+          if (adminState.statusTab === 'active' && row.status === 'cancelled') return false;
+          if (adminState.statusTab !== 'active' && adminState.statusTab !== 'all' && row.status !== adminState.statusTab) {
+            return false;
+          }
+          if (adminState.dateFilter !== 'all' && row.pickup_date !== adminState.dateFilter) {
+            return false;
+          }
+          if (!q) return true;
+          const haystack = [
+            row.code,
+            row.class_name,
+            row.name,
+            row.contact,
+            row.letters,
+            row.notes,
+            row.admin_memo,
+            row.pickup_date
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      function renderOrders() {
+        const filtered = getFilteredOrders();
+        document.getElementById('order-list-summary').textContent =
+          `顯示 ${filtered.length} 筆預約（雲端共 ${adminState.orders.length} 筆）`;
+
+        const container = document.getElementById('orders-container');
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="rounded-2xl bg-white border border-ivory-300 py-14 text-center text-ink-400">
+              <p class="font-serif text-lg font-bold text-pine-900">目前沒有符合篩選條件的預約紀錄</p>
+              <p class="text-xs mt-1">可切換上方狀態頁籤或清除搜尋關鍵字。</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(row => {
+          const st = STATUS_META[row.status] || STATUS_META.pending;
+          const fin = FINISH_META[row.tile_finish] || FINISH_META.cream;
+          const letters = extractOrderLetters(row);
+
+          const items = [];
+          if (row.brick_qty > 0) items.push(`防蚊磚 × ${row.brick_qty}`);
+          if (row.soap_qty > 0)  items.push(`手工皂 × ${row.soap_qty}`);
+          if (row.seal_qty > 0)  items.push(`傳國玉璽 × ${row.seal_qty}`);
+
+          const letterHtml = letters.length > 0
+            ? `<div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                <span class="text-[11px] text-ink-400">字母 (${escapeHtml(fin.label)})：</span>
+                ${letters.map(ch => `<span class="w-6 h-6 rounded-md ${fin.tileCls} inline-flex items-center justify-center font-serif text-xs font-bold">${escapeHtml(ch)}</span>`).join('')}
+               </div>`
+            : '';
+
+          const statusBtns = ['pending', 'packed', 'picked_up', 'cancelled'].map(key => {
+            const meta = STATUS_META[key];
+            const isCurrent = row.status === key;
+            const cls = isCurrent
+              ? 'bg-pine-900 text-ivory-50 border-pine-900 cursor-default'
+              : 'bg-white text-pine-900 border-ivory-300 hover:border-pine-900';
+            return `<button type="button" data-action="status" data-id="${row.id}" data-status="${key}" ${isCurrent ? 'disabled' : ''}
+              class="px-3 py-1 rounded-full border text-[11px] font-semibold transition-colors ${cls}">${meta.label}</button>`;
+          }).join('');
+
+          return `
+            <article class="rounded-2xl bg-white border border-ivory-300 p-4 sm:p-5 space-y-3 print-break-avoid print-flat">
+              <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-base font-bold text-pine-900">${escapeHtml(row.code)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${st.cls}">${st.label}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-ivory-200 text-pine-900 text-xs font-medium">${escapeHtml(formatOwner(row))}</span>
+                    ${row.contact ? `<span class="px-2.5 py-0.5 rounded-full bg-ivory-100 border border-ivory-300 text-ink-600 text-[11px]">聯絡：${escapeHtml(row.contact)}</span>` : ''}
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-600">
+                    <span>取貨日期：<strong class="text-pine-900">${escapeHtml(row.pickup_date)}</strong></span>
+                    <span>下單時間：${escapeHtml(formatTime(row.created_at))}</span>
+                  </div>
+
+                  <div class="text-sm font-semibold text-pine-900 pt-0.5">
+                    ${escapeHtml(items.join(' · '))}
+                    ${row.discount > 0 ? `<span class="text-xs font-normal text-emerald-800 ml-1.5">(已折抵 ${row.discount} 元)</span>` : ''}
+                  </div>
+
+                  ${letterHtml}
+
+                  ${row.notes ? `<div class="text-xs text-ink-600 bg-ivory-100 rounded-xl px-3 py-2 mt-1.5">同學備註：${escapeHtml(row.notes)}</div>` : ''}
+                </div>
+
+                <div class="md:text-right shrink-0 space-y-1">
+                  <div class="font-serif text-2xl font-bold text-berry-700">${row.total} <span class="text-xs font-sans text-pine-900">元</span></div>
+                  <div class="text-[11px] text-ink-400">面額：${escapeHtml(formatExactChange(row.total))}</div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-ivory-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] text-ink-400 mr-1">狀態：</span>
+                  ${statusBtns}
+                  <button type="button" data-action="delete" data-id="${row.id}"
+                    class="ml-1 px-3 py-1 rounded-full border border-berry-600/30 text-berry-700 hover:bg-berry-600/10 text-[11px] font-semibold transition-colors">
+                    刪除
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2 flex-1 lg:max-w-sm">
+                  <input type="text" data-memo-input="${row.id}" maxlength="300"
+                    value="${escapeHtml(row.admin_memo || '')}"
+                    placeholder="組員內部備註（如：已裝牛皮紙袋 / 放 2 號箱）"
+                    class="flex-1 rounded-full border border-ivory-300 bg-ivory-50 px-3.5 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+                  <button type="button" data-action="save-memo" data-id="${row.id}"
+                    class="px-3.5 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-[11px] font-semibold hover:bg-pine-800 transition-colors shrink-0">
+                    儲存備註
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderDashboard() {
+        renderKpis();
+        renderLetterTally();
+        renderOrders();
+      }
+
+      async function updateOrderStatus(id, newStatus) {
+        const { data, error } = await sb
+          .from('reservations')
+          .update({ status: newStatus })
+          .eq('id', id)
+          .select()
+          .single();
+
+        if (error) {
+          showToast('更新狀態失敗：' + error.message);
+          return;
+        }
+        const idx = adminState.orders.findIndex(o => o.id === id);
+        if (idx >= 0 && data) adminState.orders[idx] = data;
+        renderDashboard();
+        showToast(`訂單 ${data.code} 已更新為「${(STATUS_META[newStatus] || {}).label || newStatus}」`);
+      }
+
+      async function saveOrderMemo(id, memo) {
+        const cleaned = String(memo || '').trim().slice(0, 300);
+        const { data, error } = await sb
+          .from('reservations')
+          .update({ admin_memo: cleaned })
+          .eq('id', id)
+          .select()
+          .single();
+
+        if (error) {
+          showToast('儲存備註失敗：' + error.message);
+          return;
+        }
+        const idx = adminState.orders.findIndex(o => o.id === id);
+        if (idx >= 0 && data) adminState.orders[idx] = data;
+        renderOrders();
+        showToast(`已儲存 ${data.code} 內部備註`);
+      }
+
+      function openDeleteModal(id) {
+        const row = adminState.orders.find(o => o.id === id);
+        if (!row) return;
+        adminState.pendingDeleteId = id;
+        document.getElementById('delete-modal-desc').textContent =
+          `預約編號 ${row.code}（${formatOwner(row)} · ${row.pickup_date} · ${row.total} 元）`;
+        document.getElementById('delete-modal').classList.remove('hidden');
+      }
+
+      function closeDeleteModal() {
+        adminState.pendingDeleteId = null;
+        document.getElementById('delete-modal').classList.add('hidden');
+      }
+
+      async function confirmDeleteOrder() {
+        const id = adminState.pendingDeleteId;
+        if (!id) return;
+        const btn = document.getElementById('confirm-delete-btn');
+        btn.disabled = true;
+        btn.textContent = '刪除中…';
+
+        const { error } = await sb.from('reservations').delete().eq('id', id);
+        btn.disabled = false;
+        btn.textContent = '確認永久刪除';
+
+        if (error) {
+          showToast('刪除失敗：' + error.message);
+          return;
+        }
+        adminState.orders = adminState.orders.filter(o => o.id !== id);
+        closeDeleteModal();
+        renderDashboard();
+        showToast('已永久刪除該筆紀錄');
+      }
+
+      function exportCsv() {
+        const list = getFilteredOrders();
+        if (list.length === 0) {
+          showToast('目前篩選結果沒有資料可匯出');
+          return;
+        }
+        const header = [
+          '預約編號', '狀態', '建立時間', '預計取貨日期', '班級/身份', '姓名', '聯絡方式',
+          '防蚊磚(塊)', '手工皂(塊)', '傳國玉璽(尊)', '字母拼字', '預覽色調',
+          '原價', '折抵', '應付善款', '同學備註', '管理員備註'
+        ];
+        const safeCell = (val) => {
+          const s = String(val == null ? '' : val).replace(/\r?\n/g, ' ').replace(/"/g, '""');
+          return `"${s}"`;
+        };
+        const rows = list.map(r => [
+          r.code,
+          (STATUS_META[r.status] || {}).label || r.status,
+          r.created_at,
+          r.pickup_date,
+          r.class_name,
+          r.name,
+          r.contact,
+          r.brick_qty,
+          r.soap_qty,
+          r.seal_qty,
+          extractOrderLetters(r).join(''),
+          (FINISH_META[r.tile_finish] || {}).label || r.tile_finish,
+          r.subtotal,
+          r.discount,
+          r.total,
+          r.notes,
+          r.admin_memo
+        ].map(safeCell).join(','));
+
+        const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `2026慈善展賣會_雲端預約清單_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`已匯出 ${list.length} 筆預約至 CSV`);
+      }
+
+      async function evaluateSession(session) {
+        adminState.session = session;
+        if (!session) {
+          stopRealtime();
+          adminState.orders = [];
+          showView('auth');
+          return;
+        }
+
+        const { data: isAdmin, error } = await sb.rpc('check_is_admin');
+        if (error || isAdmin !== true) {
+          stopRealtime();
+          adminState.orders = [];
+          document.getElementById('unauth-email').textContent = session.user ? session.user.email : '';
+          showView('unauthorized');
+          return;
+        }
+
+        document.getElementById('admin-user-pill').textContent = session.user ? session.user.email : '管理員';
+        showView('dashboard');
+        await fetchOrders();
+        startRealtime();
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        if (window.lucide) lucide.createIcons();
+
+        document.getElementById('auth-mode-login').addEventListener('click', () => setAuthMode('login'));
+        document.getElementById('auth-mode-signup').addEventListener('click', () => setAuthMode('signup'));
+
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('auth-email').value.trim();
+          const password = document.getElementById('auth-password').value;
+          const btn = document.getElementById('auth-submit-btn');
+          btn.disabled = true;
+          setAuthMessage('');
+
+          if (adminState.authMode === 'login') {
+            btn.textContent = '登入驗證中…';
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            btn.disabled = false;
+            btn.textContent = '登入後台';
+            if (error) {
+              setAuthMessage('登入失敗：' + error.message, true);
+              return;
+            }
+            await evaluateSession(data.session);
+          } else {
+            btn.textContent = '註冊送出中…';
+            const redirectTo = window.location.origin + window.location.pathname;
+            const { data, error } = await sb.auth.signUp({
+              email,
+              password,
+              options: { emailRedirectTo: redirectTo }
+            });
+            btn.disabled = false;
+            btn.textContent = '註冊管理員帳號並寄出驗證信';
+            if (error) {
+              setAuthMessage('註冊失敗：' + error.message, true);
+              return;
+            }
+            if (data.session) {
+              await evaluateSession(data.session);
+            } else {
+              setAuthMessage('註冊請求已送出！請前往你的信箱點擊驗證連結，完成驗證後再切回「密碼登入」。', false);
+            }
+          }
+        });
+
+        const handleSignOut = async () => {
+          stopRealtime();
+          await sb.auth.signOut();
+          await evaluateSession(null);
+          showToast('已登出管理後台');
+        };
+        document.getElementById('signout-btn').addEventListener('click', handleSignOut);
+        document.getElementById('unauth-signout-btn').addEventListener('click', handleSignOut);
+
+        document.getElementById('refresh-btn').addEventListener('click', fetchOrders);
+        document.getElementById('export-csv-btn').addEventListener('click', exportCsv);
+        document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+        document.getElementById('tally-date-filter').addEventListener('change', (e) => {
+          adminState.tallyDateFilter = e.target.value;
+          renderLetterTally();
+        });
+        document.getElementById('tally-status-filter').addEventListener('change', (e) => {
+          adminState.tallyStatusFilter = e.target.value;
+          renderLetterTally();
+        });
+
+        document.getElementById('order-status-tabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-status-tab]');
+          if (!btn) return;
+          adminState.statusTab = btn.getAttribute('data-status-tab');
+          document.querySelectorAll('#order-status-tabs .status-tab').forEach(el => {
+            const active = el === btn;
+            el.className = active
+              ? 'status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pine-900 text-ivory-50'
+              : 'status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900';
+          });
+          renderOrders();
+        });
+
+        document.getElementById('order-search-input').addEventListener('input', (e) => {
+          adminState.searchQuery = e.target.value;
+          renderOrders();
+        });
+        document.getElementById('order-date-filter').addEventListener('change', (e) => {
+          adminState.dateFilter = e.target.value;
+          renderOrders();
+        });
+
+        document.getElementById('orders-container').addEventListener('click', async (e) => {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = Number(btn.getAttribute('data-id'));
+          if (!id) return;
+
+          if (action === 'status') {
+            const newStatus = btn.getAttribute('data-status');
+            if (newStatus) await updateOrderStatus(id, newStatus);
+          } else if (action === 'save-memo') {
+            const input = document.querySelector(`[data-memo-input="${id}"]`);
+            if (input) await saveOrderMemo(id, input.value);
+          } else if (action === 'delete') {
+            openDeleteModal(id);
+          }
+        });
+
+        document.getElementById('close-delete-modal').addEventListener('click', closeDeleteModal);
+        document.getElementById('cancel-delete-btn').addEventListener('click', closeDeleteModal);
+        document.getElementById('delete-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'delete-modal') closeDeleteModal();
+        });
+        document.getElementById('confirm-delete-btn').addEventListener('click', confirmDeleteOrder);
+
+        const { data: { session } } = await sb.auth.getSession();
+        await evaluateSession(session);
+
+        sb.auth.onAuthStateChange((event, nextSession) => {
+          if (event === 'SIGNED_OUT') {
+            evaluateSession(null);
+          } else if (event === 'SIGNED_IN' && nextSession) {
+            const currUid = adminState.session && adminState.session.user ? adminState.session.user.id : null;
+            if (currUid !== nextSession.user.id) {
+              evaluateSession(nextSession);
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

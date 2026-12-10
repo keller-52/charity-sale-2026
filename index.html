@@ -1296,8 +1296,9 @@
         <p class="text-xs mt-2 text-ivory-200/45">2026 創意慈善展賣會 · 高二級組 × 化學科組｜組員：許凱、陳子昊、陳子琪、洪宇澤、毛浚楊</p>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-3">
         <a href="#top" class="px-4 py-2 rounded-full border border-white/15 text-xs hover:border-gold-400 hover:text-gold-300 transition-colors">回到頂部</a>
+        <a href="./admin.html" class="px-4 py-2 rounded-full border border-white/15 text-xs text-ivory-200/70 hover:border-gold-400 hover:text-gold-300 transition-colors">管理員後台</a>
         <button type="button" id="mascot-easter-egg-btn"
           class="px-4 py-2 rounded-full bg-white/6 border border-gold-400/25 text-xs text-gold-300 hover:bg-gold-400/15 transition-all inline-flex items-center gap-1.5">
           <span>✨ 攤位彩蛋</span>
@@ -1325,7 +1326,7 @@
             <div class="text-[11px] text-ink-400 uppercase tracking-wider">預約編號</div>
             <div id="ticket-code" class="font-mono text-xl font-bold text-pine-900 tracking-wider">CS26-0000</div>
           </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-700/15 text-emerald-800 text-xs font-semibold">已登記成功</span>
+          <span id="ticket-sync-badge" class="px-3 py-1 rounded-full bg-emerald-700/15 text-emerald-800 text-xs font-semibold">已登記成功</span>
         </div>
 
         <div id="ticket-details" class="text-sm space-y-2 text-ink-600 bg-white rounded-2xl p-4 border border-ivory-300"></div>
@@ -1497,10 +1498,12 @@
       'use strict';
 
       // ============================================================
-      // GitHub Pages 部署可選配置（詳見 docs/PROJECT_GUIDE.md）
-      // 1) Formspree 自動寄信通知：填入如 'https://formspree.io/f/xxxxxxxx'
-      // 2) GitHub Issues 預約看板：填入如 'your-username/charity-sale-2026'
+      // GitHub Pages 部署配置（詳見 docs/PROJECT_GUIDE.md）
+      // 1) Supabase 雲端預約後台（匿名僅寫入、管理員白名單可讀取管理）
+      // 2) Formspree / GitHub Issues（可選備用）
       // ============================================================
+      const SUPABASE_URL = 'https://fqvrgooyscejjaijwblt.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pkksZxZktWfIsZF3rch_sg_L19_437G';
       const FORMSPREE_ENDPOINT = '';
       const GITHUB_REPO = '';
 
@@ -1597,6 +1600,89 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reservations));
         } catch (e) { /* ignore sandbox storage restriction */ }
+      }
+
+      function generateCancelToken() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID().replace(/-/g, '');
+        }
+        if (window.crypto && window.crypto.getRandomValues) {
+          const bytes = new Uint8Array(16);
+          window.crypto.getRandomValues(bytes);
+          return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return (Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 32);
+      }
+
+      async function syncReservationToCloud(rec) {
+        if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return { ok: false };
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+        try {
+          const payload = {
+            code: rec.code,
+            class_name: rec.className || '',
+            name: rec.name || '',
+            contact: rec.contact || '',
+            pickup_date: rec.pickupDate,
+            notes: rec.notes || '',
+            letters: rec.letters || '',
+            tile_finish: ['cream', 'herbal', 'goldfoil'].includes(rec.tileFinish) ? rec.tileFinish : 'cream',
+            brick_qty: Number(rec.cart && rec.cart.brick) || 0,
+            soap_qty: Number(rec.cart && rec.cart.soap) || 0,
+            seal_qty: Number(rec.cart && rec.cart.seal) || 0,
+            subtotal: Number(rec.subtotal) || 0,
+            discount: Number(rec.discount) || 0,
+            total: Number(rec.total) || 0,
+            status: 'pending',
+            cancel_token: rec.cancelToken,
+            client_created_at: rec.createdAt
+          };
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/reservations`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          });
+          if (res.ok) return { ok: true };
+          if (res.status === 409) return { ok: false, duplicate: true };
+          return { ok: false };
+        } catch (err) {
+          return { ok: false };
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      async function cancelReservationInCloud(code, cancelToken) {
+        if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !code || !cancelToken) return false;
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/cancel_reservation_by_token`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              p_code: code,
+              p_cancel_token: cancelToken
+            }),
+            signal: controller ? controller.signal : undefined
+          });
+          if (!res.ok) return false;
+          const result = await res.json();
+          return result === true;
+        } catch (err) {
+          return false;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
       }
 
       let toastTimer = null;
@@ -2043,6 +2129,20 @@
           <div class="text-xs text-pine-800 bg-ivory-100 rounded-xl px-3 py-2">${escapeHtml(formatExactChange(rec.total))}</div>
         `;
 
+        const syncBadge = document.getElementById('ticket-sync-badge');
+        if (syncBadge) {
+          if (rec.cloudSynced === true) {
+            syncBadge.textContent = '已同步雲端';
+            syncBadge.className = 'px-3 py-1 rounded-full bg-emerald-700/15 text-emerald-800 text-xs font-semibold';
+          } else if (rec.cloudSynced === false) {
+            syncBadge.textContent = '僅存本機';
+            syncBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold';
+          } else {
+            syncBadge.textContent = '已登記成功';
+            syncBadge.className = 'px-3 py-1 rounded-full bg-emerald-700/15 text-emerald-800 text-xs font-semibold';
+          }
+        }
+
         const ghBtn = document.getElementById('github-issue-btn');
         if (GITHUB_REPO) ghBtn.classList.remove('hidden');
         else ghBtn.classList.add('hidden');
@@ -2070,18 +2170,26 @@
           if (rec.cart.brick > 0) items.push(`防蚊磚 × ${rec.cart.brick}`);
           if (rec.cart.soap > 0)  items.push(`手工皂 × ${rec.cart.soap}`);
           if (rec.cart.seal > 0)  items.push(`傳國玉璽 × ${rec.cart.seal}`);
+          const syncPill = rec.cloudSynced === true
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-700/15 text-emerald-800 text-[11px] font-semibold">已同步雲端</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">僅存本機</span>`;
+          const retryBtn = rec.cloudSynced === true
+            ? ''
+            : `<button type="button" data-retry-history="${idx}" class="px-3.5 py-1.5 rounded-full border border-emerald-700/40 text-emerald-800 hover:bg-emerald-700/10 text-xs font-semibold transition-colors">補傳雲端</button>`;
           return `
             <div class="rounded-2xl bg-ivory-100 border border-ivory-300 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono font-bold text-pine-900">${escapeHtml(rec.code)}</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-pine-900/10 text-pine-900 text-xs font-medium">${escapeHtml(formatOwner(rec))}</span>
+                  ${syncPill}
                   <span class="text-xs text-ink-400">${escapeHtml(rec.pickupDate)}</span>
                 </div>
                 <div class="text-sm font-medium text-pine-900">${items.join(' · ')} — <span class="text-berry-700 font-bold">${rec.total} 元</span></div>
                 ${rec.notes ? `<div class="text-xs text-ink-600">備註：${escapeHtml(rec.notes)}</div>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
+                ${retryBtn}
                 <button type="button" data-view-history="${idx}" class="px-3.5 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors">查看憑證</button>
                 <button type="button" data-copy-history="${idx}" class="px-3.5 py-1.5 rounded-full border border-pine-900/30 text-pine-900 text-xs font-semibold hover:bg-pine-900/5 transition-colors">複製</button>
                 <button type="button" data-del-history="${idx}" class="px-3.5 py-1.5 rounded-full border border-berry-600/30 text-berry-700 hover:bg-berry-600/10 text-xs font-semibold transition-colors">取消預約</button>
@@ -2090,6 +2198,27 @@
           `;
         }).join('');
 
+        container.querySelectorAll('[data-retry-history]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const rec = state.reservations[Number(btn.getAttribute('data-retry-history'))];
+            if (!rec) return;
+            btn.disabled = true;
+            btn.textContent = '同步中…';
+            if (!rec.cancelToken) rec.cancelToken = generateCancelToken();
+            if (!rec.createdAt) rec.createdAt = new Date().toISOString();
+            const res = await syncReservationToCloud(rec);
+            if (res.ok) {
+              rec.cloudSynced = true;
+              saveReservations();
+              renderHistory();
+              showToast(`編號 ${rec.code} 已補傳至雲端！`);
+            } else {
+              btn.disabled = false;
+              btn.textContent = '補傳雲端';
+              showToast('補傳雲端失敗，請稍後再試');
+            }
+          });
+        });
         container.querySelectorAll('[data-view-history]').forEach(btn => {
           btn.addEventListener('click', () => {
             const rec = state.reservations[Number(btn.getAttribute('data-view-history'))];
@@ -2343,6 +2472,8 @@
 
           state.pendingOrder = {
             className, name, pickupDate, contact, notes,
+            letters: state.letters.join(''),
+            tileFinish: state.tileFinish,
             cart: { ...state.cart },
             subtotal: totals.subtotal, discount: totals.discount, total: totals.total
           };
@@ -2378,17 +2509,33 @@
         document.getElementById('final-confirm-order-btn').addEventListener('click', async () => {
           if (!state.pendingOrder) return;
           const btn = document.getElementById('final-confirm-order-btn');
+          const origBtnText = btn.textContent;
           btn.disabled = true;
+          btn.textContent = '同步登記中…';
           const draft = state.pendingOrder;
           state.pendingOrder = null;
-          document.getElementById('confirm-order-modal').classList.add('hidden');
 
-          const code = 'CS26-' + Math.floor(1000 + Math.random() * 9000);
-          const record = {
+          const cancelToken = generateCancelToken();
+          const createdAt = new Date().toISOString();
+          let code = 'CS26-' + Math.floor(1000 + Math.random() * 9000);
+          let record = {
             code,
             ...draft,
-            createdAt: new Date().toISOString()
+            cancelToken,
+            cloudSynced: false,
+            createdAt
           };
+
+          let syncRes = { ok: false };
+          for (let attempt = 0; attempt < 3; attempt++) {
+            syncRes = await syncReservationToCloud(record);
+            if (syncRes.ok || !syncRes.duplicate) break;
+            code = 'CS26-' + Math.floor(1000 + Math.random() * 9000);
+            record.code = code;
+          }
+          record.cloudSynced = Boolean(syncRes.ok);
+
+          document.getElementById('confirm-order-modal').classList.add('hidden');
 
           state.reservations.unshift(record);
           saveReservations();
@@ -2405,9 +2552,12 @@
           }
 
           btn.disabled = false;
+          btn.textContent = origBtnText;
           openTicketModal(record);
           launchConfetti();
-          showToast(`預約成功！請記下自助取貨編號 ${code}`);
+          showToast(record.cloudSynced
+            ? `預約成功！已同步雲端，取貨編號 ${code}`
+            : `預約成功！憑證已儲存在本機，編號 ${code}`);
         });
 
         // Ticket modal cancel button + Cancel Confirmation modal controls
@@ -2423,12 +2573,25 @@
         document.getElementById('cancel-confirm-modal').addEventListener('click', (e) => {
           if (e.target.id === 'cancel-confirm-modal') closeCancelConfirm();
         });
-        document.getElementById('confirm-cancel-reservation-btn').addEventListener('click', () => {
+        document.getElementById('confirm-cancel-reservation-btn').addEventListener('click', async () => {
           const code = state.pendingCancelCode;
           if (!code) return;
+          const btn = document.getElementById('confirm-cancel-reservation-btn');
+          const origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = '取消同步中…';
+
+          const target = state.reservations.find(r => r.code === code);
+          let cloudCancelled = false;
+          if (target && target.cancelToken) {
+            cloudCancelled = await cancelReservationInCloud(code, target.cancelToken);
+          }
+
           state.reservations = state.reservations.filter(r => r.code !== code);
           saveReservations();
           renderHistory();
+          btn.disabled = false;
+          btn.textContent = origText;
           closeCancelConfirm();
           if (state.activeTicket && state.activeTicket.code === code) {
             state.activeTicket = null;
@@ -2436,7 +2599,9 @@
             document.getElementById('confirm-order-modal').classList.add('hidden');
             document.getElementById('cancel-confirm-modal').classList.add('hidden');
           }
-          showToast(`已取消預約編號 ${code}`);
+          showToast(cloudCancelled
+            ? `已同步雲端取消預約編號 ${code}`
+            : `已取消本機預約編號 ${code}`);
         });
 
         // Ticket modal actions

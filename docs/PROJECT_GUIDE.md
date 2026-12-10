@@ -87,3 +87,23 @@
    | ![首頁主視覺](./docs/screenshots/hero-desktop.png) | ![預約工坊](./docs/screenshots/studio-reserve.png) |
    ```
 3. 儲存 Commit 後，回到儲存庫首頁即可看到高清網站預覽圖！
+
+---
+
+## 四、已啟用的 Supabase 雲端預約後台（`admin.html`）
+
+本專案已接入 **Supabase Postgres + Auth + Realtime**，提供免登入預約同步與獨立後台管理頁面（`admin.html`）：
+
+### 1. 資料流與隱私保護（RLS 隔離）
+- **前台匿名寫入**：同學在 `index.html` 點擊「確認無誤，正式預約」時，前端透過 Publishable Key 呼叫 `POST /rest/v1/reservations`（搭配 `Prefer: return=minimal`）自動寫入雲端，同時產生一組 128-bit 隨機 `cancel_token` 保存在本機 `localStorage`；若在同裝置點擊「取消預約」，會透過 `cancel_reservation_by_token(p_code, p_cancel_token)` RPC 安全核對並將雲端訂單標記為 `cancelled`。
+- **防窺探保護**：資料庫對 `public.reservations` 啟用了 **Row Level Security (RLS)** 並撤銷 `anon` 的 `SELECT / UPDATE / DELETE` 權限。任何未經授權的訪客都無法讀取或竄改他人預約內容。
+- **管理員白名單**：僅當登入帳號的信箱位於 `private.admin_emails` 內且已完成信箱驗證（`email_confirmed_at IS NOT NULL`）時，才能透過 `admin.html` 讀取、核銷狀態、填寫內部備註、匯出 CSV 或刪除測試紀錄。
+
+### 2. 如何新增其他組員為管理員？
+1. 讓組員在 Supabase Dashboard → **Authentication → Users** 建立帳號（或於 `admin.html` 註冊並驗證信箱）。
+2. 在 Supabase SQL Editor 執行以下指令將組員信箱加入白名單：
+   ```sql
+   insert into private.admin_emails (email)
+   values ('teammate@example.com')
+   on conflict (email) do nothing;
+   ```
