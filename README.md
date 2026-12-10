@@ -46,11 +46,11 @@
 
 ```js
 const SITE_CONFIG = {
-  PRICES: { brick: 5, soap: 20, seal: 30 },
+  PRICES: { brick: 5, soap: 10, seal: 20 },
   BUNDLES: {
     trio:     { brick: 3, soap: 0, seal: 0, bundlePrice: 10, name: '字母三重奏' },
-    duo:      { brick: 3, soap: 1, seal: 0, bundlePrice: 25, name: '暖冬雙享組' },
-    imperial: { brick: 3, soap: 1, seal: 1, bundlePrice: 50, name: '御賜尊享全套' }
+    duo:      { brick: 3, soap: 1, seal: 0, bundlePrice: 15, name: '暖冬雙享組' },
+    imperial: { brick: 3, soap: 1, seal: 1, bundlePrice: 30, name: '御賜尊享全套' }
   }
 };
 ```
