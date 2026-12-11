@@ -107,6 +107,13 @@
       color: #4A3009;
       text-shadow: 0 1px 0 rgba(255,248,220,0.8);
     }
+    .wax-tile-pink {
+      background: linear-gradient(145deg, #FFF0F5 0%, #F7C1D2 58%, #E49AB2 100%);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.9), inset 0 -3px 5px rgba(158,64,96,0.34), 0 6px 14px -4px rgba(11,24,19,0.28);
+      border: 1px solid rgba(235, 160, 185, 0.7);
+      color: #7A2847;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.75);
+    }
 
     .reveal {
       opacity: 0;
@@ -297,12 +304,13 @@
         max-height: 64dvh !important;
       }
       #ticket-modal > div,
-      #mascot-modal > div {
+      #mascot-modal > div,
+      #qa-modal > div {
         max-height: 92dvh !important;
         overflow-y: auto !important;
       }
       #mascot-modal .mascot-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       }
       #mascot-modal img {
         max-height: 120px !important;
@@ -372,7 +380,7 @@
     <div id="mobile-menu" class="hidden lg:hidden bg-pine-950/95 border-t border-gold-400/15 px-6 py-4 space-y-2.5 text-sm text-ivory-100">
       <a href="#story" class="mobile-nav-link block py-1 hover:text-gold-300">研學產故事</a>
       <a href="#products" class="mobile-nav-link block py-1 hover:text-gold-300">手作系列介紹</a>
-      <a href="#gallery" class="mobile-nav-link block py-1 hover:text-gold-300">9 張實拍畫廊</a>
+      <a href="#gallery" class="mobile-nav-link block py-1 hover:text-gold-300">12 張實拍畫廊</a>
       <a href="#pricing" class="mobile-nav-link block py-1 hover:text-gold-300">售價與推薦套餐</a>
       <a href="#reserve" class="mobile-nav-link block py-1 hover:text-gold-300">26 字母訂製與線上預約</a>
       <a href="#charity" class="mobile-nav-link block py-1 hover:text-gold-300">活動須知與常見問題</a>
@@ -395,7 +403,7 @@
             </div>
             <div id="hero-countdown-pill" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-berry-700/80 border border-berry-600 text-ivory-50 text-xs font-medium">
               <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-300"></i>
-              <span id="countdown-text">距離 12/14 開幕倒數中…</span>
+              <span id="countdown-text">距離 12/17（週四）16:40 預約截止倒數中…</span>
             </div>
           </div>
 
@@ -415,9 +423,9 @@
               <div class="text-[11px] uppercase tracking-wider text-gold-300/90">展賣日期</div>
               <div class="text-sm font-semibold text-ivory-50 mt-0.5">12月14日 — 18日</div>
             </div>
-            <div class="rounded-2xl bg-white/6 border border-white/12 px-4 py-3 backdrop-blur-sm">
-              <div class="text-[11px] uppercase tracking-wider text-gold-300/90">展賣方式</div>
-              <div class="text-sm font-semibold text-ivory-50 mt-0.5">線上預約 · 無人展賣</div>
+            <div class="rounded-2xl bg-gold-400/12 border border-gold-400/40 px-4 py-3 backdrop-blur-sm">
+              <div class="text-[11px] uppercase tracking-wider text-gold-300 font-semibold">預約截止</div>
+              <div class="text-sm font-semibold text-ivory-50 mt-0.5">12/17（週四）16:40 前</div>
             </div>
             <div class="rounded-2xl bg-white/6 border border-white/12 px-4 py-3 backdrop-blur-sm">
               <div class="text-[11px] uppercase tracking-wider text-gold-300/90">活動意義</div>
@@ -469,9 +477,9 @@
                 <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-pine-950/75 backdrop-blur text-[10px] font-medium text-gold-300 border border-gold-400/25">實驗室手作實拍</span>
               </div>
 
-              <div class="relative group cursor-pointer" data-lightbox="true" data-lightbox-caption="傳國玉璽防蚊磚 · 立體龍紋限量收藏版">
+              <div class="relative group cursor-pointer" data-lightbox="true" data-lightbox-caption="傳國玉璽防蚊磚 · 鎏金立體盤龍與透明絲帶收藏禮盒">
                 <div class="rounded-2xl overflow-hidden border border-gold-400/35 shadow-atelier aspect-[4/3] bg-pine-800">
-                  <img src="assets/images/jade-seal.jpg" alt="傳國玉璽造型防蚊磚" class="w-full h-full object-cover img-zoom" />
+                  <img src="assets/images/jade-seal-gold.jpg" alt="傳國玉璽造型防蚊磚鎏金禮盒實拍" class="w-full h-full object-cover object-center img-zoom" />
                 </div>
                 <div class="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-pine-950/75 backdrop-blur px-2.5 py-1.5 flex items-center justify-between">
                   <span class="text-[11px] font-serif text-gold-300 font-semibold">傳國玉璽限定</span>
@@ -487,8 +495,8 @@
               <i data-lucide="gift" class="w-5 h-5"></i>
             </div>
             <div>
-              <div class="text-xs font-bold text-berry-700">防蚊磚限時優惠 · 買二送一</div>
-              <div class="text-[11px] text-ink-600">單買 <span data-price-bind="brick">5</span> 元/塊 · 套餐最高立省 <span data-price-bind="imperial-save">15</span> 元</div>
+              <div class="text-xs font-bold text-berry-700">防蚊磚買二送一 · 再享隨機聖誕贈品</div>
+              <div class="text-[11px] text-ink-600">單買 <span data-price-bind="brick">5</span> 元/塊 · 套餐最高立省 <span data-price-bind="imperial-save">15</span> 元 · 隨單附小贈品</div>
             </div>
           </div>
         </div>
@@ -508,14 +516,14 @@
                 <img src="assets/images/craft-herbal.jpg" alt="草本防蚊磚製作實拍" class="w-full aspect-[4/3] object-cover img-zoom" />
               </div>
               <div class="group cursor-pointer rounded-3xl overflow-hidden shadow-card border border-ivory-300 bg-white"
-                   data-lightbox="true" data-lightbox-caption="VIP 專屬字母防蚊磚實拍">
-                <img src="assets/images/letters-vip.jpg" alt="VIP 字母防蚊磚實拍" class="w-full aspect-[4/3] object-cover img-zoom" />
+                   data-lightbox="true" data-lightbox-caption="櫻花粉字母防蚊磚（W J Z）與聖誕雪花、雪人、手套造型吊墜實拍">
+                <img src="assets/images/letters-pink-set.jpg" alt="櫻花粉字母防蚊磚與聖誕吊墜實拍" class="w-full aspect-[4/3] object-cover img-zoom" />
               </div>
             </div>
             <div class="pt-6 space-y-4">
               <div class="group cursor-pointer rounded-3xl overflow-hidden shadow-card border border-ivory-300 bg-white"
-                   data-lightbox="true" data-lightbox-caption="A–Z 26 字母矽膠模具，自由拼出專屬名字與祝福">
-                <img src="assets/images/letter-molds.jpg" alt="26字母矽膠模具" class="w-full aspect-[4/5] object-cover img-zoom" />
+                   data-lightbox="true" data-lightbox-caption="實驗室新鮮脫模批次（含金箔 O 字母）與 C Z J 雪花掛件實拍">
+                <img src="assets/images/workshop-batch-czj.jpg" alt="實驗室新鮮脫模批次與雪花掛件實拍" class="w-full aspect-[4/5] object-cover img-zoom" />
               </div>
               <div class="rounded-2xl bg-pine-900 text-ivory-50 p-4 shadow-card border border-gold-400/20">
                 <div class="font-display text-2xl text-gold-300 font-semibold">100% 手工實作</div>
@@ -595,6 +603,7 @@
                 <div class="flex flex-wrap items-center gap-2.5">
                   <span class="px-3 py-1 rounded-full bg-pine-900 text-gold-300 text-xs font-medium tracking-wider">NO. 01 · 人氣必買</span>
                   <span class="px-3 py-1 rounded-full bg-berry-600/10 text-berry-700 text-xs font-semibold">買二送一 · 3塊只要<span data-price-bind="trio-price">10</span>元</span>
+                  <span class="px-3 py-1 rounded-full bg-gold-500/20 text-pine-900 text-xs font-semibold">✨ 網站預約專享打孔穿線</span>
                 </div>
                 <div>
                   <h3 class="font-serif text-2xl sm:text-3xl font-bold text-pine-900">聖誕字母防蚊磚</h3>
@@ -607,8 +616,8 @@
                     <p class="text-sm text-ink-600 mt-0.5 leading-relaxed">選用香茅與艾草天然原料，自然萃取，不添加多餘化學驅蚊成分，散發溫和草本清香。</p>
                   </div>
                   <div class="pl-4 border-l-2 border-gold-500">
-                    <h4 class="text-sm font-bold text-pine-900">26 字母聖誕氛圍外觀</h4>
-                    <p class="text-sm text-ink-600 mt-0.5 leading-relaxed">支援自由挑選 A–Z 26 個英文字母，貼心附贈聖誕掛繩，可平放書桌亦可懸掛裝飾。</p>
+                    <h4 class="text-sm font-bold text-pine-900">26 字母聖誕外觀 · 網站預約專享打孔穿線</h4>
+                    <p class="text-sm text-ink-600 mt-0.5 leading-relaxed">支援自由挑選 A–Z 26 個英文字母（提供暖杏、櫻花粉雙色等多款色調），搭配霧黑質感禮盒。<strong class="text-pine-900 font-semibold">打孔穿線掛飾服務僅限於本網站提前預約勾選（12/17 週四 16:40 前）</strong>，需<strong class="text-pine-900 font-semibold">滿 2 個字母起</strong>開放（只買 1 個不提供穿線），串數自選（上限依每 3 個字母向上取整，每串至少 2 個字母），提供<strong class="text-pine-900 font-semibold">紅線／藍線</strong>選擇（現場現貨與盲盒款不提供打孔）。</p>
                   </div>
                   <div class="pl-4 border-l-2 border-gold-500">
                     <h4 class="text-sm font-bold text-pine-900">百搭實用場景</h4>
@@ -620,7 +629,7 @@
               <div class="pt-7 mt-7 border-t border-ivory-300 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span class="font-serif text-3xl font-bold text-berry-700">5</span>
-                  <span class="text-sm text-ink-600 ml-1">元 / 塊（附掛繩）</span>
+                  <span class="text-sm text-ink-600 ml-1">元 / 塊（網站預約可免費打孔穿線）</span>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
                   <button type="button" data-quick-add="brick" data-qty="1"
@@ -636,18 +645,18 @@
               </div>
             </div>
 
-            <div class="lg:col-span-6 bg-pine-950/5 p-4 sm:p-6 grid grid-cols-2 gap-3.5 items-stretch">
-              <div class="col-span-2 group cursor-pointer rounded-2xl overflow-hidden aspect-[16/10] bg-white shadow-sm"
-                   data-lightbox="true" data-lightbox-caption="聖誕字母防蚊磚 · 天然香茅與艾草調配脫模過程">
-                <img src="assets/images/craft-herbal.jpg" alt="聖誕字母防蚊磚實拍" class="w-full h-full object-cover img-zoom" />
+            <div class="lg:col-span-6 bg-pine-950/5 p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
+              <div class="sm:row-span-2 group cursor-pointer rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-auto sm:h-full bg-white shadow-sm"
+                   data-lightbox="true" data-lightbox-caption="霧黑禮盒 × 字母流蘇掛飾成品實拍（含雙色掛繩與粉紅絲質流蘇）">
+                <img src="assets/images/box-tassel-open.jpg" alt="霧黑禮盒字母流蘇掛飾實拍" class="w-full h-full object-cover object-center img-zoom" />
               </div>
               <div class="group cursor-pointer rounded-2xl overflow-hidden aspect-[4/3] bg-white shadow-sm"
-                   data-lightbox="true" data-lightbox-caption="SR 訂製字母防蚊磚實拍效果">
-                <img src="assets/images/letters-sr.jpg" alt="SR字母防蚊磚" class="w-full h-full object-cover img-zoom" />
+                   data-lightbox="true" data-lightbox-caption="全新櫻花粉色系字母防蚊磚與聖誕雪花、雪人、手套吊墜實拍">
+                <img src="assets/images/letters-pink-set.jpg" alt="櫻花粉字母防蚊磚與聖誕吊墜實拍" class="w-full h-full object-cover img-zoom" />
               </div>
               <div class="group cursor-pointer rounded-2xl overflow-hidden aspect-[4/3] bg-white shadow-sm"
-                   data-lightbox="true" data-lightbox-caption="VIP 訂製字母防蚊磚實拍效果">
-                <img src="assets/images/letters-vip.jpg" alt="VIP字母防蚊磚" class="w-full h-full object-cover img-zoom" />
+                   data-lightbox="true" data-lightbox-caption="雙色立體字母（Y X Q）搭配金色雪花造型實拍">
+                <img src="assets/images/letters-pink-gold.jpg" alt="雙色立體字母防蚊磚與金色雪花實拍" class="w-full h-full object-cover img-zoom" />
               </div>
             </div>
           </div>
@@ -726,7 +735,7 @@
                 <div class="space-y-3.5 pt-1">
                   <div class="pl-4 border-l-2 border-amber-700/70">
                     <h4 class="text-sm font-bold text-[#4A3214]">立體盤龍玉璽造型</h4>
-                    <p class="text-sm text-[#634C30] mt-0.5 leading-relaxed">手工精細翻模成型，龍紋立體飽滿、色澤溫潤如琥珀美玉。擺放書桌既霸氣獨特又散發淡雅草本香氣，極具收藏與送禮價值。</p>
+                    <p class="text-sm text-[#634C30] mt-0.5 leading-relaxed">手工精細翻模成型，龍紋立體飽滿、色澤呈現溫潤鎏金光澤，附透明絲帶展示禮盒。擺放書桌既霸氣獨特又散發淡雅草本香氣，極具收藏與送禮價值。</p>
                   </div>
                   <div class="pl-4 border-l-2 border-amber-700/70">
                     <h4 class="text-sm font-bold text-[#4A3214]">搭配 A–Z 字母專屬記憶</h4>
@@ -750,8 +759,8 @@
 
             <div class="lg:col-span-6 p-5 sm:p-7 grid grid-cols-2 gap-4 items-center">
               <div class="group cursor-pointer rounded-2xl overflow-hidden border border-gold-500/40 bg-white shadow-md aspect-square"
-                   data-lightbox="true" data-lightbox-caption="傳國玉璽防蚊磚實拍 · 溫潤琥珀色立體龍紋">
-                <img src="assets/images/jade-seal.jpg" alt="傳國玉璽造型防蚊磚實拍" class="w-full h-full object-cover img-zoom" />
+                   data-lightbox="true" data-lightbox-caption="傳國玉璽防蚊磚實拍 · 鎏金光澤立體盤龍與透明絲帶禮盒">
+                <img src="assets/images/jade-seal-gold.jpg" alt="傳國玉璽鎏金盤龍與透明絲帶禮盒實拍" class="w-full h-full object-cover object-center img-zoom" />
               </div>
               <div class="group cursor-pointer rounded-2xl overflow-hidden border border-gold-500/40 bg-white shadow-md aspect-square"
                    data-lightbox="true" data-lightbox-caption="金箔與草本基底手工調配實拍">
@@ -760,6 +769,107 @@
             </div>
           </div>
         </article>
+
+        <!-- Product 4: Mystery Blind Box -->
+        <article class="reveal rounded-[2rem] bg-pine-900 text-ivory-50 border border-gold-400/35 overflow-hidden shadow-atelier">
+          <div class="grid lg:grid-cols-12">
+            <div class="lg:col-span-6 order-2 lg:order-1 p-5 sm:p-8 flex items-center justify-center bg-gradient-to-br from-[#0B1813] via-[#132920] to-[#1A362C] relative overflow-hidden">
+              <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 50% 45%, rgba(212,180,117,0.22), transparent 64%);"></div>
+              <div class="relative z-10 w-full rounded-3xl border border-dashed border-gold-400/50 bg-pine-950/65 backdrop-blur-sm p-6 sm:p-8 text-center space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/35 text-[11px] tracking-[0.2em] uppercase text-gold-300 font-semibold">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Mystery A–Z Blind Box</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-3.5 sm:gap-5 py-2">
+                  <div class="wax-tile-cream w-16 h-16 sm:w-20 sm:h-20 rounded-2xl font-serif font-bold text-3xl flex items-center justify-center -rotate-6 shadow-gold">?</div>
+                  <div class="wax-tile-goldfoil w-20 h-20 sm:w-24 sm:h-24 rounded-2xl font-serif font-bold text-3xl flex items-center justify-center scale-105 shadow-gold">★</div>
+                  <div class="wax-tile-pink w-16 h-16 sm:w-20 sm:h-20 rounded-2xl font-serif font-bold text-3xl flex items-center justify-center rotate-6 shadow-gold">?</div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="font-serif text-lg sm:text-xl font-bold text-ivory-50">隨機 A–Z 驚喜暗號盲袋</div>
+                  <p class="text-xs text-ivory-200/75">每次開箱都是未知幸運字母 · 桌面擺件與香氛好物</p>
+                </div>
+
+                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/8 border border-gold-400/30 text-xs font-semibold text-gold-300">
+                  <span>單抽 <span data-price-bind="blindbox">3</span> 元 / 個</span>
+                  <span class="text-white/30">|</span>
+                  <span class="text-ivory-50">雙抽特惠 <span data-price-bind="blindbox-pair">5</span> 元 / 2 個</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 order-1 lg:order-2 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+              <div class="space-y-5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full bg-gold-400 text-pine-950 text-xs font-bold tracking-wider">NO. 04 · 趣味必抽</span>
+                  <span class="px-3 py-1 rounded-full bg-berry-600/80 text-ivory-50 text-xs font-semibold">2 個只要 <span data-price-bind="blindbox-pair">5</span> 元 · 隨機開箱</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50">神秘盲盒 · 隨機字母防蚊磚</h3>
+                  <p class="font-display italic text-gold-300 text-lg mt-0.5">Mystery Blind Box · Lucky A–Z Edition</p>
+                </div>
+
+                <div class="space-y-3.5 pt-1">
+                  <div class="pl-4 border-l-2 border-gold-400">
+                    <h4 class="text-sm font-bold text-gold-300">未知驚喜 · 隨機 A–Z 幸運字母</h4>
+                    <p class="text-sm text-ivory-200/80 mt-0.5 leading-relaxed">獨立神秘盲袋封裝，每次開箱都是專屬冬日暗號，適合課間抽獎、朋友互贈或收集幸運字母。</p>
+                  </div>
+                  <div class="pl-4 border-l-2 border-gold-400">
+                    <h4 class="text-sm font-bold text-gold-300">天然草本留香 · 百搭小擺件</h4>
+                    <p class="text-sm text-ivory-200/80 mt-0.5 leading-relaxed">同樣採用香茅與艾草天然萃取手工製作，精巧百搭，平放書桌、衣櫃、抽屜或隨身小袋皆散發淡雅清香。</p>
+                  </div>
+                  <div class="pl-4 border-l-2 border-gold-400">
+                    <h4 class="text-sm font-bold text-gold-300">超值銅板價 · 成雙更划算</h4>
+                    <p class="text-sm text-ivory-200/80 mt-0.5 leading-relaxed">單抽只需 <span data-price-bind="blindbox">3</span> 元，一次帶走 2 個只要 <span data-price-bind="blindbox-pair">5</span> 元（剛好只需 5 元硬幣免找零！）。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-7 mt-7 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span class="font-serif text-3xl font-bold text-gold-300" data-price-bind="blindbox">3</span>
+                  <span class="text-sm text-ivory-200/80 ml-1">元 / 個（2 個只要 <span data-price-bind="blindbox-pair">5</span> 元）</span>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                  <button type="button" data-quick-add="blindbox" data-qty="1"
+                    class="px-5 py-2.5 rounded-full border border-gold-400/50 text-gold-300 text-sm font-medium hover:bg-gold-400/15 transition-all">
+                    單抽 1 個（3元）
+                  </button>
+                  <button type="button" data-quick-add="blindbox" data-qty="2"
+                    class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-pine-950 text-sm font-bold hover:brightness-105 transition-all shadow-gold">
+                    雙抽盲盒（2個=<span data-price-bind="blindbox-pair">5</span>元）
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bonus Gift Spotlight Banner (No photo placeholder) -->
+        <div class="reveal rounded-[2rem] bg-gradient-to-r from-[#FDF7EB] via-[#FFFDF9] to-[#F7ECDA] border-2 border-gold-500/55 p-6 sm:p-8 shadow-gold flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-berry-700 text-gold-300 flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="gift" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-berry-600/10 text-berry-700 text-[11px] font-bold tracking-wider uppercase">
+                <i data-lucide="sparkles" class="w-3 h-3"></i>
+                <span>BONUS GIFT · 預約／購買驚喜加贈</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-pine-900">隨單驚喜加贈「隨機聖誕主題小防蚊磚」</h3>
+              <p class="text-sm text-ink-600 leading-relaxed max-w-3xl">
+                為感謝大家對公益展賣的支持，凡完成線上預約或現場選購，將隨單隨機加贈手工澆注的「聖誕主題造型小防蚊磚」（款式與贈送數量依訂單與現場庫存隨機發放、送完即止），把多一份冬日暖意帶回家！
+              </p>
+            </div>
+          </div>
+          <a href="#reserve"
+            class="px-5 py-2.5 rounded-full bg-pine-900 text-gold-300 text-xs sm:text-sm font-semibold hover:bg-pine-800 transition-colors shrink-0 inline-flex items-center gap-1.5">
+            <span>前往預約領好禮</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -771,11 +881,11 @@
         <div>
           <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold-600">03 · Atelier Lookbook</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-2">全系列實拍畫廊</h2>
-          <p class="text-ink-600 text-sm sm:text-base mt-1.5">全部 9 張真實實驗室手作與展示品實拍，點擊任意照片可左右切換全螢幕預覽。</p>
+          <p class="text-ink-600 text-sm sm:text-base mt-1.5">全部 12 張真實實驗室手作、流蘇禮盒與新品實拍，點擊任意照片可左右切換全螢幕預覽。</p>
         </div>
 
         <div id="gallery-filters" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-pine-900 text-ivory-50 transition-all">全部實拍 (9)</button>
+          <button type="button" data-filter="all" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-pine-900 text-ivory-50 transition-all">全部實拍 (12)</button>
           <button type="button" data-filter="soap" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-ivory-50 text-pine-900 border border-ivory-300 hover:border-pine-900 transition-all">聖誕手工皂</button>
           <button type="button" data-filter="brick" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-ivory-50 text-pine-900 border border-ivory-300 hover:border-pine-900 transition-all">字母防蚊磚</button>
           <button type="button" data-filter="seal" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-ivory-50 text-pine-900 border border-ivory-300 hover:border-pine-900 transition-all">傳國玉璽</button>
@@ -792,13 +902,21 @@
           <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/soap-pastel-snowflakes.jpg" alt="多色聖誕手工皂" class="w-full h-full object-cover img-zoom" /></div>
           <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>粉彩手工皂（雪花展示款）</span><span class="text-gold-600">獨立禮盒裝</span></figcaption>
         </figure>
-        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="seal" data-lightbox="true" data-lightbox-caption="傳國玉璽防蚊磚實拍 · 立體盤龍造型限量收藏">
-          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/jade-seal.jpg" alt="傳國玉璽防蚊磚" class="w-full h-full object-cover img-zoom" /></div>
-          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>傳國玉璽防蚊磚</span><span class="text-berry-700 font-semibold">單買 <span data-price-bind="seal">20</span> 元 / 尊</span></figcaption>
+        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="seal" data-lightbox="true" data-lightbox-caption="傳國玉璽防蚊磚實拍 · 鎏金光澤立體盤龍與透明絲帶展示禮盒">
+          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/jade-seal-gold.jpg" alt="傳國玉璽鎏金盤龍與絲帶禮盒" class="w-full h-full object-cover object-center img-zoom" /></div>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>傳國玉璽 · 鎏金盤龍與絲帶盒</span><span class="text-berry-700 font-semibold">單買 <span data-price-bind="seal">20</span> 元 / 尊</span></figcaption>
         </figure>
-        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="brick" data-lightbox="true" data-lightbox-caption="VIP 專屬字母防蚊磚實拍 · 買二送一只要 10 元">
-          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/letters-vip.jpg" alt="VIP 字母防蚊磚" class="w-full h-full object-cover img-zoom" /></div>
-          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>VIP 字母訂製實拍</span><span class="text-berry-700 font-semibold">3 塊 10 元</span></figcaption>
+        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="brick" data-lightbox="true" data-lightbox-caption="全新櫻花粉色系字母防蚊磚（W J Z）搭配聖誕雪人、手套與雪花吊墜實拍">
+          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/letters-pink-set.jpg" alt="櫻花粉字母與聖誕雪人吊墜" class="w-full h-full object-cover img-zoom" /></div>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>櫻花粉字母 &amp; 聖誕雪人吊墜</span><span class="text-berry-700 font-semibold">3 塊 <span data-price-bind="trio-price">10</span> 元</span></figcaption>
+        </figure>
+        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="brick" data-lightbox="true" data-lightbox-caption="雙色立體字母防蚊磚（Y X Q）搭配金色雪花實拍">
+          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/letters-pink-gold.jpg" alt="雙色立體字母與金色雪花" class="w-full h-full object-cover img-zoom" /></div>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>雙色立體字母 &amp; 金色雪花</span><span class="text-gold-600"><span data-price-bind="brick">5</span> 元 / 塊</span></figcaption>
+        </figure>
+        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="brick" data-lightbox="true" data-lightbox-caption="VIP 專屬暖杏字母防蚊磚實拍 · 買二送一只要 10 元">
+          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/letters-vip.jpg" alt="VIP 暖杏字母防蚊磚" class="w-full h-full object-cover img-zoom" /></div>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>VIP 暖杏字母訂製實拍</span><span class="text-berry-700 font-semibold">3 塊 <span data-price-bind="trio-price">10</span> 元</span></figcaption>
         </figure>
         <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="brick" data-lightbox="true" data-lightbox-caption="SR 訂製字母防蚊磚實拍 · 字體立體圓潤飽滿">
           <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/letters-sr.jpg" alt="SR 字母防蚊磚" class="w-full h-full object-cover img-zoom" /></div>
@@ -806,19 +924,23 @@
         </figure>
         <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="brick" data-lightbox="true" data-lightbox-caption="A–Z 26 字母矽膠模具 · 支援任意名字與祝福拼寫">
           <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/letter-molds.jpg" alt="26 字母矽膠模具" class="w-full h-full object-cover img-zoom" /></div>
-          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>A–Z 26 字母模具</span><span class="text-gold-600">自由拼字</span></figcaption>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>A–Z 26 字母矽膠模具</span><span class="text-gold-600">自由拼字</span></figcaption>
         </figure>
-        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="craft" data-lightbox="true" data-lightbox-caption="化學實驗室藍手套手工澆注與金箔調配實拍">
-          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/craft-pouring.jpg" alt="實驗室手工澆注實拍" class="w-full h-full object-cover img-zoom" /></div>
-          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>實驗室手工澆注</span><span class="text-gold-600">研學產實作</span></figcaption>
+        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="craft" data-lightbox="true" data-lightbox-caption="霧黑長禮盒開箱 · 字母掛飾搭配粉紅絲質流蘇與雙色掛繩成品實拍">
+          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/box-tassel-open.jpg" alt="霧黑禮盒粉紅流蘇掛飾" class="w-full h-full object-cover object-[50%_55%] img-zoom" /></div>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>霧黑禮盒 × 粉紅流蘇掛飾</span><span class="text-gold-600">成品開箱</span></figcaption>
         </figure>
-        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="craft" data-lightbox="true" data-lightbox-caption="香茅與艾草草本防蚊磚脫模實拍">
-          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/craft-herbal.jpg" alt="草本防蚊磚脫模實拍" class="w-full h-full object-cover img-zoom" /></div>
-          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>草本防蚊磚脫模</span><span class="text-gold-600">天然萃取</span></figcaption>
+        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="craft" data-lightbox="true" data-lightbox-caption="Merry Christmas 雪人腰封霧黑長禮盒實拍 · 節日限定精緻包裝">
+          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/box-christmas-closed.jpg" alt="聖誕雪人封條霧黑長禮盒" class="w-full h-full object-cover object-center img-zoom" /></div>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>聖誕雪人封條 · 霧黑長禮盒</span><span class="text-gold-600">節日包裝</span></figcaption>
+        </figure>
+        <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="craft" data-lightbox="true" data-lightbox-caption="實驗室新鮮脫模整盤批次（含金箔點綴字母 O）與 C Z J 雪花掛件實拍">
+          <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/workshop-batch-czj.jpg" alt="金箔字母脫模與雪花掛件" class="w-full h-full object-cover object-bottom img-zoom" /></div>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>金箔字母脫模 &amp; 雪花掛件</span><span class="text-gold-600">研學產實作</span></figcaption>
         </figure>
         <figure class="gallery-card group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-300 shadow-sm" data-cat="craft" data-lightbox="true" data-lightbox-caption="牛皮紙聖誕鏤空禮盒實拍 · 雪花、鈴鐺與薑餅人窗花">
           <div class="aspect-[4/3] overflow-hidden"><img src="assets/images/gift-boxes.jpg" alt="牛皮紙聖誕禮盒包裝" class="w-full h-full object-cover img-zoom" /></div>
-          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>聖誕鏤空禮盒包裝</span><span class="text-gold-600">送禮首選</span></figcaption>
+          <figcaption class="px-4 py-3 text-xs font-medium text-pine-900 flex justify-between"><span>牛皮紙聖誕鏤空禮盒</span><span class="text-gold-600">送禮首選</span></figcaption>
         </figure>
       </div>
     </div>
@@ -850,7 +972,7 @@
               <tr class="hover:bg-ivory-200/40 transition-colors">
                 <td class="py-4 px-6 font-semibold text-pine-900">聖誕字母防蚊磚</td>
                 <td class="py-4 px-6"><span class="font-serif text-xl font-bold text-berry-700"><span data-price-bind="brick">5</span> 元</span><span class="text-xs text-ink-600"> / 塊</span></td>
-                <td class="py-4 px-6 text-ink-600">可自選 A–Z 26 字母，附聖誕掛繩 · <strong class="text-berry-700">買二送一（3 塊 <span data-price-bind="trio-price">10</span> 元）</strong></td>
+                <td class="py-4 px-6 text-ink-600">可自選 A–Z 26 字母，網站預約享免費打孔穿線 · <strong class="text-berry-700">買二送一（3 塊 <span data-price-bind="trio-price">10</span> 元）</strong></td>
                 <td class="py-4 px-6 text-right"><button type="button" data-quick-add="brick" data-qty="1" class="px-3.5 py-1.5 rounded-full bg-pine-900/10 text-pine-900 hover:bg-pine-900 hover:text-ivory-50 text-xs font-semibold transition-colors">+ 預訂</button></td>
               </tr>
               <tr class="hover:bg-ivory-200/40 transition-colors">
@@ -864,6 +986,12 @@
                 <td class="py-4 px-6"><span class="font-serif text-xl font-bold text-berry-700"><span data-price-bind="seal">20</span> 元</span><span class="text-xs text-ink-600"> / 尊（單買）</span></td>
                 <td class="py-4 px-6 text-ink-600">立體龍紋玉璽收藏版防蚊磚，大氣獨特，限量供應</td>
                 <td class="py-4 px-6 text-right"><button type="button" data-quick-add="seal" data-qty="1" class="px-3.5 py-1.5 rounded-full bg-pine-900/10 text-pine-900 hover:bg-pine-900 hover:text-ivory-50 text-xs font-semibold transition-colors">+ 預訂</button></td>
+              </tr>
+              <tr class="hover:bg-ivory-200/40 transition-colors">
+                <td class="py-4 px-6 font-semibold text-pine-900">神秘盲盒隨機字母</td>
+                <td class="py-4 px-6"><span class="font-serif text-xl font-bold text-berry-700"><span data-price-bind="blindbox">3</span> 元</span><span class="text-xs text-ink-600"> / 個</span></td>
+                <td class="py-4 px-6 text-ink-600">獨立神秘盲袋隨機 A–Z 字母，適合桌面／衣櫃香薰擺放 · <strong class="text-berry-700">2 個只要 <span data-price-bind="blindbox-pair">5</span> 元（湊整免找零）</strong></td>
+                <td class="py-4 px-6 text-right"><button type="button" data-quick-add="blindbox" data-qty="1" class="px-3.5 py-1.5 rounded-full bg-pine-900/10 text-pine-900 hover:bg-pine-900 hover:text-ivory-50 text-xs font-semibold transition-colors">+ 預訂</button></td>
               </tr>
             </tbody>
           </table>
@@ -924,6 +1052,9 @@
           <p class="text-ivory-200/80 text-sm sm:text-base mt-2 max-w-2xl">
             已為你預載人氣預設套餐，可一鍵切換套餐或微調數量；下方拼出的字母數量將與<strong class="text-gold-300">防蚊磚購買數量即時自動同步</strong>，送出即生成高清 PNG 電子預約憑證。
           </p>
+          <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-berry-700/80 border border-gold-400/45 text-xs sm:text-sm font-semibold text-ivory-50 shadow-sm">
+            <span>⏰ 線上預約截止：2026 年 12 月 17 日（週四）下午 16:40 前</span>
+          </div>
         </div>
 
         <div class="inline-flex rounded-full bg-pine-950/75 p-1.5 border border-gold-400/25 self-start md:self-auto">
@@ -985,7 +1116,7 @@
             <div class="space-y-3.5">
               <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
                 <div class="flex items-center gap-3.5">
-                  <img src="assets/images/letters-vip.jpg" alt="聖誕字母防蚊磚" class="w-14 h-14 rounded-xl object-cover border border-ivory-300 shrink-0" />
+                  <img src="assets/images/letters-pink-set.jpg" alt="聖誕字母防蚊磚" class="w-14 h-14 rounded-xl object-cover border border-ivory-300 shrink-0" />
                   <div>
                     <div class="font-serif font-bold text-pine-900">聖誕字母防蚊磚</div>
                     <div class="text-xs text-ink-600 mt-0.5"><span data-price-bind="brick">5</span> 元 / 塊 · 附掛繩 · <span class="text-berry-700 font-semibold">買二送一 · 與下方字母同步</span></div>
@@ -1017,7 +1148,7 @@
 
               <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#FBF4E6] border border-gold-500/45">
                 <div class="flex items-center gap-3.5">
-                  <img src="assets/images/jade-seal.jpg" alt="傳國玉璽防蚊磚" class="w-14 h-14 rounded-xl object-cover border border-gold-500/40 shrink-0" />
+                  <img src="assets/images/jade-seal-gold.jpg" alt="傳國玉璽防蚊磚" class="w-14 h-14 rounded-xl object-cover border border-gold-500/40 shrink-0" />
                   <div>
                     <div class="font-serif font-bold text-[#4A3214]">傳國玉璽防蚊磚（限量）</div>
                     <div class="text-xs text-[#6E5434] mt-0.5">單買 <span data-price-bind="seal">20</span> 元 / 尊 · 立體盤龍收藏級 · 搭全套立省 <span data-price-bind="imperial-save">15</span> 元</div>
@@ -1029,6 +1160,26 @@
                   <button type="button" data-qty-delta="1" data-item="seal" class="w-8 h-8 rounded-full bg-[#66461C] text-ivory-50 flex items-center justify-center hover:brightness-110 transition-all">+</button>
                 </div>
               </div>
+
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 rounded-2xl bg-pine-900/6 border border-pine-900/20">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-berry-700 to-pine-900 text-gold-300 border border-gold-400/40 flex flex-col items-center justify-center shrink-0 shadow-sm">
+                    <span class="font-serif font-bold text-xl leading-none">?</span>
+                    <i data-lucide="sparkles" class="w-3 h-3 mt-0.5"></i>
+                  </div>
+                  <div>
+                    <div class="font-serif font-bold text-pine-900">神秘盲盒 · 隨機字母防蚊磚</div>
+                    <div class="text-xs text-ink-600 mt-0.5">單抽 <span data-price-bind="blindbox">3</span> 元 / 個 · <span class="text-berry-700 font-semibold">2 個只要 <span data-price-bind="blindbox-pair">5</span> 元</span>（隨機盲袋，不計入下方自訂拼字）</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 ml-auto">
+                  <button type="button" data-qty-delta="-1" data-item="blindbox" class="w-8 h-8 rounded-full border border-pine-900/25 flex items-center justify-center hover:bg-pine-900 hover:text-ivory-50 transition-colors">−</button>
+                  <span id="qty-blindbox" class="w-8 text-center font-semibold text-base">0</span>
+                  <button type="button" data-qty-delta="1" data-item="blindbox" class="w-8 h-8 rounded-full bg-berry-700 text-ivory-50 flex items-center justify-center hover:brightness-110 transition-all">+</button>
+                </div>
+              </div>
+
+              <div id="blindbox-promo-banner" class="hidden rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2"></div>
             </div>
           </div>
 
@@ -1051,9 +1202,10 @@
             <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
               <input id="direct-letter-input" type="text" maxlength="12" placeholder="直接輸入英文字母（輸入即自動同步購買數量）"
                 class="flex-1 min-w-[200px] rounded-xl border border-ivory-300 bg-white px-3.5 py-2 text-xs sm:text-sm uppercase tracking-widest font-semibold text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
-              <div class="flex items-center gap-1.5 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
                 <span class="text-ink-400">預覽色調：</span>
                 <button type="button" data-tile-finish="cream" class="finish-btn px-2.5 py-1 rounded-full border border-pine-900 bg-pine-900 text-ivory-50 font-medium">暖杏</button>
+                <button type="button" data-tile-finish="pink" class="finish-btn px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">櫻花粉</button>
                 <button type="button" data-tile-finish="herbal" class="finish-btn px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">草本綠</button>
                 <button type="button" data-tile-finish="goldfoil" class="finish-btn px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">金箔感</button>
               </div>
@@ -1062,7 +1214,24 @@
             <!-- Live 3D Wax Tile Preview Tray (shows synced tiles + empty slots if brick qty > letters) -->
             <div class="rounded-2xl bg-pine-950 p-5 mb-4 min-h-[104px] flex flex-col items-center justify-center relative overflow-hidden">
               <div id="letter-preview-tray" class="flex flex-wrap items-center justify-center gap-2.5 relative z-10"></div>
-              <div id="letter-sync-tip" class="mt-3 text-[11px] text-gold-300/90"></div>
+              <div id="letter-sync-tip" class="mt-3 text-[11px] text-gold-300/90 text-center"></div>
+            </div>
+
+            <!-- Threading Pre-Order Card (label wraps checkbox header only so inner buttons never toggle it) -->
+            <div id="threading-service-card"
+              class="rounded-2xl border border-gold-500/45 bg-ivory-100 hover:border-pine-900 px-4 py-3 mb-4 transition-all">
+              <label for="opt-threading" class="flex items-start gap-3 cursor-pointer select-none">
+                <input id="opt-threading" type="checkbox"
+                  class="mt-0.5 w-4 h-4 rounded accent-[#12261F] cursor-pointer shrink-0" />
+                <div class="space-y-0.5">
+                  <div class="text-xs sm:text-sm font-bold text-pine-900">✨ 預約限定：免費「打孔穿線」掛飾服務（紅線／藍線可選）</div>
+                  <p id="threading-service-desc" class="text-[11px] text-ink-600 leading-relaxed">
+                    滿 2 個字母起開放預約（12/17 週四 16:40 前，只買 1 個不提供穿線）。串數可自選，上限依每 3 個向上取整（2–3 個限 1 串、4–6 個最多 2 串、7–9 個最多 3 串、10–12 個最多 4 串），每串至少需 2 個字母，可自選紅／藍線（現場與盲盒不打孔）。
+                  </p>
+                  <div id="threading-min-hint" class="hidden text-[11px] font-semibold text-berry-700 pt-0.5"></div>
+                </div>
+              </label>
+              <div id="threading-options-panel" class="hidden mt-3 pt-3 border-t border-gold-500/30 space-y-3"></div>
             </div>
 
             <!-- A-Z Keyboard -->
@@ -1079,6 +1248,10 @@
             <div class="flex items-center gap-2.5 pb-4 border-b border-ivory-300">
               <span class="w-7 h-7 rounded-full bg-pine-900 text-gold-300 text-xs font-bold flex items-center justify-center">3</span>
               <h3 class="font-serif text-lg sm:text-xl font-bold">填寫預約資料</h3>
+            </div>
+
+            <div id="deadline-closed-banner" class="hidden rounded-2xl bg-berry-700 text-ivory-50 px-4 py-3 text-xs font-semibold leading-relaxed shadow-sm">
+              ⏰ 線上客製預約已於 2026 年 12 月 17 日（週四）16:40 截止，目前已關閉線上預約；歡迎直接前往無人展賣現場選購現貨！
             </div>
 
             <div class="rounded-2xl bg-ivory-100 border border-ivory-300 p-4 space-y-2.5 text-sm">
@@ -1105,17 +1278,21 @@
                 </div>
                 <p id="cash-helper-text" class="text-ink-600 mt-1"></p>
               </div>
+
+              <div class="pt-2.5 border-t border-dashed border-ivory-300 text-xs text-pine-900 font-medium">
+                <span>🎁 隨單驚喜加贈：隨機聖誕主題小防蚊磚（款式與數量隨機發放，送完即止）</span>
+              </div>
             </div>
 
             <!-- Only Pickup Date is Required -->
             <div>
-              <label for="res-date" class="block text-xs font-semibold text-pine-900 mb-1.5">預計取貨日期 <span class="text-berry-600">*（唯一必填）</span></label>
+              <label for="res-date" class="block text-xs font-semibold text-pine-900 mb-1.5">預計取貨日期 <span class="text-berry-600">*（請於 12/17 週四 16:40 前提交預約）</span></label>
               <select id="res-date" required class="w-full rounded-xl border-2 border-pine-900/30 bg-white px-3.5 py-2.5 text-sm font-medium text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
                 <option value="2026-12-14（週一 · 開幕日）">12月14日（週一 · 開幕日）</option>
                 <option value="2026-12-15（週二）">12月15日（週二）</option>
                 <option value="2026-12-16（週三）">12月16日（週三）</option>
-                <option value="2026-12-17（週四）">12月17日（週四）</option>
-                <option value="2026-12-18（週五 · 閉幕日）">12月18日（週五 · 閉幕日）</option>
+                <option value="2026-12-17（週四 · 16:40 預約截止）">12月17日（週四 · 16:40 預約截止）</option>
+                <option value="2026-12-18（週五 · 閉幕取貨日）">12月18日（週五 · 閉幕取貨日）</option>
               </select>
             </div>
 
@@ -1149,7 +1326,7 @@
 
             <div>
               <label for="res-letters" class="block text-xs font-semibold text-pine-900 mb-1.5">自訂字母與備註（選填 · 自動同步上方拼字）</label>
-              <textarea id="res-letters" rows="2" maxlength="160" placeholder="例如：自訂字母：VIP｜手工皂希望雪花或其他聖誕造型"
+              <textarea id="res-letters" rows="2" maxlength="160" placeholder="例如：自訂字母：VIP｜打孔穿線分串／線色說明或手工皂造型偏好"
                 class="w-full rounded-xl border border-ivory-300 bg-white px-3.5 py-2.5 text-sm text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500 resize-none"></textarea>
             </div>
 
@@ -1165,13 +1342,13 @@
             </div>
 
             <button type="submit" id="submit-reservation-btn"
-              class="btn-shimmer w-full py-3.5 rounded-full bg-gradient-to-r from-pine-900 to-pine-700 text-ivory-50 font-semibold text-sm sm:text-base shadow-atelier hover:brightness-110 transition-all flex items-center justify-center gap-2">
+              class="btn-shimmer w-full py-3.5 rounded-full bg-gradient-to-r from-pine-900 to-pine-700 text-ivory-50 font-semibold text-sm sm:text-base shadow-atelier hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-55 disabled:cursor-not-allowed">
               <i data-lucide="ticket" class="w-4 h-4 text-gold-300"></i>
-              <span>提交預約（下一步將再次確認）</span>
+              <span id="submit-reservation-label">提交預約（下一步將再次確認）</span>
             </button>
 
             <p class="text-[11px] text-ink-400 text-center leading-relaxed">
-              免線上付款！12/14–18 現場已按編號打包並標示價格，對號自助取貨並投幣即可。
+              免線上付款！請於 12/17（週四）16:40 前完成預約；現場已按編號打包並標示價格，對號自助取貨並投幣即可。
             </p>
           </form>
         </div>
@@ -1219,17 +1396,17 @@
         <div class="rounded-3xl bg-ivory-50 border border-ivory-300 p-6 shadow-sm">
           <div class="text-xs font-bold tracking-widest text-gold-600">STEP 01</div>
           <h3 class="font-serif text-lg font-bold text-pine-900 mt-2">12/14 產品發佈會</h3>
-          <p class="text-xs sm:text-sm text-ink-600 mt-2 leading-relaxed">於 2026 年 12 月 14 日品德與公民課進行各組產品介紹，同步開放線上預約。</p>
+          <p class="text-xs sm:text-sm text-ink-600 mt-2 leading-relaxed">於 2026 年 12 月 14 日品德與公民課進行各組產品介紹，線上預約開放至 12 月 17 日（週四）16:40 截止。</p>
         </div>
         <div class="rounded-3xl bg-ivory-50 border border-ivory-300 p-6 shadow-sm">
           <div class="text-xs font-bold tracking-widest text-gold-600">STEP 02</div>
           <h3 class="font-serif text-lg font-bold text-pine-900 mt-2">無人自主誠實購買</h3>
-          <p class="text-xs sm:text-sm text-ink-600 mt-2 leading-relaxed">12 月 14 日至 18 日舉行無人展賣會，購買者自主取貨或領取預約商品，售完即止。</p>
+          <p class="text-xs sm:text-sm text-ink-600 mt-2 leading-relaxed">12 月 14 日至 18 日舉行無人展賣會，線上客製預約於 12/17（週四）16:40 截止，購買者自主取貨或領取預約商品，售完即止。</p>
         </div>
         <div class="rounded-3xl bg-ivory-50 border border-ivory-300 p-6 shadow-sm">
           <div class="text-xs font-bold tracking-widest text-berry-700">STEP 03 · 交易規則</div>
           <h3 class="font-serif text-lg font-bold text-pine-900 mt-2">「無找零」現金投幣</h3>
-          <p class="text-xs sm:text-sm text-ink-600 mt-2 leading-relaxed">現場不設找零，請自備 <strong class="text-pine-900">5 元硬幣</strong> 或 <strong class="text-pine-900">10、20、50、100 元紙幣</strong> 投入收款箱。</p>
+          <p class="text-xs sm:text-sm text-ink-600 mt-2 leading-relaxed">現場不設找零，請自備 <strong class="text-pine-900">1 元／5 元硬幣</strong> 或 <strong class="text-pine-900">10、20、50、100 元紙幣</strong> 投入收款箱。</p>
         </div>
         <div class="rounded-3xl bg-pine-900 text-ivory-50 border border-gold-400/30 p-6 shadow-card">
           <div class="text-xs font-bold tracking-widest text-gold-300">STEP 04 · 公益愛心</div>
@@ -1259,7 +1436,17 @@
               <i data-lucide="chevron-down" class="w-4 h-4 text-gold-600 transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-600 leading-relaxed">
-              不需要線上付款！提交預約後系統會生成專屬「預約編號」（如 CS26-XXXX）與高清憑證。因展賣會採無人自助形式，我們會提前將你的客製商品貼上對應編號，12 月 14–18 日期間只需到現場按編號自行取貨並投入對應現金即可。
+              不需要線上付款！請於 12 月 17 日（週四）16:40 前完成線上預約，系統會生成專屬「預約編號」（如 CS26-XXXX）與高清憑證。因展賣會採無人自助形式，我們會提前將你的客製商品貼上對應編號，12 月 14–18 日期間只需到現場按編號自行取貨並投入對應現金即可。
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-ivory-50 border border-ivory-300 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-pine-900">
+              <span>想要把字母防蚊磚做成掛飾，「打孔穿線」服務可以現場辦理嗎？</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-gold-600 transition-transform"></i>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-600 leading-relaxed">
+              無法現場辦理喔！因現場採無人自助展賣，「打孔穿線」需由組員於製作階段預先完成。若希望製作成字母掛飾，請於 12 月 17 日（週四）16:40 前在上方工坊選購<strong class="text-pine-900">至少 2 個</strong>字母防蚊磚（只買 1 個不提供穿線）並勾選「打孔穿線」服務：串數可自選（每 3 個字母向上取整，例如 2–3 個 1 串、4–6 個最多 2 串），每串至少需 2 個字母，並提供紅線／藍線選擇（神秘盲盒款為固定造型擺件，不提供打孔）。
             </div>
           </div>
         </div>
@@ -1267,8 +1454,8 @@
         <!-- Team & Packaging Card -->
         <div class="lg:col-span-5 rounded-3xl bg-ivory-50 border border-ivory-300 p-6 sm:p-7 shadow-card space-y-5">
           <div class="group cursor-pointer rounded-2xl overflow-hidden aspect-[16/10] border border-ivory-300"
-               data-lightbox="true" data-lightbox-caption="牛皮紙聖誕鏤空禮盒實拍 · 獨立禮盒滿載節日心意">
-            <img src="assets/images/gift-boxes.jpg" alt="牛皮紙聖誕禮盒" class="w-full h-full object-cover img-zoom" />
+               data-lightbox="true" data-lightbox-caption="聖誕雪人封條霧黑禮盒實拍 · 精緻獨立包裝滿載節日心意">
+            <img src="assets/images/box-christmas-closed.jpg" alt="聖誕雪人封條霧黑禮盒實拍" class="w-full h-full object-cover object-center img-zoom" />
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Our Team · 高二 C 班</div>
@@ -1281,6 +1468,22 @@
             <span class="px-3.5 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-medium">陳子琪</span>
             <span class="px-3.5 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-medium">洪宇澤</span>
             <span class="px-3.5 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-medium">毛浚楊</span>
+          </div>
+
+          <div id="contact-qa-entry" class="pt-4 border-t border-ivory-300 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-pine-900">🔒 免登入 · 專屬私密提問箱</span>
+              <span class="px-2 py-0.5 rounded-full bg-gold-400/20 text-gold-600 text-[10px] font-semibold">一對一保密對話</span>
+            </div>
+            <p class="text-[11px] text-ink-600 leading-relaxed">
+              不方便當面問也沒關係！不需登入任何帳號，對話僅你本人與組員可見。建議使用同一台裝置與瀏覽器回來查看回覆，亦可保存專屬查詢碼跨裝置找回。
+            </p>
+            <button type="button" id="contact-open-qa-btn" data-open-qa-modal="true"
+              class="w-full py-2.5 px-4 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-all inline-flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="message-circle-question" class="w-4 h-4 text-gold-300"></i>
+              <span>開啟私密提問箱</span>
+              <span id="contact-qa-badge" class="hidden px-2 py-0.5 rounded-full bg-gold-400 text-pine-950 text-[10px] font-bold leading-none"></span>
+            </button>
           </div>
         </div>
       </div>
@@ -1298,7 +1501,12 @@
 
       <div class="flex flex-wrap items-center justify-center gap-3">
         <a href="#top" class="px-4 py-2 rounded-full border border-white/15 text-xs hover:border-gold-400 hover:text-gold-300 transition-colors">回到頂部</a>
-        <a href="./admin.html" class="px-4 py-2 rounded-full border border-white/15 text-xs text-ivory-200/70 hover:border-gold-400 hover:text-gold-300 transition-colors">管理員後台</a>
+        <button type="button" id="footer-open-qa-btn" data-open-qa-modal="true"
+          class="px-4 py-2 rounded-full bg-gold-500/20 border border-gold-400/50 text-xs font-semibold text-gold-300 hover:bg-gold-400/30 transition-all inline-flex items-center gap-1.5">
+          <i data-lucide="message-circle-question" class="w-3.5 h-3.5"></i>
+          <span>私密提問箱</span>
+          <span id="footer-qa-badge" class="hidden px-1.5 py-0.5 rounded-full bg-gold-400 text-pine-950 text-[10px] font-bold leading-none"></span>
+        </button>
         <button type="button" id="mascot-easter-egg-btn"
           class="px-4 py-2 rounded-full bg-white/6 border border-gold-400/25 text-xs text-gold-300 hover:bg-gold-400/15 transition-all inline-flex items-center gap-1.5">
           <span>✨ 攤位彩蛋</span>
@@ -1332,7 +1540,7 @@
         <div id="ticket-details" class="text-sm space-y-2 text-ink-600 bg-white rounded-2xl p-4 border border-ivory-300"></div>
 
         <div class="rounded-2xl bg-amber-50 border border-amber-200/80 p-3.5 text-xs text-amber-900 leading-relaxed">
-          <strong>現場自助取貨提示：</strong>我們會依此單提前打包好，並在包裝貼上<strong>「預約編號」與「應付價格」</strong>。12/14–18 直接對號自助取貨並投入對應現金即可！
+          <strong>現場自助取貨提示：</strong>我們會依此單提前打包好，並在包裝貼上<strong>「預約編號」與「應付價格」</strong>，並隨單驚喜加贈隨機聖誕主題小防蚊磚（款式與數量隨機，送完即止）。線上預約於 12/17（週四）16:40 截止，現場 12/14–18 對號自助取貨並投入對應現金即可！
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -1395,15 +1603,15 @@
 
   <!-- ================= PLAYFUL MASCOT EASTER EGG MODAL ================= -->
   <div id="mascot-modal" class="hidden fixed inset-0 z-[65] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-md w-full p-6 shadow-atelier border-2 border-gold-400/50 text-center space-y-4">
+    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-xl w-full p-6 shadow-atelier border-2 border-gold-400/50 text-center space-y-4">
       <div class="flex items-center justify-between">
         <span class="px-3 py-1 rounded-full bg-gold-400/25 text-pine-900 text-xs font-bold">🎉 發現隱藏彩蛋！</span>
         <button type="button" id="close-mascot-modal" class="w-8 h-8 rounded-full hover:bg-ivory-200 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <h3 class="font-serif text-xl font-bold text-pine-900">攤位神秘守護神向你問好</h3>
-      <div class="mascot-grid grid grid-cols-2 gap-3">
+      <h3 class="font-serif text-xl font-bold text-pine-900">攤位神秘守護神與製作組員向你問好</h3>
+      <div class="mascot-grid grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="rounded-2xl bg-white p-2.5 border border-ivory-300 shadow-sm">
           <img src="assets/images/mascot-nailong.jpg" alt="小組玩梗吉祥物奶龍" class="w-full aspect-square object-contain rounded-xl" />
           <div class="text-xs font-semibold text-pine-900 mt-2">首席試香官 · 奶龍</div>
@@ -1412,9 +1620,13 @@
           <img src="assets/images/mascot-ciallo.jpg" alt="Ciallo 吉祥物彩蛋" class="w-full aspect-square object-contain rounded-xl" />
           <div class="text-xs font-semibold text-pine-900 mt-2">Ciallo~(∠・ω&lt; )⌒☆</div>
         </div>
+        <div class="rounded-2xl bg-white p-2.5 border border-ivory-300 shadow-sm">
+          <img src="assets/images/easter-egg-bow.jpg" alt="組員雙手奉上流蘇禮盒彩蛋" class="w-full aspect-square object-cover rounded-xl" />
+          <div class="text-xs font-semibold text-pine-900 mt-2">組員雙手奉上 · 誠意滿滿</div>
+        </div>
       </div>
       <p class="text-xs text-ink-600 leading-relaxed">
-        雖然我們有可愛玩梗守護神坐鎮，但每一塊防蚊磚與手工皂都是化學老師審核合格的真材實料喔！歡迎 12 月 14–18 日支持我們的慈善展賣與公益捐贈！
+        雖然我們有可愛玩梗守護神坐鎮，但每一塊防蚊磚與手工皂都是化學老師審核合格的真材實料喔！歡迎 12/17（週四）16:40 前線上預約，或 12/14–18 到場支持公益捐贈！
       </p>
       <button type="button" id="mascot-go-reserve"
         class="w-full py-2.5 rounded-full bg-pine-900 text-ivory-50 text-sm font-semibold hover:bg-pine-800 transition-colors">
@@ -1484,6 +1696,125 @@
     </div>
   </div>
 
+  <!-- ================= PRIVATE Q&A BOARD MODAL (ZERO-LOGIN) ================= -->
+  <div id="qa-modal" class="hidden fixed inset-0 z-[69] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-lg w-full shadow-atelier overflow-hidden border border-gold-400/50 max-h-[92dvh] flex flex-col">
+      <div class="bg-pine-900 text-ivory-50 px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.2em] text-gold-300">PRIVATE Q&amp;A · 免登入一對一</div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold mt-0.5">暖冬手作坊 · 專屬私密提問箱</h3>
+        </div>
+        <button type="button" id="close-qa-modal" aria-label="關閉私密提問箱"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
+        <div class="rounded-2xl bg-amber-50 border border-amber-200/90 px-3.5 py-2.5 text-xs text-amber-950 leading-relaxed">
+          📱 <strong>貼心提示：</strong>本提問箱免登入帳號，對話紀錄預設保存在目前瀏覽器。建議使用<strong>「同一台裝置＋同一個瀏覽器」</strong>（例如皆在微信內或皆在 Safari／Chrome 開啟）回來查看回覆；若需換裝置或避免清除快取，請務必保存下方<strong>「專屬查詢碼」</strong>。
+        </div>
+
+        <div class="rounded-2xl bg-white border border-gold-500/45 px-3.5 py-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] text-ink-400 flex items-center gap-1.5">
+                <span>專屬查詢碼（僅本人與組員可見）</span>
+                <span id="qa-sync-status" class="hidden text-[10px] font-semibold text-emerald-700"></span>
+              </div>
+              <code id="qa-query-code" class="font-mono text-sm sm:text-base font-bold text-pine-900 tracking-wider">QA26-......</code>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="qa-copy-code-btn"
+                class="px-3 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-[11px] font-semibold hover:bg-pine-800 transition-colors inline-flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3 text-gold-300"></i>
+                <span>複製查詢碼</span>
+              </button>
+              <button type="button" id="qa-toggle-lookup-btn"
+                class="px-3 py-1.5 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 text-[11px] font-semibold hover:border-pine-900 transition-colors">
+                輸入查詢碼找回
+              </button>
+              <button type="button" id="qa-refresh-btn" title="同步最新回覆"
+                class="px-2.5 py-1.5 rounded-full border border-ivory-300 bg-white text-pine-900 text-[11px] font-semibold hover:border-pine-900 transition-colors inline-flex items-center gap-1">
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                <span>重新整理</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="qa-lookup-panel" class="hidden pt-2.5 border-t border-ivory-200 space-y-2">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="qa-lookup-input" type="text" maxlength="24" placeholder="貼上查詢碼，如 QA26-XXXXXX-XXXXXX"
+                class="flex-1 rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              <button type="button" id="qa-lookup-submit-btn"
+                class="px-3.5 py-1.5 rounded-xl bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors shrink-0">
+                載入對話
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-400">
+              <span>換裝置或切換瀏覽器時貼上原查詢碼即可找回對話</span>
+              <button type="button" id="qa-new-thread-btn" class="text-berry-700 font-semibold hover:underline">
+                建立新查詢碼
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="qa-messages-list"
+          class="rounded-2xl bg-ivory-100/90 border border-ivory-300 p-3.5 space-y-3 min-h-[168px] max-h-[260px] overflow-y-auto">
+        </div>
+
+        <div id="qa-quick-prompts" class="flex flex-wrap gap-1.5">
+          <button type="button" data-qa-prompt="請問週五 12/18 幾點前可以取貨？"
+            class="px-2.5 py-1 rounded-full bg-white border border-ivory-300 hover:border-pine-900 text-[11px] text-ink-600 hover:text-pine-900 transition-colors">
+            週五 12/18 幾點前取貨？
+          </button>
+          <button type="button" data-qa-prompt="手工皂成分敏感肌適合嗎？"
+            class="px-2.5 py-1 rounded-full bg-white border border-ivory-300 hover:border-pine-900 text-[11px] text-ink-600 hover:text-pine-900 transition-colors">
+            手工皂敏感肌適用嗎？
+          </button>
+          <button type="button" data-qa-prompt="想補充或調整我的預約備註："
+            class="px-2.5 py-1 rounded-full bg-white border border-ivory-300 hover:border-pine-900 text-[11px] text-ink-600 hover:text-pine-900 transition-colors">
+            補充預約備註
+          </button>
+        </div>
+
+        <div id="qa-preview-sim-bar"
+          class="hidden rounded-xl bg-gold-300/20 border border-gold-500/35 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-pine-900">
+          <span>🧪 本地預覽模式（未連線雲端，可點右側體驗組員回覆樣式）</span>
+          <button type="button" id="qa-demo-reply-btn"
+            class="px-2.5 py-1 rounded-full bg-pine-900 text-gold-300 font-semibold hover:brightness-110 transition-all shrink-0">
+            模擬組員回覆
+          </button>
+        </div>
+      </div>
+
+      <form id="qa-form" class="px-4 sm:px-5 py-3.5 bg-white border-t border-ivory-300 space-y-2.5 shrink-0">
+        <div class="grid sm:grid-cols-2 gap-2">
+          <input id="qa-sender-label" type="text" maxlength="30" placeholder="稱呼／班級（選填，可完全匿名）"
+            class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          <select id="qa-order-ref"
+            class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+            <option value="">不關聯預約單（下單前也可問）</option>
+          </select>
+        </div>
+        <textarea id="qa-message-input" rows="2" maxlength="500" required
+          placeholder="請輸入想詢問組員的問題…（僅你本人與組員可見）"
+          class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3.5 py-2 text-xs sm:text-sm text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500 resize-none"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 text-[11px] text-ink-400">
+            <span id="qa-char-count">0 / 500</span>
+            <span class="hidden sm:inline">組員回覆後重開本頁即可查看</span>
+          </div>
+          <button type="submit" id="qa-send-btn"
+            class="px-5 py-2 rounded-full bg-gradient-to-r from-pine-900 to-pine-700 text-ivory-50 text-xs sm:text-sm font-semibold shadow-sm hover:brightness-110 transition-all">
+            送出私密提問
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
     <div class="px-5 py-3 rounded-full bg-pine-950 text-ivory-50 text-xs sm:text-sm font-medium shadow-atelier border border-gold-400/35 flex items-center gap-2 whitespace-nowrap">
@@ -1512,22 +1843,31 @@
       // ============================================================
       const SITE_CONFIG = {
         PRICES: {
-          brick: 5,   // 聖誕字母防蚊磚（單買價 / 塊）
-          soap:  10,  // 聖誕主題手工肥皂（單買價 / 塊）
-          seal:  20   // 傳國玉璽防蚊磚（單買價 / 尊）
+          brick: 5,     // 聖誕字母防蚊磚（單買價 / 塊）
+          soap:  10,    // 聖誕主題手工肥皂（單買價 / 塊）
+          seal:  20,    // 傳國玉璽防蚊磚（單買價 / 尊）
+          blindbox: 3   // 神秘盲盒隨機字母（單抽 / 個）
         },
+        BLINDBOX_PAIR_PRICE: 5, // 神秘盲盒雙抽特惠價（2 個 = 5 元）
         BUNDLES: {
           trio:     { brick: 3, soap: 0, seal: 0, bundlePrice: 10, name: '字母三重奏' },
           duo:      { brick: 3, soap: 1, seal: 0, bundlePrice: 15, name: '暖冬雙享組' },
           imperial: { brick: 3, soap: 1, seal: 1, bundlePrice: 30, name: '御賜尊享全套' }
+        },
+        SCHEDULE: {
+          openAt: '2026-12-14T13:15:00+08:00',
+          reservationDeadline: '2026-12-17T16:40:00+08:00',
+          exhibitionEnd: '2026-12-18T18:00:00+08:00',
+          deadlineLabel: '12月17日（週四）16:40 前'
         }
       };
 
       const STORAGE_KEY = 'charity_sale_2026_reservations_v2';
       const PRODUCTS = {
-        brick: { name: '聖誕字母防蚊磚', price: SITE_CONFIG.PRICES.brick, unit: '塊' },
-        soap:  { name: '聖誕主題手工肥皂', price: SITE_CONFIG.PRICES.soap, unit: '塊' },
-        seal:  { name: '傳國玉璽防蚊磚', price: SITE_CONFIG.PRICES.seal, unit: '尊' }
+        brick:    { name: '聖誕字母防蚊磚', price: SITE_CONFIG.PRICES.brick, unit: '塊' },
+        soap:     { name: '聖誕主題手工肥皂', price: SITE_CONFIG.PRICES.soap, unit: '塊' },
+        seal:     { name: '傳國玉璽防蚊磚', price: SITE_CONFIG.PRICES.seal, unit: '尊' },
+        blindbox: { name: '神秘盲盒隨機字母', price: SITE_CONFIG.PRICES.blindbox, unit: '個' }
       };
 
       function getBundleMeta(key) {
@@ -1561,7 +1901,9 @@
           'duo-save': BUNDLES.duo.save,
           'imperial-raw': BUNDLES.imperial.raw,
           'imperial-price': BUNDLES.imperial.bundlePrice,
-          'imperial-save': BUNDLES.imperial.save
+          'imperial-save': BUNDLES.imperial.save,
+          'blindbox': PRODUCTS.blindbox.price,
+          'blindbox-pair': SITE_CONFIG.BLINDBOX_PAIR_PRICE
         };
         document.querySelectorAll('[data-price-bind]').forEach(el => {
           const k = el.getAttribute('data-price-bind');
@@ -1570,9 +1912,14 @@
       }
 
       // Default to popular "暖冬雙享" preset package (1 soap + 3 bricks = 15元) with synced 3 letters
+      const CORD_LABEL = { red: '紅線', blue: '藍線' };
       const state = {
-        cart: { brick: 3, soap: 1, seal: 0 },
+        cart: { brick: 3, soap: 1, seal: 0, blindbox: 0 },
         letters: ['V', 'I', 'P'],
+        threadingService: false,
+        strandCount: 1,
+        letterStrands: [1, 1, 1],
+        strandColors: ['red', 'blue', 'red', 'blue'],
         activePreset: 'duo',
         tileFinish: 'cream',
         reservations: [],
@@ -1625,12 +1972,14 @@
             name: rec.name || '',
             contact: rec.contact || '',
             pickup_date: rec.pickupDate,
-            notes: rec.notes || '',
-            letters: rec.letters || '',
-            tile_finish: ['cream', 'herbal', 'goldfoil'].includes(rec.tileFinish) ? rec.tileFinish : 'cream',
+            notes: [rec.notes || '', rec.cart && rec.cart.blindbox > 0 && !(rec.notes || '').includes('盲盒') ? `神秘盲盒隨機字母×${rec.cart.blindbox}` : ''].filter(Boolean).join('｜').slice(0, 300),
+            letters: String(rec.letters || '').slice(0, 60),
+            tile_finish: ['cream', 'pink', 'herbal', 'goldfoil'].includes(rec.tileFinish) ? rec.tileFinish : 'cream',
             brick_qty: Number(rec.cart && rec.cart.brick) || 0,
             soap_qty: Number(rec.cart && rec.cart.soap) || 0,
             seal_qty: Number(rec.cart && rec.cart.seal) || 0,
+            blindbox_qty: Number(rec.cart && rec.cart.blindbox) || 0,
+            threading_summary: String(rec.threadingSummary || '').slice(0, 400),
             subtotal: Number(rec.subtotal) || 0,
             discount: Number(rec.discount) || 0,
             total: Number(rec.total) || 0,
@@ -1727,25 +2076,47 @@
         return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
+      function isReservationClosed() {
+        return Date.now() >= new Date(SITE_CONFIG.SCHEDULE.reservationDeadline).getTime();
+      }
+
+      function applyDeadlineState() {
+        const closed = isReservationClosed();
+        const banner = document.getElementById('deadline-closed-banner');
+        const submitBtn = document.getElementById('submit-reservation-btn');
+        const submitLabel = document.getElementById('submit-reservation-label');
+        if (closed) {
+          if (banner) banner.classList.remove('hidden');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.setAttribute('aria-disabled', 'true');
+          }
+          if (submitLabel) submitLabel.textContent = '線上預約已於週四 16:40 截止';
+        } else {
+          if (banner) banner.classList.add('hidden');
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-disabled');
+          }
+          if (submitLabel) submitLabel.textContent = '提交預約（下一步將再次確認）';
+        }
+      }
+
       function initCountdown() {
         const el = document.getElementById('countdown-text');
-        const start = new Date('2026-12-14T13:15:00+08:00').getTime();
-        const end = new Date('2026-12-18T18:00:00+08:00').getTime();
+        const deadline = new Date(SITE_CONFIG.SCHEDULE.reservationDeadline).getTime();
         function tick() {
           const now = Date.now();
-          if (now >= start && now <= end) {
-            el.textContent = '2026 慈善展賣火熱進行中！';
+          applyDeadlineState();
+          if (now >= deadline) {
+            el.textContent = '線上預約已於 12/17（週四）16:40 截止';
             return;
           }
-          if (now > end) {
-            el.textContent = '2026 展賣圓滿落幕 · 感謝公益支持';
-            return;
-          }
-          const diff = start - now;
+          const diff = deadline - now;
           const d = Math.floor(diff / 86400000);
           const h = Math.floor((diff % 86400000) / 3600000);
           const m = Math.floor((diff % 3600000) / 60000);
-          el.textContent = `距 12/14 開幕尚餘 ${d} 天 ${h} 時 ${m} 分`;
+          el.textContent = `距 12/17(四) 16:40 預約截止尚餘 ${d} 天 ${h} 時 ${m} 分`;
         }
         tick();
         setInterval(tick, 30000);
@@ -1756,7 +2127,12 @@
         const brickQty = cart.brick || 0;
         const soapQty = cart.soap || 0;
         const sealQty = cart.seal || 0;
-        const subtotal = brickQty * PRODUCTS.brick.price + soapQty * PRODUCTS.soap.price + sealQty * PRODUCTS.seal.price;
+        const blindQty = cart.blindbox || 0;
+        const subtotal =
+          brickQty * PRODUCTS.brick.price +
+          soapQty * PRODUCTS.soap.price +
+          sealQty * PRODUCTS.seal.price +
+          blindQty * PRODUCTS.blindbox.price;
 
         let remB = brickQty, remS = soapQty, remJ = sealQty;
         const matched = [];
@@ -1783,26 +2159,35 @@
           remB -= trioCnt * 3;
           matched.push(`字母三重奏×${trioCnt}`);
         }
+        // 4) 神秘盲盒雙享優惠: 2 blind boxes = 5元 (原價 6 -> 5, 立省 1)
+        const blindPairs = Math.floor(blindQty / 2);
+        const blindSavePerPair = Math.max(0, PRODUCTS.blindbox.price * 2 - SITE_CONFIG.BLINDBOX_PAIR_PRICE);
+        if (blindPairs > 0 && blindSavePerPair > 0) {
+          discount += blindPairs * blindSavePerPair;
+          matched.push(`神秘盲盒雙享×${blindPairs}`);
+        }
 
         const total = subtotal - discount;
         return {
           subtotal,
           discount,
           total,
-          totalCount: brickQty + soapQty + sealQty,
+          totalCount: brickQty + soapQty + sealQty + blindQty,
           bundleSummary: matched.join(' + '),
-          remB, remS, remJ
+          remB, remS, remJ,
+          remX: blindQty % 2
         };
       }
 
       function formatExactChange(amount) {
-        if (amount <= 0) return '請先選擇上方套餐或商品，系統將自動規劃 5/10/20/50/100 元現金組合。';
+        if (amount <= 0) return '請先選擇上方套餐或商品，系統將自動規劃 1/5/10/20/50/100 元現金組合。';
         const denoms = [
           { val: 100, label: '100元紙幣' },
           { val: 50,  label: '50元紙幣' },
           { val: 20,  label: '20元紙幣' },
           { val: 10,  label: '10元紙幣' },
-          { val: 5,   label: '5元硬幣' }
+          { val: 5,   label: '5元硬幣' },
+          { val: 1,   label: '1元硬幣' }
         ];
         let rem = amount;
         const parts = [];
@@ -1813,14 +2198,15 @@
             rem -= cnt * d.val;
           }
         }
-        return `建議準備：${parts.join(' + ')}（剛好 ${amount} 元，免找零！）`;
+        const tip = amount % 5 !== 0 ? '（再加 1 個盲盒即可湊整 5 元免帶 1 元硬幣）' : '';
+        return `建議準備：${parts.join(' + ')}（剛好 ${amount} 元，免找零！）${tip}`;
       }
 
       // Highlight matching preset chip inside Step 1
       function updatePresetHighlights() {
         let matched = null;
         for (const [k, b] of Object.entries(BUNDLES)) {
-          if (state.cart.brick === b.brick && state.cart.soap === b.soap && state.cart.seal === b.seal) {
+          if (state.cart.brick === b.brick && state.cart.soap === b.soap && state.cart.seal === b.seal && (state.cart.blindbox || 0) === 0) {
             matched = k;
             break;
           }
@@ -1847,7 +2233,31 @@
         document.getElementById('qty-brick').textContent = state.cart.brick;
         document.getElementById('qty-soap').textContent = state.cart.soap;
         document.getElementById('qty-seal').textContent = state.cart.seal;
+        document.getElementById('qty-blindbox').textContent = state.cart.blindbox || 0;
         updatePresetHighlights();
+
+        const threadInput = document.getElementById('opt-threading');
+        const threadCard = document.getElementById('threading-service-card');
+        const minHint = document.getElementById('threading-min-hint');
+        if (threadInput && threadCard) {
+          const brickQty = state.cart.brick || 0;
+          const canUseThreading = brickQty >= 2;
+          threadInput.disabled = !canUseThreading;
+          threadInput.checked = canUseThreading && Boolean(state.threadingService);
+          if (canUseThreading) {
+            threadCard.classList.remove('opacity-55', 'pointer-events-none');
+            if (minHint) {
+              minHint.classList.add('hidden');
+              minHint.textContent = '';
+            }
+          } else {
+            threadCard.classList.add('opacity-55', 'pointer-events-none');
+            if (minHint) {
+              minHint.classList.remove('hidden');
+              minHint.textContent = `目前 ${brickQty} 個字母：需滿 2 個字母起才開放打孔穿線（只買 1 個不提供穿線）`;
+            }
+          }
+        }
 
         const { subtotal, discount, total, totalCount, bundleSummary, remB, remS } = computeTotals(state.cart);
         document.getElementById('nav-cart-badge').textContent = totalCount;
@@ -1896,7 +2306,294 @@
           promoEl.innerHTML = '';
         }
 
+        const blindEl = document.getElementById('blindbox-promo-banner');
+        const blindQty = state.cart.blindbox || 0;
+        if (blindEl) {
+          if (blindQty % 2 === 1) {
+            blindEl.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 bg-berry-600/10 text-berry-700 border border-berry-600/20';
+            blindEl.innerHTML = `<span>🎲 神秘盲盒目前為單數（單抽 ${PRODUCTS.blindbox.price} 元），再加 1 個即享「2 個 ${SITE_CONFIG.BLINDBOX_PAIR_PRICE} 元」優惠，剛好湊 5 元硬幣免零錢！</span><button type="button" id="add-pair-blindbox-btn" class="px-2.5 py-1 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-semibold shrink-0 hover:brightness-110">+ 加 1 個湊 5 元</button>`;
+            const pairBtn = document.getElementById('add-pair-blindbox-btn');
+            if (pairBtn) {
+              pairBtn.addEventListener('click', () => {
+                state.cart.blindbox = (state.cart.blindbox || 0) + 1;
+                renderCart();
+                showToast('已湊滿雙抽盲盒優惠，2 個只要 5 元！');
+              });
+            }
+          } else if (blindQty >= 2) {
+            const pairCnt = blindQty / 2;
+            blindEl.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 bg-emerald-700/10 text-emerald-800 border border-emerald-700/20';
+            blindEl.innerHTML = `<span>🎉 已套用盲盒成雙優惠（${blindQty} 個只要 ${pairCnt * SITE_CONFIG.BLINDBOX_PAIR_PRICE} 元，現省 ${pairCnt} 元）！</span>`;
+          } else {
+            blindEl.className = 'hidden';
+            blindEl.innerHTML = '';
+          }
+        }
+
         document.getElementById('cash-helper-text').textContent = formatExactChange(total);
+        renderThreadingPanel();
+      }
+
+      function getMaxStrands(brickQty) {
+        return (brickQty || 0) < 2 ? 0 : Math.ceil(brickQty / 3);
+      }
+
+      function distributeBalancedStrands(len, strandCount) {
+        if (len <= 0 || strandCount <= 0) return [];
+        const base = Math.floor(len / strandCount);
+        const extra = len % strandCount;
+        const arr = [];
+        for (let s = 1; s <= strandCount; s++) {
+          const cnt = base + (s <= extra ? 1 : 0);
+          for (let j = 0; j < cnt; j++) arr.push(s);
+        }
+        return arr;
+      }
+
+      function syncThreadingState() {
+        const brickQty = state.cart.brick || 0;
+        const maxStrands = getMaxStrands(brickQty);
+        if (maxStrands === 0) {
+          state.strandCount = 1;
+          state.letterStrands = state.letters.map(() => 1);
+          return;
+        }
+        if (!state.strandCount || state.strandCount < 1) state.strandCount = 1;
+        if (state.strandCount > maxStrands) {
+          state.strandCount = maxStrands;
+          state.letterStrands = distributeBalancedStrands(state.letters.length, state.strandCount);
+          return;
+        }
+        const targetLen = state.letters.length;
+        const prevLen = state.letterStrands.length;
+        if (targetLen !== prevLen || state.letterStrands.some(v => !v || v < 1 || v > state.strandCount)) {
+          if (state.strandCount === 1) {
+            state.letterStrands = Array(targetLen).fill(1);
+          } else {
+            const balanced = distributeBalancedStrands(targetLen, state.strandCount);
+            const next = [];
+            for (let i = 0; i < targetLen; i++) {
+              const cur = state.letterStrands[i];
+              next.push(cur && cur >= 1 && cur <= state.strandCount ? cur : balanced[i]);
+            }
+            state.letterStrands = next;
+          }
+        }
+        while (state.strandColors.length < Math.max(4, maxStrands)) {
+          state.strandColors.push(state.strandColors.length % 2 === 0 ? 'red' : 'blue');
+        }
+      }
+
+      function getStrandGroups() {
+        syncThreadingState();
+        const groups = [];
+        for (let s = 1; s <= state.strandCount; s++) {
+          const chars = [];
+          state.letters.forEach((ch, idx) => {
+            if (state.letterStrands[idx] === s) chars.push(ch);
+          });
+          const color = state.strandColors[s - 1] || 'red';
+          groups.push({
+            strand: s,
+            color,
+            colorLabel: CORD_LABEL[color] || '紅線',
+            letters: chars
+          });
+        }
+        return groups;
+      }
+
+      function validateThreadingStrands() {
+        const brickQty = state.cart.brick || 0;
+        if (!state.threadingService || brickQty < 2) return { ok: true };
+        syncThreadingState();
+        if (state.letters.length === 0) return { ok: true };
+        if (brickQty > 12 && state.letters.length === 12 && brickQty >= state.strandCount * 2) {
+          return { ok: true };
+        }
+        if (state.letters.length < state.strandCount * 2) {
+          return {
+            ok: false,
+            message: `分成 ${state.strandCount} 串時每串至少需 2 個字母，請先選滿至少 ${state.strandCount * 2} 個字母或減少串數`
+          };
+        }
+        const groups = getStrandGroups();
+        const bad = groups
+          .filter(g => g.letters.length < 2)
+          .map(g => `第 ${g.strand} 串僅 ${g.letters.length} 個`);
+        if (bad.length > 0) {
+          return {
+            ok: false,
+            message: `每串至少需分配 2 個字母（${bad.join('、')}），請點擊上方字母調整或一鍵平均分配`
+          };
+        }
+        return { ok: true };
+      }
+
+      function formatThreadingSummary() {
+        if (!state.threadingService || (state.cart.brick || 0) < 2) return '';
+        const groups = getStrandGroups();
+        if (state.letters.length === 0) {
+          return state.strandCount === 1
+            ? `1 串（${groups[0].colorLabel}，字母見備註）`
+            : `${state.strandCount} 串（每串≥2個，詳見備註）`;
+        }
+        if (state.strandCount === 1) {
+          const g = groups[0];
+          return `1 串【${g.letters.join('-')}】（${g.colorLabel}）`;
+        }
+        const parts = groups.map(g => `第${g.strand}串：${g.letters.length ? g.letters.join('-') : '待定'}｜${g.colorLabel}`);
+        return `${groups.length} 串（${parts.join('；')}）`;
+      }
+
+      function renderColorButtonHtml(strand, curColor, colorKey, label, dotClass) {
+        const active = curColor === colorKey;
+        const cls = active
+          ? (colorKey === 'red'
+              ? 'border-berry-700 bg-berry-700 text-ivory-50 font-semibold shadow-sm'
+              : 'border-sky-700 bg-sky-700 text-white font-semibold shadow-sm')
+          : 'border-ivory-300 bg-white text-pine-900 hover:border-pine-900';
+        return `<button type="button" data-strand-color="${strand}|${colorKey}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] transition-all ${cls}"><span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${label}</span></button>`;
+      }
+
+      function renderThreadingPanel() {
+        const panel = document.getElementById('threading-options-panel');
+        if (!panel) return;
+        const brickQty = state.cart.brick || 0;
+        if (!state.threadingService || brickQty < 2) {
+          panel.className = 'hidden mt-3 pt-3 border-t border-gold-500/30 space-y-3';
+          panel.innerHTML = '';
+          return;
+        }
+
+        syncThreadingState();
+        const maxStrands = getMaxStrands(brickQty);
+        panel.className = 'mt-3 pt-3 border-t border-gold-500/30 space-y-3';
+
+        const strandBtnsHtml = maxStrands >= 2
+          ? Array.from({ length: maxStrands }, (_, i) => {
+              const cnt = i + 1;
+              const isAct = state.strandCount === cnt;
+              const cls = isAct
+                ? 'bg-pine-900 text-gold-300 border-pine-900'
+                : 'bg-white text-pine-900 border-ivory-300 hover:border-pine-900';
+              return `<button type="button" data-set-strands="${cnt}" class="px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-all ${cls}">${cnt === 1 ? '合併 1 串' : `分成 ${cnt} 串`}</button>`;
+            }).join('')
+          : '<span class="px-2.5 py-1 rounded-full bg-white border border-ivory-300 text-[11px] text-ink-600">預設 1 串（滿 4 個字母可分 2 串）</span>';
+
+        const groups = getStrandGroups();
+        const validation = validateThreadingStrands();
+        let bodyHtml = '';
+
+        if (state.strandCount === 1) {
+          const c = state.strandColors[0] || 'red';
+          const previewText = state.letters.length ? state.letters.join(' - ') : '待選（每串≥2個，可寫於備註）';
+          bodyHtml = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-pine-900">掛繩顏色：</span>
+                ${renderColorButtonHtml(1, c, 'red', '紅色線', 'bg-rose-400')}
+                ${renderColorButtonHtml(1, c, 'blue', '藍色線', 'bg-sky-400')}
+              </div>
+              <span class="text-[11px] text-pine-900 font-medium bg-white/80 px-2.5 py-1 rounded-lg border border-ivory-300">穿線預覽：${escapeHtml(previewText)}（${CORD_LABEL[c]}）</span>
+            </div>
+          `;
+        } else {
+          const chipPalette = [
+            'bg-berry-700 text-ivory-50 border-berry-700',
+            'bg-sky-700 text-white border-sky-700',
+            'bg-amber-700 text-ivory-50 border-amber-700',
+            'bg-pine-800 text-gold-300 border-pine-800'
+          ];
+          const assignChipsHtml = state.letters.length
+            ? state.letters.map((ch, idx) => {
+                const sNum = state.letterStrands[idx] || 1;
+                const badgeCls = chipPalette[(sNum - 1) % chipPalette.length];
+                return `<button type="button" data-cycle-strand="${idx}" title="點擊切換所屬串別" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-ivory-300 hover:border-pine-900 text-xs font-serif font-bold text-pine-900 transition-all"><span>${escapeHtml(ch)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-sans ${badgeCls}">串${sNum}</span></button>`;
+              }).join('')
+            : '<span class="text-[11px] text-ink-600">請在下方點選字母（每串至少 2 個字母，或於右側備註寫明）</span>';
+
+          const strandRowsHtml = groups.map(g => {
+            const listStr = g.letters.length ? g.letters.join(' - ') : '尚未分配（點擊上方字母加入）';
+            const tooFew = state.letters.length > 0 && g.letters.length < 2;
+            const rowCls = tooFew ? 'border-berry-600/60 bg-berry-600/5' : 'border-ivory-300 bg-white';
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border ${rowCls} px-3 py-2">
+                <div class="text-xs font-medium text-pine-900">
+                  <span class="font-bold">第 ${g.strand} 串：</span>
+                  <span class="font-serif font-bold text-berry-700">${escapeHtml(listStr)}</span>
+                  ${tooFew ? '<span class="ml-1.5 text-[10px] font-bold text-berry-700">（至少需 2 個）</span>' : ''}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${renderColorButtonHtml(g.strand, g.color, 'red', '紅線', 'bg-rose-400')}
+                  ${renderColorButtonHtml(g.strand, g.color, 'blue', '藍線', 'bg-sky-400')}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          const autoBtn = state.letters.length >= state.strandCount * 2
+            ? '<button type="button" id="auto-balance-strands-btn" class="px-2.5 py-1 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-semibold shrink-0 hover:brightness-110">一鍵平均分配</button>'
+            : '';
+
+          const errHtml = !validation.ok
+            ? `<div id="threading-validation-error" class="rounded-xl bg-berry-600/10 border border-berry-600/35 px-3 py-2 text-[11px] font-semibold text-berry-700 flex items-center justify-between gap-2"><span>⚠️ ${escapeHtml(validation.message)}</span>${autoBtn}</div>`
+            : '';
+
+          bodyHtml = `
+            <div class="space-y-2">
+              <div class="text-[11px] font-semibold text-pine-900">點擊字母切換分配至第幾串（每串至少 2 個字母，可獨立選紅／藍線）：</div>
+              <div class="flex flex-wrap gap-1.5">${assignChipsHtml}</div>
+              <div class="space-y-1.5 pt-1">${strandRowsHtml}</div>
+              ${errHtml}
+            </div>
+          `;
+        }
+
+        panel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-pine-900">分串設定（共 ${brickQty} 個 · 最多 ${maxStrands} 串）：</span>
+            <div class="flex flex-wrap items-center gap-1.5">${strandBtnsHtml}</div>
+          </div>
+          ${bodyHtml}
+          <p class="text-[11px] text-ink-400">💡 規則：滿 2 個字母起可穿線，每 3 個向上取整決定最多串數，每串至少 2 個字母；亦可於備註補充順序。</p>
+        `;
+
+        panel.querySelectorAll('[data-set-strands]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cnt = Number(btn.getAttribute('data-set-strands')) || 1;
+            state.strandCount = Math.min(maxStrands, Math.max(1, cnt));
+            state.letterStrands = distributeBalancedStrands(state.letters.length, state.strandCount);
+            renderLetters();
+          });
+        });
+
+        panel.querySelectorAll('[data-strand-color]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const [sStr, colorKey] = btn.getAttribute('data-strand-color').split('|');
+            const idx = Math.max(0, Number(sStr) - 1);
+            state.strandColors[idx] = colorKey === 'blue' ? 'blue' : 'red';
+            renderLetters();
+          });
+        });
+
+        panel.querySelectorAll('[data-cycle-strand]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-cycle-strand'));
+            const cur = state.letterStrands[idx] || 1;
+            state.letterStrands[idx] = (cur % state.strandCount) + 1;
+            renderLetters();
+          });
+        });
+
+        const balBtn = document.getElementById('auto-balance-strands-btn');
+        if (balBtn) {
+          balBtn.addEventListener('click', () => {
+            state.letterStrands = distributeBalancedStrands(state.letters.length, state.strandCount);
+            renderLetters();
+            showToast('已自動平均分配各串字母！');
+          });
+        }
       }
 
       // Bidirectional sync: Letters <-> Brick Quantity
@@ -1919,7 +2616,13 @@
         const tip = document.getElementById('letter-sync-tip');
         const noteInput = document.getElementById('res-letters');
         const directInput = document.getElementById('direct-letter-input');
-        const finishClass = state.tileFinish === 'herbal' ? 'wax-tile-herbal' : (state.tileFinish === 'goldfoil' ? 'wax-tile-goldfoil' : 'wax-tile-cream');
+        const finishMap = {
+          cream: 'wax-tile-cream',
+          pink: 'wax-tile-pink',
+          herbal: 'wax-tile-herbal',
+          goldfoil: 'wax-tile-goldfoil'
+        };
+        const finishClass = finishMap[state.tileFinish] || 'wax-tile-cream';
 
         if (document.activeElement !== directInput) {
           directInput.value = state.letters.join('');
@@ -1948,12 +2651,15 @@
             });
           });
 
+          const threadSummary = formatThreadingSummary();
+          const threadSuffix = threadSummary ? ` · 🧵 ${threadSummary}` : '';
           if (missingSlots > 0) {
-            tip.textContent = `已同步：購買 ${brickQty} 塊防蚊磚（已指定 ${state.letters.length} 個字母，還可再點選 ${missingSlots} 個）`;
+            tip.textContent = `已同步：購買 ${brickQty} 塊防蚊磚（已指定 ${state.letters.length} 個字母，還可再點選 ${missingSlots} 個）${threadSuffix}`;
           } else {
-            tip.textContent = `已即時同步：${state.letters.length} 個自訂字母（${state.letters.join(' · ')}）＝ ${brickQty} 塊防蚊磚`;
+            tip.textContent = `已即時同步：${state.letters.length} 個自訂字母（${state.letters.join(' · ')}）＝ ${brickQty} 塊防蚊磚${threadSuffix}`;
           }
         }
+        renderThreadingPanel();
 
         // Keep textarea note cleanly synced with custom letters
         const cur = noteInput.value.trim();
@@ -2014,9 +2720,13 @@
 
       function formatReservationMessage(rec) {
         const lines = [];
-        if (rec.cart.brick > 0) lines.push(`- 聖誕字母防蚊磚 × ${rec.cart.brick} 塊`);
-        if (rec.cart.soap > 0)  lines.push(`- 聖誕主題手工肥皂 × ${rec.cart.soap} 塊`);
-        if (rec.cart.seal > 0)  lines.push(`- 傳國玉璽防蚊磚 × ${rec.cart.seal} 尊`);
+        const rc = rec.cart || {};
+        const thLabel = rec.threadingSummary || (rec.threadingService ? '含免費打孔穿線' : '');
+        if ((rc.brick || 0) > 0)    lines.push(`- 聖誕字母防蚊磚 × ${rc.brick} 塊${thLabel ? `（${thLabel}）` : ''}`);
+        if ((rc.soap || 0) > 0)     lines.push(`- 聖誕主題手工肥皂 × ${rc.soap} 塊`);
+        if ((rc.seal || 0) > 0)     lines.push(`- 傳國玉璽防蚊磚 × ${rc.seal} 尊`);
+        if ((rc.blindbox || 0) > 0) lines.push(`- 神秘盲盒隨機字母 × ${rc.blindbox} 個`);
+        lines.push('- 隨單驚喜加贈：隨機聖誕主題小防蚊磚（款式與數量隨機，送完即止）');
         return [
           '【2026 創意慈善展賣會 · 線上預約單】',
           `預約編號：${rec.code}`,
@@ -2066,14 +2776,17 @@
         ctx.fillText(rec.code, 706, 93);
 
         const items = [];
-        if (rec.cart.brick > 0) items.push(`聖誕字母防蚊磚 × ${rec.cart.brick}`);
-        if (rec.cart.soap > 0)  items.push(`聖誕主題手工皂 × ${rec.cart.soap}`);
-        if (rec.cart.seal > 0)  items.push(`傳國玉璽防蚊磚 × ${rec.cart.seal}`);
+        const rc = rec.cart || {};
+        const thLabel = rec.threadingSummary || (rec.threadingService ? '打孔穿線' : '');
+        if ((rc.brick || 0) > 0)    items.push(`字母防蚊磚 × ${rc.brick}${thLabel ? `(${thLabel})` : ''}`);
+        if ((rc.soap || 0) > 0)     items.push(`聖誕手工皂 × ${rc.soap}`);
+        if ((rc.seal || 0) > 0)     items.push(`傳國玉璽 × ${rc.seal}`);
+        if ((rc.blindbox || 0) > 0) items.push(`神秘盲盒 × ${rc.blindbox}`);
 
         const rows = [
           ['預約人', `${formatOwner(rec)}${rec.contact ? ' (' + rec.contact + ')' : ''}`],
           ['自助取貨', `${rec.pickupDate} · 現場已打包並標註編號與價格`],
-          ['預約品項', items.join('  /  ')],
+          ['預約品項', items.length ? items.join('  /  ') : '預約商品'],
           ['字母備註', rec.notes || '無特別備註'],
           ['應付善款', `${rec.total} 元（無找零）${rec.discount > 0 ? ' · 套餐立省 ' + rec.discount + ' 元' : ''}`],
           ['面額建議', formatExactChange(rec.total)]
@@ -2086,7 +2799,7 @@
           ctx.fillText(label, 54, y);
           ctx.fillStyle = label === '應付善款' ? '#892424' : '#1D2320';
           ctx.font = label === '應付善款' ? 'bold 24px sans-serif' : '500 21px sans-serif';
-          ctx.fillText(val.slice(0, 44), 184, y);
+          ctx.fillText(String(val || ''), 184, y, 718);
           ctx.strokeStyle = '#E6DACA';
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -2113,14 +2826,18 @@
         state.activeTicket = rec;
         document.getElementById('ticket-code').textContent = rec.code;
         const itemsHtml = [];
-        if (rec.cart.brick > 0) itemsHtml.push(`聖誕字母防蚊磚 × ${rec.cart.brick}`);
-        if (rec.cart.soap > 0)  itemsHtml.push(`聖誕主題手工皂 × ${rec.cart.soap}`);
-        if (rec.cart.seal > 0)  itemsHtml.push(`傳國玉璽防蚊磚 × ${rec.cart.seal}`);
+        const rc = rec.cart || {};
+        const thLabel = rec.threadingSummary || (rec.threadingService ? '打孔穿線' : '');
+        if ((rc.brick || 0) > 0)    itemsHtml.push(`聖誕字母防蚊磚 × ${rc.brick}${thLabel ? `（${thLabel}）` : ''}`);
+        if ((rc.soap || 0) > 0)     itemsHtml.push(`聖誕主題手工皂 × ${rc.soap}`);
+        if ((rc.seal || 0) > 0)     itemsHtml.push(`傳國玉璽防蚊磚 × ${rc.seal}`);
+        if ((rc.blindbox || 0) > 0) itemsHtml.push(`神秘盲盒隨機字母 × ${rc.blindbox}`);
+        itemsHtml.push('贈：隨機聖誕主題小防蚊磚（隨機加贈）');
 
         document.getElementById('ticket-details').innerHTML = `
           <div class="flex justify-between gap-2"><span class="text-ink-400">預約人</span><span class="font-semibold text-pine-900">${escapeHtml(formatOwner(rec))}</span></div>
           <div class="flex justify-between gap-2"><span class="text-ink-400">預計取貨</span><span class="font-medium text-pine-900">${escapeHtml(rec.pickupDate)}</span></div>
-          <div class="flex justify-between gap-2"><span class="text-ink-400">預約品項</span><span class="font-medium text-pine-900 text-right">${itemsHtml.join('、')}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-ink-400">預約品項</span><span class="font-medium text-pine-900 text-right">${escapeHtml(itemsHtml.join('、'))}</span></div>
           <div class="flex justify-between gap-2"><span class="text-ink-400">字母與備註</span><span class="font-medium text-pine-900 text-right">${escapeHtml(rec.notes || '無')}</span></div>
           <div class="pt-2 border-t border-ivory-200 flex justify-between items-baseline">
             <span class="font-semibold text-pine-900">應付善款（無找零）</span>
@@ -2157,7 +2874,7 @@
 
         const filtered = state.reservations.map((rec, idx) => ({ rec, idx })).filter(({ rec }) => {
           if (!q) return true;
-          return `${rec.code} ${rec.className} ${rec.name} ${rec.notes}`.toLowerCase().includes(q);
+          return `${rec.code || ''} ${rec.className || ''} ${rec.name || ''} ${rec.notes || ''} ${rec.threadingSummary || ''}`.toLowerCase().includes(q);
         });
 
         if (filtered.length === 0) {
@@ -2166,10 +2883,13 @@
         }
 
         container.innerHTML = filtered.map(({ rec, idx }) => {
+          const rc = rec.cart || {};
           const items = [];
-          if (rec.cart.brick > 0) items.push(`防蚊磚 × ${rec.cart.brick}`);
-          if (rec.cart.soap > 0)  items.push(`手工皂 × ${rec.cart.soap}`);
-          if (rec.cart.seal > 0)  items.push(`傳國玉璽 × ${rec.cart.seal}`);
+          const thLabel = rec.threadingSummary || (rec.threadingService ? '打孔穿線' : '');
+          if ((rc.brick || 0) > 0)    items.push(`防蚊磚 × ${rc.brick}${thLabel ? `(${thLabel})` : ''}`);
+          if ((rc.soap || 0) > 0)     items.push(`手工皂 × ${rc.soap}`);
+          if ((rc.seal || 0) > 0)     items.push(`傳國玉璽 × ${rc.seal}`);
+          if ((rc.blindbox || 0) > 0) items.push(`神秘盲盒 × ${rc.blindbox}`);
           const syncPill = rec.cloudSynced === true
             ? `<span class="px-2 py-0.5 rounded-full bg-emerald-700/15 text-emerald-800 text-[11px] font-semibold">已同步雲端</span>`
             : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">僅存本機</span>`;
@@ -2185,7 +2905,7 @@
                   ${syncPill}
                   <span class="text-xs text-ink-400">${escapeHtml(rec.pickupDate)}</span>
                 </div>
-                <div class="text-sm font-medium text-pine-900">${items.join(' · ')} — <span class="text-berry-700 font-bold">${rec.total} 元</span></div>
+                <div class="text-sm font-medium text-pine-900">${escapeHtml(items.join(' · '))} — <span class="text-berry-700 font-bold">${rec.total} 元</span></div>
                 ${rec.notes ? `<div class="text-xs text-ink-600">備註：${escapeHtml(rec.notes)}</div>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -2337,7 +3057,7 @@
       function applyPresetBundle(key, scroll) {
         const b = BUNDLES[key];
         if (!b) return;
-        state.cart = { brick: b.brick, soap: b.soap, seal: b.seal };
+        state.cart = { brick: b.brick, soap: b.soap, seal: b.seal, blindbox: 0 };
         syncLettersToBrickQty();
         switchTab('studio');
         showToast(`已切換為「${b.label}」`);
@@ -2370,7 +3090,7 @@
           btn.addEventListener('click', () => {
             const item = btn.getAttribute('data-quick-add');
             const qty = Number(btn.getAttribute('data-qty') || 1);
-            state.cart[item] = (state.cart[item] || 0) + qty;
+            state.cart[item] = Math.min(500, Math.max(0, (state.cart[item] || 0) + qty));
             if (item === 'brick') syncLettersToBrickQty();
             else renderCart();
             switchTab('studio');
@@ -2391,19 +3111,32 @@
         document.querySelectorAll('[data-qty-delta]').forEach(btn => {
           btn.addEventListener('click', () => {
             const item = btn.getAttribute('data-item');
-            state.cart[item] = Math.max(0, (state.cart[item] || 0) + Number(btn.getAttribute('data-qty-delta')));
+            state.cart[item] = Math.min(500, Math.max(0, (state.cart[item] || 0) + Number(btn.getAttribute('data-qty-delta'))));
             if (item === 'brick') syncLettersToBrickQty();
             else renderCart();
           });
         });
 
         document.getElementById('clear-cart-btn').addEventListener('click', () => {
-          state.cart = { brick: 0, soap: 0, seal: 0 };
+          state.cart = { brick: 0, soap: 0, seal: 0, blindbox: 0 };
           state.letters = [];
+          state.threadingService = false;
+          state.strandCount = 1;
+          state.letterStrands = [];
+          state.strandColors = ['red', 'blue', 'red', 'blue'];
           renderCart();
           renderLetters();
           showToast('已清空預約品項與字母');
         });
+
+        const threadCheckbox = document.getElementById('opt-threading');
+        if (threadCheckbox) {
+          threadCheckbox.addEventListener('change', () => {
+            state.threadingService = Boolean(threadCheckbox.checked);
+            renderLetters();
+            showToast(state.threadingService ? '已勾選預約限定免費「打孔穿線」掛飾服務 🧵' : '已取消打孔穿線服務');
+          });
+        }
 
         // Letter preset words auto-sync brick count!
         document.querySelectorAll('[data-preset-word]').forEach(btn => {
@@ -2424,11 +3157,14 @@
         document.getElementById('history-search-input').addEventListener('input', renderHistory);
         document.getElementById('export-csv-btn').addEventListener('click', () => {
           if (!state.reservations.length) { showToast('目前尚無可匯出的預約紀錄'); return; }
-          const header = ['預約編號', '班級', '姓名', '聯絡方式', '預計取貨日期', '防蚊磚', '手工皂', '傳國玉璽', '優惠折抵', '應付善款', '備註'];
-          const rows = state.reservations.map(r => [
-            r.code, r.className, r.name, r.contact || '', r.pickupDate,
-            r.cart.brick, r.cart.soap, r.cart.seal, r.discount, r.total, (r.notes || '').replace(/"/g, '""')
-          ].map(v => `"${v}"`).join(','));
+          const header = ['預約編號', '班級', '姓名', '聯絡方式', '預計取貨日期', '防蚊磚', '手工皂', '傳國玉璽', '神秘盲盒', '打孔穿線', '優惠折抵', '應付善款', '備註'];
+          const rows = state.reservations.map(r => {
+            const rc = r.cart || {};
+            return [
+              r.code || '', r.className || '', r.name || '', r.contact || '', r.pickupDate || '',
+              rc.brick || 0, rc.soap || 0, rc.seal || 0, rc.blindbox || 0, r.threadingSummary || (r.threadingService ? '是' : '否'), r.discount || 0, r.total || 0, (r.notes || '').replace(/"/g, '""')
+            ].map(v => `"${v}"`).join(',');
+          });
           const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
           const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
           const url = URL.createObjectURL(blob);
@@ -2447,20 +3183,35 @@
           const rec = state.reservations.find(r => r.code === code);
           if (!rec) return;
           state.pendingCancelCode = code;
+          const rc = rec.cart || {};
           const items = [];
-          if (rec.cart.brick > 0) items.push(`防蚊磚 × ${rec.cart.brick}`);
-          if (rec.cart.soap > 0)  items.push(`手工皂 × ${rec.cart.soap}`);
-          if (rec.cart.seal > 0)  items.push(`傳國玉璽 × ${rec.cart.seal}`);
+          if ((rc.brick || 0) > 0)    items.push(`防蚊磚 × ${rc.brick}`);
+          if ((rc.soap || 0) > 0)     items.push(`手工皂 × ${rc.soap}`);
+          if ((rc.seal || 0) > 0)     items.push(`傳國玉璽 × ${rc.seal}`);
+          if ((rc.blindbox || 0) > 0) items.push(`神秘盲盒 × ${rc.blindbox}`);
           document.getElementById('cancel-confirm-desc').innerHTML =
-            `預約編號 <strong class="font-mono text-pine-900">${escapeHtml(rec.code)}</strong>（${escapeHtml(rec.pickupDate)}）<br>品項：${items.join('、')} · 應付 ${rec.total} 元`;
+            `預約編號 <strong class="font-mono text-pine-900">${escapeHtml(rec.code)}</strong>（${escapeHtml(rec.pickupDate)}）<br>品項：${escapeHtml(items.join('、'))} · 應付 ${rec.total} 元`;
           document.getElementById('cancel-confirm-modal').classList.remove('hidden');
         };
 
         // Step 1: Reservation submit -> open confirmation modal (prevent accidental clicks)
         document.getElementById('reservation-form').addEventListener('submit', (e) => {
           e.preventDefault();
+          if (isReservationClosed()) {
+            applyDeadlineState();
+            showToast('線上預約已於 12/17（週四）16:40 截止，現場仍可選購現貨！');
+            return;
+          }
           const totals = computeTotals(state.cart);
           if (totals.totalCount === 0) { showToast('請至少選擇 1 件預約商品喔！'); return; }
+
+          const tv = validateThreadingStrands();
+          if (!tv.ok) {
+            showToast(tv.message);
+            const tc = document.getElementById('threading-service-card');
+            if (tc) tc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
 
           const pickupDate = document.getElementById('res-date').value;
           if (!pickupDate) { showToast('請先選擇預計取貨日期'); return; }
@@ -2468,24 +3219,36 @@
           const className = document.getElementById('res-class').value.trim();
           const name = document.getElementById('res-name').value.trim();
           const contact = document.getElementById('res-contact').value.trim();
-          const notes = document.getElementById('res-letters').value.trim();
+          const wantsThreading = Boolean(state.threadingService && (state.cart.brick || 0) >= 2);
+          const threadingSummary = wantsThreading ? formatThreadingSummary() : '';
+          let notes = document.getElementById('res-letters').value.trim();
+          if (state.tileFinish === 'pink' && state.cart.brick > 0 && !notes.includes('櫻花粉')) {
+            notes = notes ? `${notes}｜色調：櫻花粉` : '色調：櫻花粉';
+          }
+          if (threadingSummary && !notes.includes('打孔穿線')) {
+            notes = notes ? `${notes}｜打孔穿線：${threadingSummary}` : `打孔穿線：${threadingSummary}`;
+          }
 
           state.pendingOrder = {
             className, name, pickupDate, contact, notes,
             letters: state.letters.join(''),
             tileFinish: state.tileFinish,
+            threadingService: wantsThreading,
+            threadingSummary,
             cart: { ...state.cart },
             subtotal: totals.subtotal, discount: totals.discount, total: totals.total
           };
 
           const itemsHtml = [];
-          if (state.cart.brick > 0) itemsHtml.push(`聖誕字母防蚊磚 × ${state.cart.brick}`);
-          if (state.cart.soap > 0)  itemsHtml.push(`聖誕主題手工皂 × ${state.cart.soap}`);
-          if (state.cart.seal > 0)  itemsHtml.push(`傳國玉璽防蚊磚 × ${state.cart.seal}`);
+          if (state.cart.brick > 0)    itemsHtml.push(`聖誕字母防蚊磚 × ${state.cart.brick}${threadingSummary ? `（${threadingSummary}）` : ''}`);
+          if (state.cart.soap > 0)     itemsHtml.push(`聖誕主題手工皂 × ${state.cart.soap}`);
+          if (state.cart.seal > 0)     itemsHtml.push(`傳國玉璽防蚊磚 × ${state.cart.seal}`);
+          if (state.cart.blindbox > 0) itemsHtml.push(`神秘盲盒隨機字母 × ${state.cart.blindbox}`);
+          itemsHtml.push('贈：隨機聖誕主題小防蚊磚（隨機加贈）');
 
           document.getElementById('confirm-order-summary').innerHTML = `
             <div class="flex justify-between gap-2"><span class="text-ink-400">取貨日期</span><span class="font-semibold text-pine-900">${escapeHtml(pickupDate)}</span></div>
-            <div class="flex justify-between gap-2"><span class="text-ink-400">預約品項</span><span class="font-medium text-pine-900 text-right">${itemsHtml.join('、')}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-ink-400">預約品項</span><span class="font-medium text-pine-900 text-right">${escapeHtml(itemsHtml.join('、'))}</span></div>
             ${notes ? `<div class="flex justify-between gap-2"><span class="text-ink-400">字母備註</span><span class="font-medium text-pine-900 text-right">${escapeHtml(notes)}</span></div>` : ''}
             <div class="pt-2 border-t border-ivory-200 flex justify-between items-baseline">
               <span class="font-semibold text-pine-900">現場應付善款</span>
@@ -2507,6 +3270,12 @@
         });
 
         document.getElementById('final-confirm-order-btn').addEventListener('click', async () => {
+          if (isReservationClosed()) {
+            closeConfirmModal();
+            applyDeadlineState();
+            showToast('線上預約已於 12/17（週四）16:40 截止，目前不再接受線上新預約！');
+            return;
+          }
           if (!state.pendingOrder) return;
           const btn = document.getElementById('final-confirm-order-btn');
           const origBtnText = btn.textContent;
@@ -2607,9 +3376,9 @@
         // Ticket modal actions
         document.getElementById('close-ticket-modal').addEventListener('click', () => document.getElementById('ticket-modal').classList.add('hidden'));
         document.getElementById('ticket-modal').addEventListener('click', (e) => {
-          if (e.target.id === 'ticket-modal') document.getElementById('ticket-modal').classList.add('hidden');
-            document.getElementById('confirm-order-modal').classList.add('hidden');
-            document.getElementById('cancel-confirm-modal').classList.add('hidden');
+          if (e.target.id === 'ticket-modal') {
+            document.getElementById('ticket-modal').classList.add('hidden');
+          }
         });
         document.getElementById('download-png-btn').addEventListener('click', () => {
           if (state.activeTicket) downloadVoucherPng(state.activeTicket);
@@ -2680,6 +3449,7 @@
             document.getElementById('confirm-order-modal').classList.add('hidden');
             document.getElementById('cancel-confirm-modal').classList.add('hidden');
             document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('qa-modal').classList.add('hidden');
             mascotModal.classList.add('hidden');
           } else if (lbOpen && e.key === 'ArrowLeft') {
             showLightboxAt(state.lightboxIdx - 1);
@@ -2775,6 +3545,550 @@
         requestAnimationFrame(tick);
       }
 
+      // ---- Private Zero-Login Q&A Message Board ----
+      const QA_STORAGE_KEY = 'charity_sale_2026_qa_threads_v1';
+      const QA_CODE_RE = /^QA26-[A-Z0-9]{6}-[A-Z0-9]{6}$/;
+      const qaState = {
+        activeCode: '',
+        threads: {},
+        unreadByUser: false,
+        syncStatus: ''
+      };
+
+      function generateQaQueryCode() {
+        const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const raw = [];
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const bytes = new Uint8Array(12);
+          window.crypto.getRandomValues(bytes);
+          for (let i = 0; i < 12; i++) raw.push(alphabet[bytes[i] % alphabet.length]);
+        } else {
+          for (let i = 0; i < 12; i++) raw.push(alphabet[Math.floor(Math.random() * alphabet.length)]);
+        }
+        return `QA26-${raw.slice(0, 6).join('')}-${raw.slice(6, 12).join('')}`;
+      }
+
+      function loadQaStore() {
+        try {
+          const raw = localStorage.getItem(QA_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              qaState.activeCode = typeof parsed.activeCode === 'string' && QA_CODE_RE.test(parsed.activeCode) ? parsed.activeCode : '';
+              qaState.threads = parsed.threads && typeof parsed.threads === 'object' ? parsed.threads : {};
+            }
+          }
+        } catch (e) {
+          qaState.activeCode = '';
+          qaState.threads = {};
+        }
+      }
+
+      function saveQaStore() {
+        try {
+          localStorage.setItem(QA_STORAGE_KEY, JSON.stringify({
+            activeCode: qaState.activeCode,
+            threads: qaState.threads
+          }));
+        } catch (e) { /* ignore sandbox storage restriction */ }
+      }
+
+      function ensureActiveQaThread() {
+        const hashMatch = (window.location.hash || '').match(/qa=(QA26-[A-Z0-9]{6}-[A-Z0-9]{6})/i);
+        let code = '';
+        if (hashMatch && hashMatch[1]) {
+          code = hashMatch[1].toUpperCase();
+        } else if (qaState.activeCode && QA_CODE_RE.test(qaState.activeCode)) {
+          code = qaState.activeCode;
+        } else {
+          do {
+            code = generateQaQueryCode();
+          } while (qaState.threads[code]);
+        }
+        if (!qaState.threads[code] || typeof qaState.threads[code] !== 'object') {
+          qaState.threads[code] = { code, senderLabel: '', orderRef: '', messages: [] };
+        }
+        if (!Array.isArray(qaState.threads[code].messages)) {
+          qaState.threads[code].messages = [];
+        }
+        qaState.activeCode = code;
+        saveQaStore();
+        return qaState.threads[code];
+      }
+
+      function formatQaTime(iso) {
+        if (!iso) return '';
+        try {
+          return new Intl.DateTimeFormat('zh-HK', {
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(new Date(iso));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function syncQaOrderOptions() {
+        const select = document.getElementById('qa-order-ref');
+        if (!select) return;
+        const prev = select.value;
+        const list = Array.isArray(state.reservations) ? state.reservations : [];
+        select.innerHTML = '<option value="">不關聯預約單（下單前也可問）</option>' + list.map(r => (
+          `<option value="${escapeHtml(r.code)}">關聯預約：${escapeHtml(r.code)}</option>`
+        )).join('');
+        if (prev && Array.from(select.options).some(o => o.value === prev)) {
+          select.value = prev;
+        }
+      }
+
+      function renderQaBadges() {
+        const thread = qaState.activeCode ? qaState.threads[qaState.activeCode] : null;
+        const count = thread && Array.isArray(thread.messages) ? thread.messages.length : 0;
+        const hasUnread = Boolean(qaState.unreadByUser);
+        const contactBadge = document.getElementById('contact-qa-badge');
+        const footerBadge = document.getElementById('footer-qa-badge');
+        if (contactBadge) {
+          if (hasUnread) {
+            contactBadge.textContent = '有新回覆';
+            contactBadge.className = 'px-2 py-0.5 rounded-full bg-berry-600 text-ivory-50 text-[10px] font-bold leading-none animate-pulse';
+          } else if (count > 0) {
+            contactBadge.textContent = `${count} 則對話`;
+            contactBadge.className = 'px-2 py-0.5 rounded-full bg-gold-400 text-pine-950 text-[10px] font-bold leading-none';
+          } else {
+            contactBadge.className = 'hidden px-2 py-0.5 rounded-full bg-gold-400 text-pine-950 text-[10px] font-bold leading-none';
+          }
+        }
+        if (footerBadge) {
+          if (hasUnread) {
+            footerBadge.textContent = '新回覆';
+            footerBadge.className = 'px-1.5 py-0.5 rounded-full bg-berry-600 text-ivory-50 text-[10px] font-bold leading-none';
+          } else if (count > 0) {
+            footerBadge.textContent = String(count);
+            footerBadge.className = 'px-1.5 py-0.5 rounded-full bg-gold-400 text-pine-950 text-[10px] font-bold leading-none';
+          } else {
+            footerBadge.className = 'hidden px-1.5 py-0.5 rounded-full bg-gold-400 text-pine-950 text-[10px] font-bold leading-none';
+          }
+        }
+      }
+
+      function setQaSyncStatus(text, isError) {
+        qaState.syncStatus = text || '';
+        const el = document.getElementById('qa-sync-status');
+        if (!el) return;
+        if (!text) {
+          el.classList.add('hidden');
+          el.textContent = '';
+          return;
+        }
+        el.textContent = text;
+        el.className = isError
+          ? 'text-[10px] font-semibold text-berry-700'
+          : 'text-[10px] font-semibold text-emerald-700';
+      }
+
+      async function fetchQaThreadFromCloud(code, markRead) {
+        if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !QA_CODE_RE.test(code || '')) return { ok: false };
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_qa_thread_by_code`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              p_query_code: code,
+              p_mark_read: Boolean(markRead)
+            }),
+            signal: controller ? controller.signal : undefined
+          });
+          if (!res.ok) return { ok: false };
+          const data = await res.json();
+          return { ok: true, data };
+        } catch (err) {
+          return { ok: false };
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      async function postQaMessageToCloud(code, content, senderLabel, orderRef) {
+        if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return { ok: false, error: '未設定雲端連線' };
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/post_qa_user_message`, {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              p_query_code: code,
+              p_content: content,
+              p_sender_label: senderLabel || '',
+              p_order_code: orderRef || ''
+            }),
+            signal: controller ? controller.signal : undefined
+          });
+          if (!res.ok) return { ok: false, error: '雲端送出失敗，請稍後再試（內容已保留）' };
+          const data = await res.json();
+          if (!data || data.ok !== true) {
+            return { ok: false, error: (data && data.error) || '雲端送出失敗，請稍後再試' };
+          }
+          return { ok: true, data };
+        } catch (err) {
+          return { ok: false, error: '網路連線逾時，請稍後再試（內容已保留）' };
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      async function refreshActiveQaThreadFromCloud(markRead) {
+        const code = qaState.activeCode;
+        if (!code || !SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return false;
+        setQaSyncStatus('雲端同步中…', false);
+        const res = await fetchQaThreadFromCloud(code, markRead);
+        if (!res.ok || !res.data) {
+          setQaSyncStatus('本機暫存（雲端稍後重試）', true);
+          return false;
+        }
+        if (qaState.activeCode !== code) return false;
+        if (res.data.found) {
+          const prev = qaState.threads[code] || { code, senderLabel: '', orderRef: '', messages: [] };
+          qaState.threads[code] = {
+            code,
+            senderLabel: res.data.senderLabel || prev.senderLabel || '',
+            orderRef: res.data.orderRef || prev.orderRef || '',
+            messages: Array.isArray(res.data.messages) ? res.data.messages : []
+          };
+          qaState.unreadByUser = Boolean(res.data.unreadByUser);
+          saveQaStore();
+          setQaSyncStatus('已同步雲端', false);
+          renderQaModal();
+          return true;
+        } else {
+          qaState.unreadByUser = false;
+          setQaSyncStatus('雲端待建立（送出首則提問即建檔）', false);
+          renderQaBadges();
+          return false;
+        }
+      }
+
+      function renderQaModal() {
+        const thread = ensureActiveQaThread();
+        const codeEl = document.getElementById('qa-query-code');
+        if (codeEl) codeEl.textContent = thread.code;
+
+        const senderInput = document.getElementById('qa-sender-label');
+        if (senderInput && document.activeElement !== senderInput) {
+          senderInput.value = thread.senderLabel || '';
+        }
+        const orderSelect = document.getElementById('qa-order-ref');
+        if (orderSelect && thread.orderRef && Array.from(orderSelect.options).some(o => o.value === thread.orderRef)) {
+          orderSelect.value = thread.orderRef;
+        }
+
+        const simBar = document.getElementById('qa-preview-sim-bar');
+        if (simBar) {
+          simBar.classList.toggle('hidden', Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY));
+        }
+
+        const listEl = document.getElementById('qa-messages-list');
+        if (listEl) {
+          if (thread.messages.length === 0) {
+            listEl.innerHTML = `
+              <div class="rounded-2xl bg-white border border-ivory-300 p-3.5 text-xs text-ink-600 leading-relaxed space-y-1.5">
+                <div class="flex items-center gap-1.5 font-bold text-pine-900">
+                  <span class="px-2 py-0.5 rounded-full bg-gold-400/25 text-pine-900 text-[10px]">暖冬手作坊 · 組員</span>
+                  <span>歡迎私密提問</span>
+                </div>
+                <p>哈囉！這裡是不需登入、只有你本人與組員看得到的專屬私密提問箱。任何字母搭配、穿線、成分或取貨問題都可以直接問！請記得用同一台裝置＋瀏覽器回來查看回覆，或先複製上方查詢碼備存。</p>
+              </div>
+            `;
+          } else {
+            listEl.innerHTML = thread.messages.map(m => {
+              if (m.sender === 'admin') {
+                return `
+                  <div class="flex flex-col items-start space-y-1">
+                    <div class="text-[10px] text-ink-600 flex items-center gap-1.5 px-1">
+                      <span class="px-1.5 py-0.5 rounded bg-gold-400/25 text-pine-900 font-bold">組員回覆</span>
+                      <span>${escapeHtml(formatQaTime(m.createdAt))}</span>
+                    </div>
+                    <div class="max-w-[85%] rounded-2xl rounded-bl-sm bg-white border border-gold-500/45 text-pine-900 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-wrap break-words">${escapeHtml(m.text)}</div>
+                  </div>
+                `;
+              }
+              const metaParts = ['我'];
+              if (m.senderLabel) metaParts.push(m.senderLabel);
+              if (m.orderRef) metaParts.push('單號 ' + m.orderRef);
+              const tStr = formatQaTime(m.createdAt);
+              if (tStr) metaParts.push(tStr);
+              return `
+                <div class="flex flex-col items-end space-y-1">
+                  <div class="text-[10px] text-ink-400 px-1 text-right">${escapeHtml(metaParts.join(' · '))}</div>
+                  <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-pine-900 text-ivory-50 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-wrap break-words">${escapeHtml(m.text)}</div>
+                </div>
+              `;
+            }).join('');
+          }
+          listEl.scrollTop = listEl.scrollHeight;
+        }
+        renderQaBadges();
+      }
+
+      function openQaModal() {
+        ensureActiveQaThread();
+        syncQaOrderOptions();
+        renderQaModal();
+        const modal = document.getElementById('qa-modal');
+        if (modal) modal.classList.remove('hidden');
+        refreshActiveQaThreadFromCloud(true);
+      }
+
+      function closeQaModal() {
+        const modal = document.getElementById('qa-modal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function initQaBoard() {
+        loadQaStore();
+        const hashMatch = (window.location.hash || '').match(/qa=(QA26-[A-Z0-9]{6}-[A-Z0-9]{6})/i);
+        if (hashMatch && hashMatch[1]) {
+          ensureActiveQaThread();
+          openQaModal();
+        } else if (qaState.activeCode) {
+          fetchQaThreadFromCloud(qaState.activeCode, false).then(res => {
+            if (res.ok && res.data && res.data.found) {
+              const prev = qaState.threads[qaState.activeCode] || { code: qaState.activeCode, senderLabel: '', orderRef: '', messages: [] };
+              qaState.threads[qaState.activeCode] = {
+                code: qaState.activeCode,
+                senderLabel: res.data.senderLabel || prev.senderLabel || '',
+                orderRef: res.data.orderRef || prev.orderRef || '',
+                messages: Array.isArray(res.data.messages) ? res.data.messages : []
+              };
+              qaState.unreadByUser = Boolean(res.data.unreadByUser);
+              saveQaStore();
+              renderQaBadges();
+            }
+          });
+        }
+        renderQaBadges();
+
+        document.querySelectorAll('[data-open-qa-modal="true"]').forEach(btn => {
+          btn.addEventListener('click', openQaModal);
+        });
+
+        const closeBtn = document.getElementById('close-qa-modal');
+        if (closeBtn) closeBtn.addEventListener('click', closeQaModal);
+
+        const qaModal = document.getElementById('qa-modal');
+        if (qaModal) {
+          qaModal.addEventListener('click', (e) => {
+            if (e.target.id === 'qa-modal') closeQaModal();
+          });
+        }
+
+        const copyBtn = document.getElementById('qa-copy-code-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            ensureActiveQaThread();
+            copyText(qaState.activeCode, '已複製專屬查詢碼！換裝置或換瀏覽器時可貼上找回對話');
+          });
+        }
+
+        const toggleLookupBtn = document.getElementById('qa-toggle-lookup-btn');
+        const lookupPanel = document.getElementById('qa-lookup-panel');
+        const lookupInput = document.getElementById('qa-lookup-input');
+        if (toggleLookupBtn && lookupPanel) {
+          toggleLookupBtn.addEventListener('click', () => {
+            lookupPanel.classList.toggle('hidden');
+            if (!lookupPanel.classList.contains('hidden') && lookupInput) {
+              lookupInput.focus();
+            }
+          });
+        }
+
+        const refreshQaBtn = document.getElementById('qa-refresh-btn');
+        if (refreshQaBtn) {
+          refreshQaBtn.addEventListener('click', async () => {
+            ensureActiveQaThread();
+            const ok = await refreshActiveQaThreadFromCloud(true);
+            showToast(ok ? '已同步最新私密對話！' : '已檢查雲端（尚無新回覆或網路忙碌）');
+          });
+        }
+
+        async function handleQaLookup() {
+          if (!lookupInput) return;
+          const raw = lookupInput.value.trim().toUpperCase();
+          if (!QA_CODE_RE.test(raw)) {
+            showToast('查詢碼格式不正確，請輸入 QA26-XXXXXX-XXXXXX');
+            return;
+          }
+          const hadLocalThread = Boolean(qaState.threads[raw] && Array.isArray(qaState.threads[raw].messages) && qaState.threads[raw].messages.length > 0);
+          qaState.activeCode = raw;
+          qaState.unreadByUser = false;
+          if (!qaState.threads[raw]) {
+            qaState.threads[raw] = { code: raw, senderLabel: '', orderRef: '', messages: [] };
+          }
+          saveQaStore();
+          if (lookupPanel) lookupPanel.classList.add('hidden');
+          lookupInput.value = '';
+          renderQaModal();
+
+          const foundCloud = await refreshActiveQaThreadFromCloud(true);
+          if (foundCloud) {
+            showToast(`已從雲端找回查詢碼 ${raw} 的私密對話紀錄！`);
+          } else if (hadLocalThread) {
+            showToast(`已切換至本機查詢碼 ${raw}！`);
+          } else {
+            showToast(`已切換至查詢碼 ${raw}（目前尚無對話紀錄，可直接於下方發問）`);
+          }
+        }
+
+        const lookupSubmitBtn = document.getElementById('qa-lookup-submit-btn');
+        if (lookupSubmitBtn) lookupSubmitBtn.addEventListener('click', handleQaLookup);
+        if (lookupInput) {
+          lookupInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleQaLookup();
+            }
+          });
+        }
+
+        const newThreadBtn = document.getElementById('qa-new-thread-btn');
+        if (newThreadBtn) {
+          newThreadBtn.addEventListener('click', () => {
+            let newCode = '';
+            do {
+              newCode = generateQaQueryCode();
+            } while (qaState.threads[newCode]);
+            qaState.activeCode = newCode;
+            qaState.unreadByUser = false;
+            qaState.threads[newCode] = { code: newCode, senderLabel: '', orderRef: '', messages: [] };
+            saveQaStore();
+            setQaSyncStatus('', false);
+            if (lookupPanel) lookupPanel.classList.add('hidden');
+            renderQaModal();
+            showToast(`已建立新的專屬查詢碼：${newCode}`);
+          });
+        }
+
+        const msgInput = document.getElementById('qa-message-input');
+        const charCountEl = document.getElementById('qa-char-count');
+        function updateQaCharCount() {
+          if (!msgInput || !charCountEl) return;
+          charCountEl.textContent = `${msgInput.value.length} / 500`;
+        }
+        if (msgInput) {
+          msgInput.addEventListener('input', updateQaCharCount);
+        }
+
+        document.querySelectorAll('[data-qa-prompt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!msgInput) return;
+            msgInput.value = btn.getAttribute('data-qa-prompt') || '';
+            updateQaCharCount();
+            msgInput.focus();
+          });
+        });
+
+        const qaForm = document.getElementById('qa-form');
+        if (qaForm) {
+          qaForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!msgInput) return;
+            const text = msgInput.value.trim().slice(0, 500);
+            if (!text) {
+              showToast('請先輸入想詢問的問題喔！');
+              return;
+            }
+            const senderInput = document.getElementById('qa-sender-label');
+            const orderSelect = document.getElementById('qa-order-ref');
+            const senderLabel = senderInput ? senderInput.value.trim().slice(0, 30) : '';
+            const orderRef = orderSelect ? orderSelect.value.trim() : '';
+
+            const thread = ensureActiveQaThread();
+            const sendBtn = document.getElementById('qa-send-btn');
+            const origSendText = sendBtn ? sendBtn.textContent : '送出私密提問';
+            if (sendBtn) {
+              sendBtn.disabled = true;
+              sendBtn.textContent = '送出中…';
+            }
+
+            let messageObj = {
+              id: 'm-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+              sender: 'user',
+              text,
+              senderLabel,
+              orderRef,
+              createdAt: new Date().toISOString()
+            };
+
+            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+              const cloudRes = await postQaMessageToCloud(thread.code, text, senderLabel, orderRef);
+              if (sendBtn) {
+                sendBtn.disabled = false;
+                sendBtn.textContent = origSendText;
+              }
+              if (!cloudRes.ok) {
+                showToast(cloudRes.error || '送出失敗，請稍後再試（內容已保留）');
+                return;
+              }
+              if (cloudRes.data && cloudRes.data.message) {
+                messageObj = {
+                  ...cloudRes.data.message,
+                  senderLabel,
+                  orderRef
+                };
+              }
+              setQaSyncStatus('已同步雲端', false);
+            } else if (sendBtn) {
+              sendBtn.disabled = false;
+              sendBtn.textContent = origSendText;
+            }
+
+            thread.senderLabel = senderLabel;
+            thread.orderRef = orderRef;
+            thread.messages.push(messageObj);
+            qaState.unreadByUser = false;
+            saveQaStore();
+            msgInput.value = '';
+            updateQaCharCount();
+            renderQaModal();
+            showToast(SUPABASE_URL
+              ? '已送出私密提問並同步雲端！請使用同一瀏覽器重開查看，或複製查詢碼備存'
+              : '已送出私密提問！請使用同一瀏覽器重開查看，或複製查詢碼備存');
+          });
+        }
+
+        const demoReplyBtn = document.getElementById('qa-demo-reply-btn');
+        if (demoReplyBtn) {
+          demoReplyBtn.addEventListener('click', () => {
+            const thread = ensureActiveQaThread();
+            const lastUser = [...thread.messages].reverse().find(m => m.sender === 'user');
+            const snippet = lastUser ? lastUser.text.slice(0, 18) + (lastUser.text.length > 18 ? '…' : '') : '';
+            const replyText = snippet
+              ? `收到你的提問（「${snippet}」）囉！正式上線後，組員在後台回覆的訊息就會像這樣即時顯示在你的專屬私密視窗中，其他人都看不到～`
+              : '收到你的提問囉！正式上線後，組員在後台回覆的訊息就會像這樣即時顯示在你的專屬私密視窗中，其他人都看不到～';
+            thread.messages.push({
+              id: 'm-adm-' + Date.now(),
+              sender: 'admin',
+              text: replyText,
+              createdAt: new Date().toISOString()
+            });
+            saveQaStore();
+            renderQaModal();
+            showToast('已模擬顯示一則組員回覆！');
+          });
+        }
+      }
+
       window.addEventListener('DOMContentLoaded', () => {
         if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         loadReservations();
@@ -2789,6 +4103,7 @@
         renderCart();
         renderLetters();
         renderHistory();
+        initQaBoard();
       });
     })();
   </script>

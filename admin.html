@@ -98,6 +98,11 @@
       border: 1px solid rgba(232, 210, 163, 0.85);
       color: #4A3009;
     }
+    .wax-tile-pink {
+      background: linear-gradient(145deg, #FFF0F5 0%, #F7C1D2 58%, #E49AB2 100%);
+      border: 1px solid rgba(235, 160, 185, 0.7);
+      color: #7A2847;
+    }
     @media print {
       body { background: #FFFFFF !important; color: #000000 !important; }
       .no-print { display: none !important; }
@@ -231,11 +236,31 @@
     <!-- DASHBOARD VIEW -->
     <section id="view-dashboard" class="hidden space-y-6">
 
+      <!-- Dashboard Workspace Switcher Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ivory-300 pb-3 no-print">
+        <div class="inline-flex rounded-full bg-ivory-200 p-1 gap-1">
+          <button type="button" id="admin-tab-orders"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pine-900 text-ivory-50 transition-all inline-flex items-center gap-1.5">
+            <i data-lucide="package-check" class="w-4 h-4 text-gold-300"></i>
+            <span>預約訂單與備料</span>
+          </button>
+          <button type="button" id="admin-tab-qa"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-ink-600 hover:text-pine-900 transition-all inline-flex items-center gap-1.5">
+            <i data-lucide="message-circle-question" class="w-4 h-4"></i>
+            <span>私密提問箱</span>
+            <span id="admin-qa-unread-badge" class="hidden px-2 py-0.5 rounded-full bg-berry-600 text-ivory-50 text-[10px] font-bold leading-none">0</span>
+          </button>
+        </div>
+        <p id="last-updated-text" class="text-xs text-ink-400">載入中…</p>
+      </div>
+
+      <div id="admin-panel-orders" class="space-y-6">
+
       <!-- Top Action Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3 no-print">
         <div>
           <h2 class="font-serif text-2xl font-bold text-pine-900">預約總覽與備料看板</h2>
-          <p id="last-updated-text" class="text-xs text-ink-400 mt-0.5">載入中…</p>
+          <p class="text-xs text-ink-400 mt-0.5">支援 26 字母統計、打孔穿線紅／藍線提醒與神秘盲盒數量追蹤</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -287,18 +312,22 @@
         </div>
 
         <div class="rounded-2xl bg-ivory-50 border border-ivory-300 p-5 shadow-card print-flat">
-          <div class="text-xs font-semibold text-ink-400">手工皂 &amp; 傳國玉璽</div>
-          <div class="mt-2 flex items-baseline gap-4">
+          <div class="text-xs font-semibold text-ink-400">手工皂 · 玉璽 · 神秘盲盒</div>
+          <div class="mt-2 flex flex-wrap items-baseline gap-3">
             <div>
               <span id="kpi-soap-qty" class="font-serif text-2xl font-bold text-pine-900">0</span>
-              <span class="text-xs text-ink-400 ml-0.5">塊皂</span>
+              <span class="text-xs text-ink-400 ml-0.5">皂</span>
             </div>
             <div>
               <span id="kpi-seal-qty" class="font-serif text-2xl font-bold text-gold-600">0</span>
-              <span class="text-xs text-ink-400 ml-0.5">尊玉璽</span>
+              <span class="text-xs text-ink-400 ml-0.5">玉璽</span>
+            </div>
+            <div>
+              <span id="kpi-blindbox-qty" class="font-serif text-2xl font-bold text-berry-700">0</span>
+              <span class="text-xs text-ink-400 ml-0.5">盲盒</span>
             </div>
           </div>
-          <div id="kpi-soap-seal-pending" class="mt-2 text-[11px] text-ink-600">尚待備貨：0 皂 · 0 玉璽</div>
+          <div id="kpi-soap-seal-pending" class="mt-2 text-[11px] text-ink-600">尚待備貨：0 皂 · 0 玉璽 · 0 盲盒</div>
         </div>
       </div>
 
@@ -313,11 +342,11 @@
             <select id="tally-date-filter"
               class="rounded-full border border-ivory-300 bg-white px-3.5 py-1.5 text-xs font-medium text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
               <option value="all">全部取貨日期</option>
-              <option value="2026-12-14（週一 · 開幕日）">12月14日（週一）</option>
-              <option value="2026-12-15（週二）">12月15日（週二）</option>
-              <option value="2026-12-16（週三）">12月16日（週三）</option>
-              <option value="2026-12-17（週四）">12月17日（週四）</option>
-              <option value="2026-12-18（週五 · 閉幕日）">12月18日（週五）</option>
+              <option value="2026-12-14">12月14日（週一）</option>
+              <option value="2026-12-15">12月15日（週二）</option>
+              <option value="2026-12-16">12月16日（週三）</option>
+              <option value="2026-12-17">12月17日（週四）</option>
+              <option value="2026-12-18">12月18日（週五）</option>
             </select>
             <select id="tally-status-filter"
               class="rounded-full border border-ivory-300 bg-white px-3.5 py-1.5 text-xs font-medium text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
@@ -343,21 +372,25 @@
             <button type="button" data-status-tab="all" class="status-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900">全部</button>
           </div>
 
-          <!-- Search + Date Filter -->
+          <!-- Search + Date + Threading Filter -->
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="filter-threading-btn"
+              class="px-3.5 py-1.5 rounded-full border border-ivory-300 bg-white text-pine-900 hover:border-pine-900 text-xs font-semibold transition-colors">
+              🧵 僅看需打孔穿線
+            </button>
             <div class="relative flex-1 sm:flex-initial">
               <i data-lucide="search" class="w-3.5 h-3.5 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="order-search-input" type="text" placeholder="搜尋編號、班級、姓名、字母或備註…"
+              <input id="order-search-input" type="text" placeholder="搜尋編號、班級、姓名、字母或穿線…"
                 class="w-full sm:w-64 rounded-full border border-ivory-300 bg-white pl-9 pr-4 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
             </div>
             <select id="order-date-filter"
               class="rounded-full border border-ivory-300 bg-white px-3.5 py-1.5 text-xs font-medium text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
               <option value="all">全部取貨日期</option>
-              <option value="2026-12-14（週一 · 開幕日）">12月14日（週一）</option>
-              <option value="2026-12-15（週二）">12月15日（週二）</option>
-              <option value="2026-12-16（週三）">12月16日（週三）</option>
-              <option value="2026-12-17（週四）">12月17日（週四）</option>
-              <option value="2026-12-18（週五 · 閉幕日）">12月18日（週五）</option>
+              <option value="2026-12-14">12月14日（週一）</option>
+              <option value="2026-12-15">12月15日（週二）</option>
+              <option value="2026-12-16">12月16日（週三）</option>
+              <option value="2026-12-17">12月17日（週四）</option>
+              <option value="2026-12-18">12月18日（週五）</option>
             </select>
           </div>
         </div>
@@ -368,6 +401,51 @@
         </div>
 
         <div id="orders-container" class="space-y-3.5"></div>
+      </div>
+
+      </div>
+
+      <!-- PRIVATE Q&A INBOX PANEL -->
+      <div id="admin-panel-qa" class="hidden space-y-5 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-pine-900">同學私密提問箱</h2>
+            <p class="text-xs text-ink-400 mt-0.5">同學憑查詢碼一對一發問，僅本人與管理員可見；回覆後即時寫入雲端。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="qa-status-tabs" class="flex items-center gap-1.5">
+              <button type="button" data-qa-tab="all" class="qa-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pine-900 text-ivory-50">全部對話</button>
+              <button type="button" data-qa-tab="unread" class="qa-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900">待回覆</button>
+              <button type="button" data-qa-tab="resolved" class="qa-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900">已解決</button>
+            </div>
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="qa-search-input" type="text" placeholder="搜尋查詢碼、稱呼、單號或內容…"
+                class="w-56 rounded-full border border-ivory-300 bg-white pl-9 pr-4 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+            <button type="button" id="qa-refresh-btn"
+              class="px-3.5 py-1.5 rounded-full bg-white border border-ivory-300 text-pine-900 text-xs font-semibold hover:border-pine-900 inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>重新整理</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 rounded-3xl bg-ivory-50 border border-ivory-300 p-4 shadow-card space-y-2.5 max-h-[680px] overflow-y-auto">
+            <div class="flex items-center justify-between text-xs text-ink-400 px-1">
+              <span id="qa-list-summary">共 0 串對話</span>
+            </div>
+            <div id="qa-threads-list" class="space-y-2"></div>
+          </div>
+
+          <div id="qa-thread-detail" class="lg:col-span-7 rounded-3xl bg-ivory-50 border border-ivory-300 shadow-card overflow-hidden min-h-[420px] flex flex-col">
+            <div class="p-10 text-center text-ink-400 my-auto">
+              <p class="font-serif text-lg font-bold text-pine-900">請從左側選擇一筆提問對話</p>
+              <p class="text-xs mt-1">收到同學新訊息時會即時顯示未讀標記。</p>
+            </div>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -426,21 +504,30 @@
 
       const FINISH_META = {
         cream:    { label: '暖杏', tileCls: 'wax-tile-cream' },
+        pink:     { label: '櫻花粉', tileCls: 'wax-tile-pink' },
         herbal:   { label: '草本綠', tileCls: 'wax-tile-herbal' },
         goldfoil: { label: '金箔感', tileCls: 'wax-tile-goldfoil' }
       };
 
       const adminState = {
         authMode: 'login',
+        dashboardTab: 'orders',
         session: null,
         orders: [],
         statusTab: 'active',
         dateFilter: 'all',
+        threadingOnly: false,
         searchQuery: '',
         tallyDateFilter: 'all',
         tallyStatusFilter: 'todo',
         pendingDeleteId: null,
         realtimeChannel: null,
+        realtimeQaChannel: null,
+        qaThreads: [],
+        qaMessagesByThread: {},
+        qaTab: 'all',
+        qaSearch: '',
+        activeQaThreadId: null,
         lastSyncAt: null
       };
 
@@ -512,6 +599,30 @@
         return [];
       }
 
+      function getOrderBlindboxQty(row) {
+        const direct = Number(row.blindbox_qty) || 0;
+        if (direct > 0) return direct;
+        const notes = String(row.notes || '');
+        const m = notes.match(/神秘盲盒隨機字母[×x*]\s*(\d+)/);
+        return m && m[1] ? Number(m[1]) || 0 : 0;
+      }
+
+      function getOrderThreadingSummary(row) {
+        const direct = String(row.threading_summary || '').trim();
+        if (direct) return direct;
+        const notes = String(row.notes || '');
+        const m = notes.match(/打孔穿線[：:]\s*([^｜\n]+)/);
+        return m && m[1] ? m[1].trim() : '';
+      }
+
+      function formatThreadingBadgeHtml(summary) {
+        if (!summary) return '';
+        const highlighted = escapeHtml(summary)
+          .replace(/紅線/g, '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300 font-bold">紅線</span>')
+          .replace(/藍線/g, '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 font-bold">藍線</span>');
+        return `<div class="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-amber-50 border border-amber-300/80 px-3 py-1.5 text-xs text-pine-900 font-semibold"><span>🧵 打孔穿線：</span><span>${highlighted}</span></div>`;
+      }
+
       function formatOwner(row) {
         const cls = (row.class_name || '').trim();
         const nm = (row.name || '').trim();
@@ -569,6 +680,10 @@
           sb.removeChannel(adminState.realtimeChannel);
           adminState.realtimeChannel = null;
         }
+        if (adminState.realtimeQaChannel) {
+          sb.removeChannel(adminState.realtimeQaChannel);
+          adminState.realtimeQaChannel = null;
+        }
       }
 
       function startRealtime() {
@@ -597,6 +712,25 @@
             }
           )
           .subscribe();
+
+        adminState.realtimeQaChannel = sb
+          .channel('admin-qa-live')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'qa_threads' },
+            () => { fetchQaData(); }
+          )
+          .on(
+            'postgres_changes',
+            { event: 'INSERT', schema: 'public', table: 'qa_messages' },
+            (payload) => {
+              if (payload.new && payload.new.sender === 'user') {
+                showToast('收到同學新的私密提問！');
+              }
+              fetchQaData();
+            }
+          )
+          .subscribe();
       }
 
       async function fetchOrders() {
@@ -617,6 +751,32 @@
         renderDashboard();
       }
 
+      async function fetchQaData() {
+        const icon = document.querySelector('#qa-refresh-btn svg');
+        if (icon) icon.classList.add('animate-spin');
+        const [{ data: threads, error: tErr }, { data: messages, error: mErr }] = await Promise.all([
+          sb.from('qa_threads').select('*').order('last_message_at', { ascending: false }),
+          sb.from('qa_messages').select('*').order('created_at', { ascending: true }).order('id', { ascending: true })
+        ]);
+        if (icon) icon.classList.remove('animate-spin');
+
+        if (tErr || mErr) {
+          showToast('讀取私密提問箱失敗：' + ((tErr && tErr.message) || (mErr && mErr.message) || '未知錯誤'));
+          return;
+        }
+        adminState.qaThreads = Array.isArray(threads) ? threads : [];
+        const grouped = {};
+        for (const m of (Array.isArray(messages) ? messages : [])) {
+          if (!grouped[m.thread_id]) grouped[m.thread_id] = [];
+          grouped[m.thread_id].push(m);
+        }
+        adminState.qaMessagesByThread = grouped;
+        if (adminState.activeQaThreadId && !adminState.qaThreads.some(t => t.id === adminState.activeQaThreadId)) {
+          adminState.activeQaThreadId = null;
+        }
+        renderQaInbox();
+      }
+
       function renderKpis() {
         const orders = adminState.orders;
         const active = orders.filter(o => o.status !== 'cancelled');
@@ -627,6 +787,7 @@
         const todo = orders.filter(o => o.status === 'pending' || o.status === 'packed');
 
         const sumField = (list, key) => list.reduce((acc, o) => acc + (Number(o[key]) || 0), 0);
+        const sumBlindbox = (list) => list.reduce((acc, o) => acc + getOrderBlindboxQty(o), 0);
 
         document.getElementById('kpi-active-count').textContent = active.length;
         document.getElementById('kpi-status-breakdown').textContent =
@@ -640,8 +801,10 @@
 
         document.getElementById('kpi-soap-qty').textContent = sumField(active, 'soap_qty');
         document.getElementById('kpi-seal-qty').textContent = sumField(active, 'seal_qty');
+        const blindEl = document.getElementById('kpi-blindbox-qty');
+        if (blindEl) blindEl.textContent = sumBlindbox(active);
         document.getElementById('kpi-soap-seal-pending').textContent =
-          `尚待備貨：${sumField(todo, 'soap_qty')} 皂 · ${sumField(todo, 'seal_qty')} 玉璽`;
+          `尚待備貨：${sumField(todo, 'soap_qty')} 皂 · ${sumField(todo, 'seal_qty')} 玉璽 · ${sumBlindbox(todo)} 盲盒`;
 
         if (adminState.lastSyncAt) {
           document.getElementById('last-updated-text').textContent =
@@ -661,7 +824,7 @@
         });
 
         if (adminState.tallyDateFilter !== 'all') {
-          matchingOrders = matchingOrders.filter(o => o.pickup_date === adminState.tallyDateFilter);
+          matchingOrders = matchingOrders.filter(o => String(o.pickup_date || '').startsWith(adminState.tallyDateFilter));
         }
 
         let specifiedLetters = 0;
@@ -707,7 +870,11 @@
           if (adminState.statusTab !== 'active' && adminState.statusTab !== 'all' && row.status !== adminState.statusTab) {
             return false;
           }
-          if (adminState.dateFilter !== 'all' && row.pickup_date !== adminState.dateFilter) {
+          if (adminState.dateFilter !== 'all' && !String(row.pickup_date || '').startsWith(adminState.dateFilter)) {
+            return false;
+          }
+          const threadingSummary = getOrderThreadingSummary(row);
+          if (adminState.threadingOnly && !threadingSummary) {
             return false;
           }
           if (!q) return true;
@@ -718,6 +885,8 @@
             row.contact,
             row.letters,
             row.notes,
+            row.threading_summary,
+            threadingSummary,
             row.admin_memo,
             row.pickup_date
           ].join(' ').toLowerCase();
@@ -745,11 +914,14 @@
           const st = STATUS_META[row.status] || STATUS_META.pending;
           const fin = FINISH_META[row.tile_finish] || FINISH_META.cream;
           const letters = extractOrderLetters(row);
+          const blindboxQty = getOrderBlindboxQty(row);
+          const threadingSummary = getOrderThreadingSummary(row);
 
           const items = [];
           if (row.brick_qty > 0) items.push(`防蚊磚 × ${row.brick_qty}`);
           if (row.soap_qty > 0)  items.push(`手工皂 × ${row.soap_qty}`);
           if (row.seal_qty > 0)  items.push(`傳國玉璽 × ${row.seal_qty}`);
+          if (blindboxQty > 0)   items.push(`神秘盲盒 × ${blindboxQty}`);
 
           const letterHtml = letters.length > 0
             ? `<div class="flex flex-wrap items-center gap-1.5 mt-1.5">
@@ -757,6 +929,8 @@
                 ${letters.map(ch => `<span class="w-6 h-6 rounded-md ${fin.tileCls} inline-flex items-center justify-center font-serif text-xs font-bold">${escapeHtml(ch)}</span>`).join('')}
                </div>`
             : '';
+
+          const threadingHtml = formatThreadingBadgeHtml(threadingSummary);
 
           const statusBtns = ['pending', 'packed', 'picked_up', 'cancelled'].map(key => {
             const meta = STATUS_META[key];
@@ -785,11 +959,12 @@
                   </div>
 
                   <div class="text-sm font-semibold text-pine-900 pt-0.5">
-                    ${escapeHtml(items.join(' · '))}
+                    ${items.length ? escapeHtml(items.join(' · ')) : '預約品項（詳見備註）'}
                     ${row.discount > 0 ? `<span class="text-xs font-normal text-emerald-800 ml-1.5">(已折抵 ${row.discount} 元)</span>` : ''}
                   </div>
 
                   ${letterHtml}
+                  ${threadingHtml}
 
                   ${row.notes ? `<div class="text-xs text-ink-600 bg-ivory-100 rounded-xl px-3 py-2 mt-1.5">同學備註：${escapeHtml(row.notes)}</div>` : ''}
                 </div>
@@ -912,7 +1087,7 @@
         }
         const header = [
           '預約編號', '狀態', '建立時間', '預計取貨日期', '班級/身份', '姓名', '聯絡方式',
-          '防蚊磚(塊)', '手工皂(塊)', '傳國玉璽(尊)', '字母拼字', '預覽色調',
+          '防蚊磚(塊)', '手工皂(塊)', '傳國玉璽(尊)', '神秘盲盒(個)', '字母拼字', '打孔穿線', '預覽色調',
           '原價', '折抵', '應付善款', '同學備註', '管理員備註'
         ];
         const safeCell = (val) => {
@@ -930,7 +1105,9 @@
           r.brick_qty,
           r.soap_qty,
           r.seal_qty,
+          getOrderBlindboxQty(r),
           extractOrderLetters(r).join(''),
+          getOrderThreadingSummary(r),
           (FINISH_META[r.tile_finish] || {}).label || r.tile_finish,
           r.subtotal,
           r.discount,
@@ -952,11 +1129,300 @@
         showToast(`已匯出 ${list.length} 筆預約至 CSV`);
       }
 
+      function switchDashboardTab(tab) {
+        adminState.dashboardTab = tab === 'qa' ? 'qa' : 'orders';
+        const isQa = adminState.dashboardTab === 'qa';
+        document.getElementById('admin-panel-orders').classList.toggle('hidden', isQa);
+        document.getElementById('admin-panel-qa').classList.toggle('hidden', !isQa);
+        const tabOrders = document.getElementById('admin-tab-orders');
+        const tabQa = document.getElementById('admin-tab-qa');
+        if (tabOrders && tabQa) {
+          tabOrders.className = !isQa
+            ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pine-900 text-ivory-50 transition-all inline-flex items-center gap-1.5'
+            : 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-ink-600 hover:text-pine-900 transition-all inline-flex items-center gap-1.5';
+          tabQa.className = isQa
+            ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pine-900 text-ivory-50 transition-all inline-flex items-center gap-1.5'
+            : 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-ink-600 hover:text-pine-900 transition-all inline-flex items-center gap-1.5';
+        }
+        if (isQa) renderQaInbox();
+      }
+
+      function getFilteredQaThreads() {
+        const q = adminState.qaSearch.trim().toLowerCase();
+        return adminState.qaThreads.filter(t => {
+          if (adminState.qaTab === 'unread' && !t.unread_by_admin) return false;
+          if (adminState.qaTab === 'resolved' && t.status !== 'resolved') return false;
+          if (!q) return true;
+          const msgs = (adminState.qaMessagesByThread[t.id] || []).map(m => m.content).join(' ');
+          const haystack = [t.query_code, t.sender_label, t.order_code, msgs].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      async function selectQaThread(id) {
+        adminState.activeQaThreadId = id;
+        const thread = adminState.qaThreads.find(t => t.id === id);
+        renderQaInbox();
+        if (thread && thread.unread_by_admin) {
+          const { data } = await sb
+            .from('qa_threads')
+            .update({ unread_by_admin: false })
+            .eq('id', id)
+            .select()
+            .single();
+          if (data) {
+            const idx = adminState.qaThreads.findIndex(t => t.id === id);
+            if (idx >= 0) adminState.qaThreads[idx] = data;
+            renderQaInbox();
+          }
+        }
+      }
+
+      async function toggleQaThreadStatus(threadId) {
+        const thread = adminState.qaThreads.find(t => t.id === threadId);
+        if (!thread) return;
+        const nextStatus = thread.status === 'resolved' ? 'open' : 'resolved';
+        const { data, error } = await sb
+          .from('qa_threads')
+          .update({ status: nextStatus, unread_by_admin: false })
+          .eq('id', threadId)
+          .select()
+          .single();
+        if (error) {
+          showToast('更新對話狀態失敗：' + error.message);
+          return;
+        }
+        const idx = adminState.qaThreads.findIndex(t => t.id === threadId);
+        if (idx >= 0 && data) adminState.qaThreads[idx] = data;
+        renderQaInbox();
+        showToast(nextStatus === 'resolved' ? '已標記為已解決' : '已重新開啟此對話');
+      }
+
+      async function sendQaAdminReply(threadId, text) {
+        const content = String(text || '').trim().slice(0, 500);
+        if (!content) {
+          showToast('請輸入回覆內容');
+          return false;
+        }
+        const { data: msgData, error: msgErr } = await sb
+          .from('qa_messages')
+          .insert({ thread_id: threadId, sender: 'admin', content })
+          .select()
+          .single();
+        if (msgErr) {
+          showToast('送出回覆失敗：' + msgErr.message);
+          return false;
+        }
+        const { data: threadData } = await sb
+          .from('qa_threads')
+          .update({
+            unread_by_admin: false,
+            unread_by_user: true,
+            status: 'open',
+            last_message_at: new Date().toISOString()
+          })
+          .eq('id', threadId)
+          .select()
+          .single();
+
+        if (!adminState.qaMessagesByThread[threadId]) adminState.qaMessagesByThread[threadId] = [];
+        if (msgData && !adminState.qaMessagesByThread[threadId].some(m => m.id === msgData.id)) {
+          adminState.qaMessagesByThread[threadId].push(msgData);
+        }
+        if (threadData) {
+          const idx = adminState.qaThreads.findIndex(t => t.id === threadId);
+          if (idx >= 0) adminState.qaThreads[idx] = threadData;
+        }
+        renderQaInbox();
+        showToast('已送出回覆給同學！');
+        return true;
+      }
+
+      function renderQaInbox() {
+        const unreadCount = adminState.qaThreads.filter(t => t.unread_by_admin).length;
+        const badge = document.getElementById('admin-qa-unread-badge');
+        if (badge) {
+          if (unreadCount > 0) {
+            badge.textContent = String(unreadCount);
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+
+        const filtered = getFilteredQaThreads();
+        const summaryEl = document.getElementById('qa-list-summary');
+        if (summaryEl) {
+          summaryEl.textContent = `顯示 ${filtered.length} 串對話（共 ${adminState.qaThreads.length} 串 · 待回覆 ${unreadCount}）`;
+        }
+
+        const listEl = document.getElementById('qa-threads-list');
+        if (listEl) {
+          if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="rounded-2xl bg-white border border-ivory-300 py-10 text-center text-xs text-ink-400">尚無符合條件的私密提問</div>`;
+          } else {
+            listEl.innerHTML = filtered.map(t => {
+              const msgs = adminState.qaMessagesByThread[t.id] || [];
+              const lastMsg = msgs.length ? msgs[msgs.length - 1] : null;
+              const isAct = adminState.activeQaThreadId === t.id;
+              const cardCls = isAct
+                ? 'border-pine-900 bg-white ring-2 ring-gold-500/40'
+                : 'border-ivory-300 bg-white hover:border-pine-900/50';
+              return `
+                <button type="button" data-qa-thread-id="${t.id}"
+                  class="w-full text-left rounded-2xl border p-3.5 space-y-1.5 transition-all ${cardCls}">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      ${t.unread_by_admin ? '<span class="w-2 h-2 rounded-full bg-berry-600 shrink-0"></span>' : ''}
+                      <span class="font-mono text-xs font-bold text-pine-900 truncate">${escapeHtml(t.query_code)}</span>
+                    </div>
+                    <span class="text-[10px] text-ink-400 shrink-0">${escapeHtml(formatTime(t.last_message_at))}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span class="px-2 py-0.5 rounded-full bg-ivory-200 text-pine-900 font-medium">${escapeHtml(t.sender_label || '匿名同學')}</span>
+                    ${t.order_code ? `<span class="px-2 py-0.5 rounded-full bg-gold-300/35 text-pine-900 font-mono">單號 ${escapeHtml(t.order_code)}</span>` : ''}
+                    ${t.status === 'resolved' ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">已解決</span>' : ''}
+                  </div>
+                  <p class="text-xs text-ink-600 truncate">${lastMsg ? escapeHtml((lastMsg.sender === 'admin' ? '[組員] ' : '') + lastMsg.content) : '（尚無訊息）'}</p>
+                </button>
+              `;
+            }).join('');
+
+            listEl.querySelectorAll('[data-qa-thread-id]').forEach(btn => {
+              btn.addEventListener('click', () => selectQaThread(Number(btn.getAttribute('data-qa-thread-id'))));
+            });
+          }
+        }
+
+        const detailEl = document.getElementById('qa-thread-detail');
+        if (!detailEl) return;
+        const activeThread = adminState.qaThreads.find(t => t.id === adminState.activeQaThreadId);
+        if (!activeThread) {
+          detailEl.innerHTML = `
+            <div class="p-10 text-center text-ink-400 my-auto">
+              <p class="font-serif text-lg font-bold text-pine-900">請從左側選擇一筆提問對話</p>
+              <p class="text-xs mt-1">收到同學新訊息時會即時顯示未讀標記。</p>
+            </div>
+          `;
+          return;
+        }
+
+        const existingInput = document.getElementById('qa-admin-reply-input');
+        const wasFocused = Boolean(existingInput && document.activeElement === existingInput);
+        const savedDraft = existingInput ? existingInput.value : '';
+
+        const msgs = adminState.qaMessagesByThread[activeThread.id] || [];
+        const msgsHtml = msgs.length === 0
+          ? '<div class="text-center text-xs text-ink-400 py-10">此對話串目前尚無訊息</div>'
+          : msgs.map(m => {
+              if (m.sender === 'admin') {
+                return `
+                  <div class="flex flex-col items-end space-y-1">
+                    <div class="text-[10px] text-ink-400 px-1">組員回覆 · ${escapeHtml(formatTime(m.created_at))}</div>
+                    <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-pine-900 text-ivory-50 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(m.content)}</div>
+                  </div>
+                `;
+              }
+              return `
+                <div class="flex flex-col items-start space-y-1">
+                  <div class="text-[10px] text-ink-600 px-1">${escapeHtml(activeThread.sender_label || '匿名同學')} · ${escapeHtml(formatTime(m.created_at))}</div>
+                  <div class="max-w-[85%] rounded-2xl rounded-bl-sm bg-white border border-ivory-300 text-pine-900 px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-wrap break-words">${escapeHtml(m.content)}</div>
+                </div>
+              `;
+            }).join('');
+
+        detailEl.innerHTML = `
+          <div class="bg-pine-900 text-ivory-50 px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-sm sm:text-base font-bold text-gold-300">${escapeHtml(activeThread.query_code)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-xs">${escapeHtml(activeThread.sender_label || '匿名同學')}</span>
+              </div>
+              ${activeThread.order_code ? `<div class="text-[11px] text-gold-300/90 mt-0.5">關聯預約單號：${escapeHtml(activeThread.order_code)}</div>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${activeThread.order_code ? `<button type="button" id="qa-jump-order-btn" data-order-code="${escapeHtml(activeThread.order_code)}" class="px-3 py-1.5 rounded-full bg-gold-400 text-pine-950 text-xs font-bold hover:brightness-105">查看關聯訂單</button>` : ''}
+              <button type="button" id="qa-toggle-resolve-btn" class="px-3 py-1.5 rounded-full border border-white/25 text-ivory-100 hover:border-gold-300 text-xs font-semibold">
+                ${activeThread.status === 'resolved' ? '重新開啟對話' : '標記已解決'}
+              </button>
+            </div>
+          </div>
+
+          <div id="qa-detail-messages" class="p-4 sm:p-5 space-y-3 bg-ivory-100/80 flex-1 max-h-[380px] overflow-y-auto">
+            ${msgsHtml}
+          </div>
+
+          <form id="qa-admin-reply-form" class="p-4 bg-white border-t border-ivory-300 space-y-2.5">
+            <textarea id="qa-admin-reply-input" rows="2" maxlength="500" required
+              placeholder="輸入組員回覆給這位同學…（只有持有查詢碼的本人看得見）"
+              class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3.5 py-2 text-xs sm:text-sm text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500 resize-none"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-ink-400">${activeThread.unread_by_user ? '同學尚未開啟最新回覆' : '同學端已讀或暫無未讀'}</span>
+              <button type="submit" id="qa-admin-reply-submit"
+                class="px-5 py-2 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors">
+                送出組員回覆
+              </button>
+            </div>
+          </form>
+        `;
+
+        const box = document.getElementById('qa-detail-messages');
+        if (box) box.scrollTop = box.scrollHeight;
+
+        const replyInput = document.getElementById('qa-admin-reply-input');
+        if (replyInput && savedDraft) {
+          replyInput.value = savedDraft;
+          if (wasFocused) replyInput.focus();
+        }
+
+        const jumpBtn = document.getElementById('qa-jump-order-btn');
+        if (jumpBtn) {
+          jumpBtn.addEventListener('click', () => {
+            const code = jumpBtn.getAttribute('data-order-code') || '';
+            switchDashboardTab('orders');
+            const searchInput = document.getElementById('order-search-input');
+            if (searchInput) {
+              searchInput.value = code;
+              adminState.searchQuery = code;
+              renderOrders();
+            }
+          });
+        }
+
+        const resolveBtn = document.getElementById('qa-toggle-resolve-btn');
+        if (resolveBtn) {
+          resolveBtn.addEventListener('click', () => toggleQaThreadStatus(activeThread.id));
+        }
+
+        const replyForm = document.getElementById('qa-admin-reply-form');
+        if (replyForm && replyInput) {
+          replyForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('qa-admin-reply-submit');
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = '送出中…';
+            }
+            const ok = await sendQaAdminReply(activeThread.id, replyInput.value);
+            if (ok) {
+              const freshInput = document.getElementById('qa-admin-reply-input');
+              if (freshInput) freshInput.value = '';
+            } else if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = '送出組員回覆';
+            }
+          });
+        }
+      }
+
       async function evaluateSession(session) {
         adminState.session = session;
         if (!session) {
           stopRealtime();
           adminState.orders = [];
+          adminState.qaThreads = [];
+          adminState.qaMessagesByThread = {};
+          adminState.activeQaThreadId = null;
           showView('auth');
           return;
         }
@@ -965,6 +1431,9 @@
         if (error || isAdmin !== true) {
           stopRealtime();
           adminState.orders = [];
+          adminState.qaThreads = [];
+          adminState.qaMessagesByThread = {};
+          adminState.activeQaThreadId = null;
           document.getElementById('unauth-email').textContent = session.user ? session.user.email : '';
           showView('unauthorized');
           return;
@@ -972,7 +1441,7 @@
 
         document.getElementById('admin-user-pill').textContent = session.user ? session.user.email : '管理員';
         showView('dashboard');
-        await fetchOrders();
+        await Promise.all([fetchOrders(), fetchQaData()]);
         startRealtime();
       }
 
@@ -1031,7 +1500,40 @@
         document.getElementById('signout-btn').addEventListener('click', handleSignOut);
         document.getElementById('unauth-signout-btn').addEventListener('click', handleSignOut);
 
-        document.getElementById('refresh-btn').addEventListener('click', fetchOrders);
+        document.getElementById('admin-tab-orders').addEventListener('click', () => switchDashboardTab('orders'));
+        document.getElementById('admin-tab-qa').addEventListener('click', () => switchDashboardTab('qa'));
+
+        document.getElementById('filter-threading-btn').addEventListener('click', (e) => {
+          adminState.threadingOnly = !adminState.threadingOnly;
+          const btn = e.currentTarget;
+          btn.className = adminState.threadingOnly
+            ? 'px-3.5 py-1.5 rounded-full border border-pine-900 bg-pine-900 text-gold-300 text-xs font-semibold transition-colors'
+            : 'px-3.5 py-1.5 rounded-full border border-ivory-300 bg-white text-pine-900 hover:border-pine-900 text-xs font-semibold transition-colors';
+          renderOrders();
+        });
+
+        document.getElementById('qa-refresh-btn').addEventListener('click', fetchQaData);
+        document.getElementById('qa-search-input').addEventListener('input', (e) => {
+          adminState.qaSearch = e.target.value;
+          renderQaInbox();
+        });
+        document.getElementById('qa-status-tabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-qa-tab]');
+          if (!btn) return;
+          adminState.qaTab = btn.getAttribute('data-qa-tab');
+          document.querySelectorAll('#qa-status-tabs .qa-tab').forEach(el => {
+            const active = el === btn;
+            el.className = active
+              ? 'qa-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pine-900 text-ivory-50'
+              : 'qa-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-ivory-300 text-pine-900 hover:border-pine-900';
+          });
+          renderQaInbox();
+        });
+
+        document.getElementById('refresh-btn').addEventListener('click', () => {
+          fetchOrders();
+          fetchQaData();
+        });
         document.getElementById('export-csv-btn').addEventListener('click', exportCsv);
         document.getElementById('print-btn').addEventListener('click', () => window.print());
 
