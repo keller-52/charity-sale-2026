@@ -66,11 +66,13 @@
 
   <style>
     :root { color-scheme: light; }
+    html, body {
+      overflow-x: hidden;
+    }
     body {
       background-color: #FAF6EF;
       color: #1D2320;
       font-family: 'Noto Sans TC', 'Inter', sans-serif;
-      overflow-x: hidden;
     }
 
     .atelier-grain {
@@ -317,6 +319,20 @@
       }
     }
 
+    #gallery-grid figcaption {
+      gap: 0.5rem;
+      align-items: center;
+    }
+    #gallery-grid figcaption > span:last-child {
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 639px) {
+      input, select, textarea {
+        font-size: 16px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .gold-shimmer-text, .btn-shimmer::after, .float-slow, .tile-pop { animation: none !important; }
       [data-tilt] { transform: none !important; }
@@ -337,13 +353,13 @@
   <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-pine-950/85 backdrop-blur-md border-b border-gold-400/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
-        <a href="#top" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-pine-950 shadow-gold">
+        <a href="#top" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-pine-950 shadow-gold">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
           </div>
-          <div class="leading-tight">
-            <span class="block font-serif text-base sm:text-lg font-bold tracking-wide text-ivory-50">暖冬手作坊</span>
-            <span class="block text-[10px] tracking-[0.2em] uppercase text-gold-300/90">2026 Charity Atelier</span>
+          <div class="leading-tight min-w-0">
+            <span class="block font-serif text-base sm:text-lg font-bold tracking-wide text-ivory-50 whitespace-nowrap">暖冬手作坊</span>
+            <span class="hidden sm:block text-[10px] tracking-[0.2em] uppercase text-gold-300/90 whitespace-nowrap">2026 Charity Atelier</span>
           </div>
         </a>
 
@@ -356,21 +372,21 @@
           <a href="#charity" class="hover:text-gold-300 transition-colors">活動須知</a>
         </nav>
 
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button id="toggle-snow-btn" type="button" title="開關飄雪特效"
-            class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold-400/30 text-gold-300 hover:bg-gold-400/15 transition-colors">
+            class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full border border-gold-400/30 text-gold-300 hover:bg-gold-400/15 transition-colors">
             <i data-lucide="snowflake" class="w-4 h-4"></i>
           </button>
 
           <a href="#reserve"
-            class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-pine-950 text-xs sm:text-sm font-semibold shadow-gold hover:brightness-105 transition-all">
-            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-pine-950 text-xs sm:text-sm font-semibold shadow-gold hover:brightness-105 transition-all whitespace-nowrap shrink-0">
+            <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
             <span>線上預約</span>
             <span id="nav-cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-pine-950 text-gold-300 text-xs font-bold">0</span>
           </a>
 
           <button id="mobile-menu-btn" type="button" aria-label="展開選單"
-            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-gold-400/30 text-ivory-100 hover:bg-white/10 transition-colors">
+            class="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full border border-gold-400/30 text-ivory-100 hover:bg-white/10 transition-colors">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
@@ -388,60 +404,60 @@
   </header>
 
   <!-- ================= HERO SECTION ================= -->
-  <section id="top" class="hero-bg relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden text-ivory-50">
+  <section id="top" class="hero-bg relative pt-24 pb-14 sm:pt-36 sm:pb-28 overflow-hidden text-ivory-50">
     <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full border border-gold-400/12"></div>
     <div class="pointer-events-none absolute top-1/2 -left-32 w-80 h-80 rounded-full border border-gold-400/10"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="hero-grid grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div class="hero-grid grid lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-10 items-center">
         <!-- Left Editorial Copy -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/8 border border-gold-400/30 backdrop-blur-sm">
-              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-              <span class="text-xs sm:text-sm tracking-[0.14em] text-gold-300 font-medium">2026 創意慈善展賣會 · 聖誕限定</span>
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/8 border border-gold-400/30 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
+              <span class="text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.14em] text-gold-300 font-medium">2026 創意慈善展賣會 · 聖誕限定</span>
             </div>
             <div id="hero-countdown-pill" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-berry-700/80 border border-berry-600 text-ivory-50 text-xs font-medium">
-              <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-300"></i>
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-300 shrink-0"></i>
               <span id="countdown-text">距離 12/17（週四）16:40 預約截止倒數中…</span>
             </div>
           </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.55rem] font-bold leading-[1.18] tracking-tight text-ivory-50">
+          <h1 class="font-serif text-[2.15rem] sm:text-5xl lg:text-[3.55rem] font-bold leading-[1.18] tracking-tight text-ivory-50">
             聖誕暖冬，<br />
             把<span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-200">專屬字母</span>的<br />
             手作溫度帶回家
           </h1>
 
-          <p class="text-ivory-200/85 text-base sm:text-lg leading-relaxed max-w-xl font-light">
+          <p class="hero-desc text-ivory-200/85 text-sm sm:text-lg leading-relaxed max-w-xl font-light">
             高二 C 班化學科「研學產」實踐作品。以香茅與艾草天然萃取打造 <strong class="text-ivory-50 font-medium">A–Z 26 字母防蚊磚</strong>、多款造型<strong class="text-ivory-50 font-medium">聖誕主題手工肥皂</strong>與限量<strong class="text-ivory-50 font-medium">傳國玉璽防蚊磚</strong>，展賣所得將用於公益捐贈。
           </p>
 
           <!-- Key Event Pills -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <div class="rounded-2xl bg-white/6 border border-white/12 px-4 py-3 backdrop-blur-sm">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+            <div class="rounded-2xl bg-white/6 border border-white/12 px-3.5 py-2.5 sm:px-4 sm:py-3 backdrop-blur-sm">
               <div class="text-[11px] uppercase tracking-wider text-gold-300/90">展賣日期</div>
               <div class="text-sm font-semibold text-ivory-50 mt-0.5">12月14日 — 18日</div>
             </div>
-            <div class="rounded-2xl bg-gold-400/12 border border-gold-400/40 px-4 py-3 backdrop-blur-sm">
+            <div class="col-span-2 sm:col-span-1 order-last sm:order-none rounded-2xl bg-gold-400/12 border border-gold-400/40 px-3.5 py-2.5 sm:px-4 sm:py-3 backdrop-blur-sm">
               <div class="text-[11px] uppercase tracking-wider text-gold-300 font-semibold">預約截止</div>
               <div class="text-sm font-semibold text-ivory-50 mt-0.5">12/17（週四）16:40 前</div>
             </div>
-            <div class="rounded-2xl bg-white/6 border border-white/12 px-4 py-3 backdrop-blur-sm">
+            <div class="rounded-2xl bg-white/6 border border-white/12 px-3.5 py-2.5 sm:px-4 sm:py-3 backdrop-blur-sm">
               <div class="text-[11px] uppercase tracking-wider text-gold-300/90">活動意義</div>
               <div class="text-sm font-semibold text-ivory-50 mt-0.5">公益愛心捐贈</div>
             </div>
           </div>
 
           <!-- CTAs -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5 pt-2">
             <a href="#reserve"
-              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-pine-950 font-semibold text-sm sm:text-base shadow-gold hover:brightness-105 hover:-translate-y-0.5 transition-all">
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-pine-950 font-semibold text-sm sm:text-base shadow-gold hover:brightness-105 hover:-translate-y-0.5 transition-all">
               <span>立即訂製與線上預約</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
             <a href="#products"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-ivory-200/30 text-ivory-100 hover:bg-white/10 font-medium text-sm sm:text-base transition-all">
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-ivory-200/30 text-ivory-100 hover:bg-white/10 font-medium text-sm sm:text-base transition-all">
               <span>探索全系列作品</span>
             </a>
           </div>
@@ -458,39 +474,39 @@
 
         <!-- Right Editorial Photo Collage -->
         <div class="lg:col-span-6 relative">
-          <div class="grid grid-cols-12 gap-3.5 sm:gap-4 items-center">
+          <div class="grid grid-cols-12 gap-2.5 sm:gap-4 items-center">
             <div class="col-span-7 relative group cursor-pointer" data-lightbox="true" data-lightbox-caption="聖誕主題手工肥皂（目前實拍展示為雪花造型，現場亦有多款聖誕主題造型）">
-              <div class="rounded-3xl overflow-hidden border border-gold-400/25 shadow-atelier aspect-[4/5] bg-pine-800">
+              <div class="hero-collage-main rounded-3xl overflow-hidden border border-gold-400/25 shadow-atelier aspect-[4/5] bg-pine-800">
                 <img src="assets/images/soap-snowflake-stack.jpg" alt="聖誕主題手工肥皂實拍（雪花展示款）" class="w-full h-full object-cover img-zoom" />
               </div>
-              <div class="absolute top-3.5 left-3.5 right-3.5 rounded-2xl bg-pine-950/75 backdrop-blur-md border border-white/15 px-3.5 py-2.5">
-                <div class="text-[10px] text-gold-300 tracking-[0.18em]">CHRISTMAS EDITION</div>
-                <div class="text-xs sm:text-sm font-serif font-semibold text-ivory-50">聖誕主題手工皂 · 單買 <span data-price-bind="soap">10</span>元 / 塊</div>
+              <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-3.5 sm:left-3.5 sm:right-3.5 rounded-2xl bg-pine-950/75 backdrop-blur-md border border-white/15 px-2.5 py-2 sm:px-3.5 sm:py-2.5">
+                <div class="text-[9px] sm:text-[10px] text-gold-300 tracking-[0.16em] sm:tracking-[0.18em]">CHRISTMAS EDITION</div>
+                <div class="text-[11px] sm:text-sm font-serif font-semibold text-ivory-50 leading-snug">聖誕主題手工皂 · 單買 <span data-price-bind="soap">10</span>元 / 塊</div>
               </div>
             </div>
 
-            <div class="col-span-5 space-y-3.5 sm:space-y-4">
+            <div class="col-span-5 space-y-2.5 sm:space-y-4">
               <div class="relative group cursor-pointer" data-lightbox="true" data-lightbox-caption="化學實驗室「研學產」手工澆注與金箔調配實拍">
                 <div class="rounded-2xl overflow-hidden border border-gold-400/25 shadow-atelier aspect-square bg-pine-800">
                   <img src="assets/images/craft-pouring.jpg" alt="實驗室純手工澆注製作過程" class="w-full h-full object-cover img-zoom" />
                 </div>
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-pine-950/75 backdrop-blur text-[10px] font-medium text-gold-300 border border-gold-400/25">實驗室手作實拍</span>
+                <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-pine-950/75 backdrop-blur text-[9px] sm:text-[10px] font-medium text-gold-300 border border-gold-400/25">實驗室手作實拍</span>
               </div>
 
               <div class="relative group cursor-pointer" data-lightbox="true" data-lightbox-caption="傳國玉璽防蚊磚 · 鎏金立體盤龍與透明絲帶收藏禮盒">
                 <div class="rounded-2xl overflow-hidden border border-gold-400/35 shadow-atelier aspect-[4/3] bg-pine-800">
                   <img src="assets/images/jade-seal-gold.jpg" alt="傳國玉璽造型防蚊磚鎏金禮盒實拍" class="w-full h-full object-cover object-center img-zoom" />
                 </div>
-                <div class="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-pine-950/75 backdrop-blur px-2.5 py-1.5 flex items-center justify-between">
-                  <span class="text-[11px] font-serif text-gold-300 font-semibold">傳國玉璽限定</span>
-                  <span class="text-[11px] text-ivory-50 font-semibold">單買 <span data-price-bind="seal">20</span>元</span>
+                <div class="absolute bottom-2 left-2 right-2 sm:bottom-2.5 sm:left-2.5 sm:right-2.5 rounded-xl bg-pine-950/75 backdrop-blur px-2 py-1 sm:px-2.5 sm:py-1.5 flex flex-wrap items-center justify-between gap-x-1">
+                  <span class="text-[10px] sm:text-[11px] font-serif text-gold-300 font-semibold">傳國玉璽限定</span>
+                  <span class="text-[10px] sm:text-[11px] text-ivory-50 font-semibold">單買 <span data-price-bind="seal">20</span>元</span>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Floating Deal Badge -->
-          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 rounded-2xl bg-ivory-50 text-pine-900 px-4 py-3 shadow-atelier border border-gold-400/35 flex items-center gap-3 max-w-xs">
+          <div class="hero-floating-badge mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 rounded-2xl bg-ivory-50 text-pine-900 px-4 py-3 shadow-atelier border border-gold-400/35 flex items-center gap-3 w-full sm:w-auto sm:max-w-xs">
             <div class="w-10 h-10 rounded-xl bg-berry-600/10 text-berry-700 flex items-center justify-center shrink-0">
               <i data-lucide="gift" class="w-5 h-5"></i>
             </div>
@@ -505,12 +521,12 @@
   </section>
 
   <!-- ================= 01. STORY & CRAFT SECTION ================= -->
-  <section id="story" class="py-20 sm:py-28 bg-ivory-100 atelier-grain">
+  <section id="story" class="py-14 sm:py-28 bg-ivory-100 atelier-grain">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="grid lg:grid-cols-12 gap-8 sm:gap-12 items-center">
         <div class="lg:col-span-6 reveal">
-          <div class="grid grid-cols-2 gap-4">
-            <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
+            <div class="space-y-3 sm:space-y-4">
               <div class="group cursor-pointer rounded-3xl overflow-hidden shadow-card border border-ivory-300 bg-white"
                    data-lightbox="true" data-lightbox-caption="香茅與艾草草本防蚊磚脫模實拍">
                 <img src="assets/images/craft-herbal.jpg" alt="草本防蚊磚製作實拍" class="w-full aspect-[4/3] object-cover img-zoom" />
@@ -520,14 +536,14 @@
                 <img src="assets/images/letters-pink-set.jpg" alt="櫻花粉字母防蚊磚與聖誕吊墜實拍" class="w-full aspect-[4/3] object-cover img-zoom" />
               </div>
             </div>
-            <div class="pt-6 space-y-4">
+            <div class="pt-4 sm:pt-6 space-y-3 sm:space-y-4">
               <div class="group cursor-pointer rounded-3xl overflow-hidden shadow-card border border-ivory-300 bg-white"
                    data-lightbox="true" data-lightbox-caption="實驗室新鮮脫模批次（含金箔 O 字母）與 C Z J 雪花掛件實拍">
                 <img src="assets/images/workshop-batch-czj.jpg" alt="實驗室新鮮脫模批次與雪花掛件實拍" class="w-full aspect-[4/5] object-cover img-zoom" />
               </div>
-              <div class="rounded-2xl bg-pine-900 text-ivory-50 p-4 shadow-card border border-gold-400/20">
-                <div class="font-display text-2xl text-gold-300 font-semibold">100% 手工實作</div>
-                <p class="text-xs text-ivory-200/80 mt-1 leading-relaxed">化學教師全程指導與品質審核合格，安心親膚、絕非工廠量產。</p>
+              <div class="rounded-2xl bg-pine-900 text-ivory-50 p-3.5 sm:p-4 shadow-card border border-gold-400/20">
+                <div class="font-display text-xl sm:text-2xl text-gold-300 font-semibold">100% 手工實作</div>
+                <p class="text-[11px] sm:text-xs text-ivory-200/80 mt-1 leading-relaxed">化學教師全程指導與品質審核合格，安心親膚、絕非工廠量產。</p>
               </div>
             </div>
           </div>
@@ -585,20 +601,20 @@
   </section>
 
   <!-- ================= 02. PRODUCTS SHOWCASE ================= -->
-  <section id="products" class="py-20 sm:py-28 bg-ivory-50 border-y border-ivory-300/70">
+  <section id="products" class="py-14 sm:py-28 bg-ivory-50 border-y border-ivory-300/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16 reveal">
         <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold-600">02 · Handcrafted Collection</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-2">聖誕限定手作系列</h2>
         <div class="w-16 h-0.5 bg-gold-500 mx-auto my-4"></div>
         <p class="text-ink-600 text-sm sm:text-base">全系列均為實物拍攝，點擊圖片可開啟全螢幕燈箱細賞，或一鍵加入下方預約清單。</p>
       </div>
 
-      <div class="space-y-12">
+      <div class="space-y-8 sm:space-y-12">
         <!-- Product 1 -->
         <article class="reveal rounded-[2rem] bg-ivory-100 border border-ivory-300 overflow-hidden shadow-card">
           <div class="grid lg:grid-cols-12">
-            <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+            <div class="lg:col-span-6 p-5 sm:p-10 lg:p-12 flex flex-col justify-between">
               <div class="space-y-5">
                 <div class="flex flex-wrap items-center gap-2.5">
                   <span class="px-3 py-1 rounded-full bg-pine-900 text-gold-300 text-xs font-medium tracking-wider">NO. 01 · 人氣必買</span>
@@ -626,27 +642,27 @@
                 </div>
               </div>
 
-              <div class="pt-7 mt-7 border-t border-ivory-300 flex flex-wrap items-center justify-between gap-4">
+              <div class="pt-6 sm:pt-7 mt-6 sm:mt-7 border-t border-ivory-300 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span class="font-serif text-3xl font-bold text-berry-700">5</span>
                   <span class="text-sm text-ink-600 ml-1">元 / 塊（網站預約可免費打孔穿線）</span>
                 </div>
-                <div class="flex flex-wrap gap-2.5">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 w-full sm:w-auto">
                   <button type="button" data-quick-add="brick" data-qty="1"
-                    class="px-5 py-2.5 rounded-full bg-pine-900 text-ivory-50 text-sm font-medium hover:bg-pine-800 transition-all inline-flex items-center gap-2">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    加入 1 塊
+                    class="px-3 sm:px-5 py-2.5 rounded-full bg-pine-900 text-ivory-50 text-xs sm:text-sm font-medium hover:bg-pine-800 transition-all inline-flex items-center justify-center gap-1.5 sm:gap-2">
+                    <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
+                    <span>加入 1 塊</span>
                   </button>
                   <button type="button" data-quick-add="brick" data-qty="3"
-                    class="px-5 py-2.5 rounded-full bg-gold-500/20 text-pine-900 border border-gold-500/50 text-sm font-semibold hover:bg-gold-500/30 transition-all">
+                    class="px-3 sm:px-5 py-2.5 rounded-full bg-gold-500/20 text-pine-900 border border-gold-500/50 text-xs sm:text-sm font-semibold hover:bg-gold-500/30 transition-all text-center">
                     買二送一（3塊=<span data-price-bind="trio-price">10</span>元）
                   </button>
                 </div>
               </div>
             </div>
 
-            <div class="lg:col-span-6 bg-pine-950/5 p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
-              <div class="sm:row-span-2 group cursor-pointer rounded-2xl overflow-hidden aspect-[4/5] sm:aspect-auto sm:h-full bg-white shadow-sm"
+            <div class="lg:col-span-6 bg-pine-950/5 p-4 sm:p-6 grid grid-cols-2 gap-2.5 sm:gap-3.5 items-stretch">
+              <div class="col-span-2 sm:col-span-1 sm:row-span-2 group cursor-pointer rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-auto sm:h-full bg-white shadow-sm"
                    data-lightbox="true" data-lightbox-caption="霧黑禮盒 × 字母流蘇掛飾成品實拍（含雙色掛繩與粉紅絲質流蘇）">
                 <img src="assets/images/box-tassel-open.jpg" alt="霧黑禮盒字母流蘇掛飾實拍" class="w-full h-full object-cover object-center img-zoom" />
               </div>
@@ -676,7 +692,7 @@
               </div>
             </div>
 
-            <div class="lg:col-span-6 order-1 lg:order-2 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+            <div class="lg:col-span-6 order-1 lg:order-2 p-5 sm:p-10 lg:p-12 flex flex-col justify-between">
               <div class="space-y-5">
                 <div class="flex flex-wrap items-center gap-2.5">
                   <span class="px-3 py-1 rounded-full bg-pine-900 text-gold-300 text-xs font-medium tracking-wider">NO. 02 · 送禮首選</span>
@@ -703,13 +719,13 @@
                 </div>
               </div>
 
-              <div class="pt-7 mt-7 border-t border-ivory-300 flex flex-wrap items-center justify-between gap-4">
+              <div class="pt-6 sm:pt-7 mt-6 sm:mt-7 border-t border-ivory-300 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span class="font-serif text-3xl font-bold text-berry-700" data-price-bind="soap">10</span>
                   <span class="text-sm text-ink-600 ml-1">元 / 塊（單買價 · 搭套餐立省 <span data-price-bind="duo-save">10</span> 元）</span>
                 </div>
                 <button type="button" data-quick-add="soap" data-qty="1"
-                  class="px-6 py-2.5 rounded-full bg-pine-900 text-ivory-50 text-sm font-medium hover:bg-pine-800 transition-all inline-flex items-center gap-2">
+                  class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-pine-900 text-ivory-50 text-sm font-medium hover:bg-pine-800 transition-all inline-flex items-center justify-center gap-2">
                   <i data-lucide="plus" class="w-4 h-4"></i>
                   加入預約清單
                 </button>
@@ -721,7 +737,7 @@
         <!-- Product 3 -->
         <article class="reveal rounded-[2rem] bg-gradient-to-br from-[#F7EFE1] via-[#FBF5EA] to-[#F3E5CE] border-2 border-gold-500/60 overflow-hidden shadow-gold">
           <div class="grid lg:grid-cols-12">
-            <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+            <div class="lg:col-span-6 p-5 sm:p-10 lg:p-12 flex flex-col justify-between">
               <div class="space-y-5">
                 <div class="flex flex-wrap items-center gap-2.5">
                   <span class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-700 to-gold-600 text-ivory-50 text-xs font-semibold tracking-wider">NO. 03 · 限量收藏版</span>
@@ -744,13 +760,13 @@
                 </div>
               </div>
 
-              <div class="pt-7 mt-7 border-t border-gold-500/30 flex flex-wrap items-center justify-between gap-4">
+              <div class="pt-6 sm:pt-7 mt-6 sm:mt-7 border-t border-gold-500/30 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span class="font-serif text-3xl font-bold text-berry-700" data-price-bind="seal">20</span>
                   <span class="text-sm text-[#634C30] ml-1">元 / 尊（單買價 · 搭全套立省 <span data-price-bind="imperial-save">15</span> 元）</span>
                 </div>
                 <button type="button" data-quick-add="seal" data-qty="1"
-                  class="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#5A3D18] to-[#7A5422] text-ivory-50 text-sm font-medium hover:brightness-110 transition-all inline-flex items-center gap-2 shadow-md">
+                  class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-[#5A3D18] to-[#7A5422] text-ivory-50 text-sm font-medium hover:brightness-110 transition-all inline-flex items-center justify-center gap-2 shadow-md">
                   <i data-lucide="crown" class="w-4 h-4 text-gold-300"></i>
                   預訂傳國玉璽
                 </button>
@@ -800,7 +816,7 @@
               </div>
             </div>
 
-            <div class="lg:col-span-6 order-1 lg:order-2 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+            <div class="lg:col-span-6 order-1 lg:order-2 p-5 sm:p-10 lg:p-12 flex flex-col justify-between">
               <div class="space-y-5">
                 <div class="flex flex-wrap items-center gap-2.5">
                   <span class="px-3 py-1 rounded-full bg-gold-400 text-pine-950 text-xs font-bold tracking-wider">NO. 04 · 趣味必抽</span>
@@ -827,18 +843,18 @@
                 </div>
               </div>
 
-              <div class="pt-7 mt-7 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
+              <div class="pt-6 sm:pt-7 mt-6 sm:mt-7 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span class="font-serif text-3xl font-bold text-gold-300" data-price-bind="blindbox">3</span>
                   <span class="text-sm text-ivory-200/80 ml-1">元 / 個（2 個只要 <span data-price-bind="blindbox-pair">5</span> 元）</span>
                 </div>
-                <div class="flex flex-wrap gap-2.5">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 w-full sm:w-auto">
                   <button type="button" data-quick-add="blindbox" data-qty="1"
-                    class="px-5 py-2.5 rounded-full border border-gold-400/50 text-gold-300 text-sm font-medium hover:bg-gold-400/15 transition-all">
+                    class="px-3 sm:px-5 py-2.5 rounded-full border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-medium hover:bg-gold-400/15 transition-all text-center">
                     單抽 1 個（3元）
                   </button>
                   <button type="button" data-quick-add="blindbox" data-qty="2"
-                    class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-pine-950 text-sm font-bold hover:brightness-105 transition-all shadow-gold">
+                    class="px-3 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-pine-950 text-xs sm:text-sm font-bold hover:brightness-105 transition-all shadow-gold text-center">
                     雙抽盲盒（2個=<span data-price-bind="blindbox-pair">5</span>元）
                   </button>
                 </div>
@@ -848,24 +864,24 @@
         </article>
 
         <!-- Bonus Gift Spotlight Banner (No photo placeholder) -->
-        <div class="reveal rounded-[2rem] bg-gradient-to-r from-[#FDF7EB] via-[#FFFDF9] to-[#F7ECDA] border-2 border-gold-500/55 p-6 sm:p-8 shadow-gold flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-berry-700 text-gold-300 flex items-center justify-center shrink-0 shadow-sm">
-              <i data-lucide="gift" class="w-6 h-6"></i>
+        <div class="reveal rounded-[2rem] bg-gradient-to-r from-[#FDF7EB] via-[#FFFDF9] to-[#F7ECDA] border-2 border-gold-500/55 p-5 sm:p-8 shadow-gold flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-5">
+          <div class="flex items-start gap-3.5 sm:gap-4">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-berry-700 text-gold-300 flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="gift" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
             <div class="space-y-1.5">
               <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-berry-600/10 text-berry-700 text-[11px] font-bold tracking-wider uppercase">
                 <i data-lucide="sparkles" class="w-3 h-3"></i>
                 <span>BONUS GIFT · 預約／購買驚喜加贈</span>
               </div>
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-pine-900">隨單驚喜加贈「隨機聖誕主題小防蚊磚」</h3>
-              <p class="text-sm text-ink-600 leading-relaxed max-w-3xl">
+              <h3 class="font-serif text-lg sm:text-2xl font-bold text-pine-900">隨單驚喜加贈「隨機聖誕主題小防蚊磚」</h3>
+              <p class="text-xs sm:text-sm text-ink-600 leading-relaxed max-w-3xl">
                 為感謝大家對公益展賣的支持，凡完成線上預約或現場選購，將隨單隨機加贈手工澆注的「聖誕主題造型小防蚊磚」（款式與贈送數量依訂單與現場庫存隨機發放、送完即止），把多一份冬日暖意帶回家！
               </p>
             </div>
           </div>
           <a href="#reserve"
-            class="px-5 py-2.5 rounded-full bg-pine-900 text-gold-300 text-xs sm:text-sm font-semibold hover:bg-pine-800 transition-colors shrink-0 inline-flex items-center gap-1.5">
+            class="w-full md:w-auto px-5 py-2.5 rounded-full bg-pine-900 text-gold-300 text-xs sm:text-sm font-semibold hover:bg-pine-800 transition-colors shrink-0 inline-flex items-center justify-center gap-1.5">
             <span>前往預約領好禮</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
@@ -875,9 +891,9 @@
   </section>
 
   <!-- ================= 03. FILTERABLE REAL PHOTO GALLERY ================= -->
-  <section id="gallery" class="py-20 sm:py-24 bg-ivory-100 atelier-grain">
+  <section id="gallery" class="py-14 sm:py-24 bg-ivory-100 atelier-grain">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10 reveal">
         <div>
           <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold-600">03 · Atelier Lookbook</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-2">全系列實拍畫廊</h2>
@@ -947,18 +963,66 @@
   </section>
 
   <!-- ================= 04. PRICING & BUNDLES ================= -->
-  <section id="pricing" class="py-20 sm:py-28 bg-ivory-50 border-y border-ivory-300/70">
+  <section id="pricing" class="py-14 sm:py-28 bg-ivory-50 border-y border-ivory-300/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 reveal">
         <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold-600">04 · Pricing &amp; Charity Bundles</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-2">透明售價與免找零推薦組合</h2>
         <div class="w-16 h-0.5 bg-gold-500 mx-auto my-4"></div>
         <p class="text-ink-600 text-sm sm:text-base">依據展賣會「無找零」規則，特別規劃 10 / 15 / 30 元整數組合，方便直接投入收款箱。</p>
       </div>
 
-      <!-- Pricing Table -->
+      <!-- Pricing Table (Desktop Table + Mobile Stacked Cards) -->
       <div class="reveal bg-ivory-100 rounded-3xl border border-ivory-300 shadow-card overflow-hidden mb-10">
-        <div class="overflow-x-auto">
+        <!-- Mobile Stacked Cards (< md) -->
+        <div class="md:hidden divide-y divide-ivory-300/80 bg-ivory-50">
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-serif text-base font-bold text-pine-900">聖誕字母防蚊磚</div>
+              <div class="shrink-0"><span class="font-serif text-xl font-bold text-berry-700"><span data-price-bind="brick">5</span> 元</span><span class="text-xs text-ink-600"> / 塊</span></div>
+            </div>
+            <p class="text-xs text-ink-600 leading-relaxed">可自選 A–Z 26 字母，網站預約享免費打孔穿線 · <strong class="text-berry-700">買二送一（3 塊 <span data-price-bind="trio-price">10</span> 元）</strong></p>
+            <div class="flex justify-end">
+              <button type="button" data-quick-add="brick" data-qty="1" class="px-4 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors">+ 快速預訂</button>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-serif text-base font-bold text-pine-900">聖誕主題手工肥皂</div>
+              <div class="shrink-0"><span class="font-serif text-xl font-bold text-berry-700"><span data-price-bind="soap">10</span> 元</span><span class="text-xs text-ink-600"> / 塊（單買）</span></div>
+            </div>
+            <p class="text-xs text-ink-600 leading-relaxed">多款聖誕主題造型（展示品為雪花款），可搭配 26 字母，附獨立聖誕禮盒包裝</p>
+            <div class="flex justify-end">
+              <button type="button" data-quick-add="soap" data-qty="1" class="px-4 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors">+ 快速預訂</button>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-serif text-base font-bold text-pine-900">傳國玉璽防蚊磚</div>
+              <div class="shrink-0"><span class="font-serif text-xl font-bold text-berry-700"><span data-price-bind="seal">20</span> 元</span><span class="text-xs text-ink-600"> / 尊（單買）</span></div>
+            </div>
+            <p class="text-xs text-ink-600 leading-relaxed">立體龍紋玉璽收藏版防蚊磚，大氣獨特，限量供應</p>
+            <div class="flex justify-end">
+              <button type="button" data-quick-add="seal" data-qty="1" class="px-4 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors">+ 快速預訂</button>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-serif text-base font-bold text-pine-900">神秘盲盒隨機字母</div>
+              <div class="shrink-0"><span class="font-serif text-xl font-bold text-berry-700"><span data-price-bind="blindbox">3</span> 元</span><span class="text-xs text-ink-600"> / 個</span></div>
+            </div>
+            <p class="text-xs text-ink-600 leading-relaxed">獨立神秘盲袋隨機 A–Z 字母，適合桌面／衣櫃香薰擺放 · <strong class="text-berry-700">2 個只要 <span data-price-bind="blindbox-pair">5</span> 元（湊整免找零）</strong></p>
+            <div class="flex justify-end">
+              <button type="button" data-quick-add="blindbox" data-qty="1" class="px-4 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-xs font-semibold hover:bg-pine-800 transition-colors">+ 快速預訂</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Table (>= md) -->
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-pine-900 text-ivory-50 text-xs sm:text-sm uppercase tracking-wider">
@@ -1041,29 +1105,29 @@
   </section>
 
   <!-- ================= 05. INTERACTIVE RESERVATION STUDIO ================= -->
-  <section id="reserve" class="py-20 sm:py-28 bg-pine-900 text-ivory-50 relative overflow-hidden">
+  <section id="reserve" class="py-14 sm:py-28 bg-pine-900 text-ivory-50 relative overflow-hidden">
     <div class="pointer-events-none absolute top-0 right-0 w-[34rem] h-[34rem] rounded-full bg-gold-500/8 blur-3xl"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10 reveal">
         <div>
           <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold-300">05 · Online Reservation &amp; Custom Studio</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory-50 mt-2">線上預約與 26 字母即時拼字工坊</h2>
           <p class="text-ivory-200/80 text-sm sm:text-base mt-2 max-w-2xl">
             已為你預載人氣預設套餐，可一鍵切換套餐或微調數量；下方拼出的字母數量將與<strong class="text-gold-300">防蚊磚購買數量即時自動同步</strong>，送出即生成高清 PNG 電子預約憑證。
           </p>
-          <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-berry-700/80 border border-gold-400/45 text-xs sm:text-sm font-semibold text-ivory-50 shadow-sm">
-            <span>⏰ 線上預約截止：2026 年 12 月 17 日（週四）下午 16:40 前</span>
+          <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-berry-700/80 border border-gold-400/45 text-[11px] sm:text-sm font-semibold text-ivory-50 shadow-sm">
+            <span>⏰ 線上預約截止：12/17（週四）16:40 前</span>
           </div>
         </div>
 
-        <div class="inline-flex rounded-full bg-pine-950/75 p-1.5 border border-gold-400/25 self-start md:self-auto">
+        <div class="w-full sm:w-auto grid grid-cols-2 sm:inline-flex rounded-full bg-pine-950/75 p-1.5 border border-gold-400/25 self-start md:self-auto">
           <button type="button" id="tab-studio-btn"
-            class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gold-400 text-pine-950 transition-all">
+            class="px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gold-400 text-pine-950 transition-all text-center">
             建立新預約
           </button>
           <button type="button" id="tab-history-btn"
-            class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-ivory-200 hover:text-ivory-50 transition-all inline-flex items-center gap-1.5">
+            class="px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-ivory-200 hover:text-ivory-50 transition-all inline-flex items-center justify-center gap-1.5">
             <span>我的預約紀錄</span>
             <span id="history-count-badge" class="px-1.5 py-0.5 rounded-full bg-white/15 text-[11px]">0</span>
           </button>
@@ -1071,16 +1135,16 @@
       </div>
 
       <!-- TAB 1: STUDIO -->
-      <div id="panel-studio" class="grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-7 space-y-6">
+      <div id="panel-studio" class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
           <!-- Step 1: Preset Packages + Item Quantities -->
-          <div class="rounded-3xl bg-ivory-50 text-pine-900 p-6 sm:p-7 shadow-atelier">
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-full bg-pine-900 text-gold-300 text-xs font-bold flex items-center justify-center">1</span>
-                <h3 class="font-serif text-lg sm:text-xl font-bold">選擇預設套餐或自訂數量</h3>
+          <div class="rounded-3xl bg-ivory-50 text-pine-900 p-4 sm:p-7 shadow-atelier">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 shrink-0 rounded-full bg-pine-900 text-gold-300 text-xs font-bold flex items-center justify-center">1</span>
+                <h3 class="font-serif text-base sm:text-xl font-bold">選擇預設套餐或自訂數量</h3>
               </div>
-              <button type="button" id="clear-cart-btn" class="text-xs text-ink-400 hover:text-berry-700 underline underline-offset-2 transition-colors">清空重選</button>
+              <button type="button" id="clear-cart-btn" class="text-xs text-ink-400 hover:text-berry-700 underline underline-offset-2 transition-colors shrink-0">清空重選</button>
             </div>
 
             <!-- In-studio Preset Package Bar -->
@@ -1113,82 +1177,82 @@
               </button>
             </div>
 
-            <div class="space-y-3.5">
-              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
-                <div class="flex items-center gap-3.5">
-                  <img src="assets/images/letters-pink-set.jpg" alt="聖誕字母防蚊磚" class="w-14 h-14 rounded-xl object-cover border border-ivory-300 shrink-0" />
-                  <div>
+            <div class="space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                  <img src="assets/images/letters-pink-set.jpg" alt="聖誕字母防蚊磚" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-ivory-300 shrink-0" />
+                  <div class="flex-1 min-w-0">
                     <div class="font-serif font-bold text-pine-900">聖誕字母防蚊磚</div>
                     <div class="text-xs text-ink-600 mt-0.5"><span data-price-bind="brick">5</span> 元 / 塊 · 附掛繩 · <span class="text-berry-700 font-semibold">買二送一 · 與下方字母同步</span></div>
                   </div>
                 </div>
-                <div class="flex items-center gap-2.5 ml-auto">
-                  <button type="button" data-qty-delta="-1" data-item="brick" class="w-8 h-8 rounded-full border border-pine-900/25 flex items-center justify-center hover:bg-pine-900 hover:text-ivory-50 transition-colors">−</button>
+                <div class="w-full sm:w-auto flex items-center justify-end gap-2.5 pt-2 sm:pt-0 border-t border-pine-900/10 sm:border-0 ml-auto shrink-0">
+                  <button type="button" data-qty-delta="-1" data-item="brick" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-pine-900/25 flex items-center justify-center hover:bg-pine-900 hover:text-ivory-50 transition-colors">−</button>
                   <span id="qty-brick" class="w-8 text-center font-semibold text-base">3</span>
-                  <button type="button" data-qty-delta="1" data-item="brick" class="w-8 h-8 rounded-full bg-pine-900 text-ivory-50 flex items-center justify-center hover:bg-pine-800 transition-colors">+</button>
+                  <button type="button" data-qty-delta="1" data-item="brick" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-pine-900 text-ivory-50 flex items-center justify-center hover:bg-pine-800 transition-colors">+</button>
                 </div>
               </div>
 
-              <div id="brick-promo-banner" class="hidden rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2"></div>
+              <div id="brick-promo-banner" class="hidden rounded-xl px-3.5 sm:px-4 py-2.5 text-xs font-medium flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"></div>
 
-              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
-                <div class="flex items-center gap-3.5">
-                  <img src="assets/images/soap-snowflake-stack.jpg" alt="聖誕主題手工肥皂" class="w-14 h-14 rounded-xl object-cover border border-ivory-300 shrink-0" />
-                  <div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-ivory-100 border border-ivory-300">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                  <img src="assets/images/soap-snowflake-stack.jpg" alt="聖誕主題手工肥皂" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-ivory-300 shrink-0" />
+                  <div class="flex-1 min-w-0">
                     <div class="font-serif font-bold text-pine-900">聖誕主題手工肥皂</div>
                     <div class="text-xs text-ink-600 mt-0.5">單買 <span data-price-bind="soap">10</span> 元 / 塊 · 多款聖誕造型（展示品為雪花款）· 搭套餐更優惠</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-2.5 ml-auto">
-                  <button type="button" data-qty-delta="-1" data-item="soap" class="w-8 h-8 rounded-full border border-pine-900/25 flex items-center justify-center hover:bg-pine-900 hover:text-ivory-50 transition-colors">−</button>
+                <div class="w-full sm:w-auto flex items-center justify-end gap-2.5 pt-2 sm:pt-0 border-t border-pine-900/10 sm:border-0 ml-auto shrink-0">
+                  <button type="button" data-qty-delta="-1" data-item="soap" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-pine-900/25 flex items-center justify-center hover:bg-pine-900 hover:text-ivory-50 transition-colors">−</button>
                   <span id="qty-soap" class="w-8 text-center font-semibold text-base">1</span>
-                  <button type="button" data-qty-delta="1" data-item="soap" class="w-8 h-8 rounded-full bg-pine-900 text-ivory-50 flex items-center justify-center hover:bg-pine-800 transition-colors">+</button>
+                  <button type="button" data-qty-delta="1" data-item="soap" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-pine-900 text-ivory-50 flex items-center justify-center hover:bg-pine-800 transition-colors">+</button>
                 </div>
               </div>
 
-              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#FBF4E6] border border-gold-500/45">
-                <div class="flex items-center gap-3.5">
-                  <img src="assets/images/jade-seal-gold.jpg" alt="傳國玉璽防蚊磚" class="w-14 h-14 rounded-xl object-cover border border-gold-500/40 shrink-0" />
-                  <div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#FBF4E6] border border-gold-500/45">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                  <img src="assets/images/jade-seal-gold.jpg" alt="傳國玉璽防蚊磚" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-gold-500/40 shrink-0" />
+                  <div class="flex-1 min-w-0">
                     <div class="font-serif font-bold text-[#4A3214]">傳國玉璽防蚊磚（限量）</div>
                     <div class="text-xs text-[#6E5434] mt-0.5">單買 <span data-price-bind="seal">20</span> 元 / 尊 · 立體盤龍收藏級 · 搭全套立省 <span data-price-bind="imperial-save">15</span> 元</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-2.5 ml-auto">
-                  <button type="button" data-qty-delta="-1" data-item="seal" class="w-8 h-8 rounded-full border border-amber-900/30 flex items-center justify-center hover:bg-amber-900 hover:text-ivory-50 transition-colors">−</button>
+                <div class="w-full sm:w-auto flex items-center justify-end gap-2.5 pt-2 sm:pt-0 border-t border-amber-900/15 sm:border-0 ml-auto shrink-0">
+                  <button type="button" data-qty-delta="-1" data-item="seal" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-amber-900/30 flex items-center justify-center hover:bg-amber-900 hover:text-ivory-50 transition-colors">−</button>
                   <span id="qty-seal" class="w-8 text-center font-semibold text-base">0</span>
-                  <button type="button" data-qty-delta="1" data-item="seal" class="w-8 h-8 rounded-full bg-[#66461C] text-ivory-50 flex items-center justify-center hover:brightness-110 transition-all">+</button>
+                  <button type="button" data-qty-delta="1" data-item="seal" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-[#66461C] text-ivory-50 flex items-center justify-center hover:brightness-110 transition-all">+</button>
                 </div>
               </div>
 
-              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 rounded-2xl bg-pine-900/6 border border-pine-900/20">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-berry-700 to-pine-900 text-gold-300 border border-gold-400/40 flex flex-col items-center justify-center shrink-0 shadow-sm">
-                    <span class="font-serif font-bold text-xl leading-none">?</span>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-pine-900/6 border border-pine-900/20">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-berry-700 to-pine-900 text-gold-300 border border-gold-400/40 flex flex-col items-center justify-center shrink-0 shadow-sm">
+                    <span class="font-serif font-bold text-lg sm:text-xl leading-none">?</span>
                     <i data-lucide="sparkles" class="w-3 h-3 mt-0.5"></i>
                   </div>
-                  <div>
+                  <div class="flex-1 min-w-0">
                     <div class="font-serif font-bold text-pine-900">神秘盲盒 · 隨機字母防蚊磚</div>
                     <div class="text-xs text-ink-600 mt-0.5">單抽 <span data-price-bind="blindbox">3</span> 元 / 個 · <span class="text-berry-700 font-semibold">2 個只要 <span data-price-bind="blindbox-pair">5</span> 元</span>（隨機盲袋，不計入下方自訂拼字）</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-2.5 ml-auto">
-                  <button type="button" data-qty-delta="-1" data-item="blindbox" class="w-8 h-8 rounded-full border border-pine-900/25 flex items-center justify-center hover:bg-pine-900 hover:text-ivory-50 transition-colors">−</button>
+                <div class="w-full sm:w-auto flex items-center justify-end gap-2.5 pt-2 sm:pt-0 border-t border-pine-900/10 sm:border-0 ml-auto shrink-0">
+                  <button type="button" data-qty-delta="-1" data-item="blindbox" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full border border-pine-900/25 flex items-center justify-center hover:bg-pine-900 hover:text-ivory-50 transition-colors">−</button>
                   <span id="qty-blindbox" class="w-8 text-center font-semibold text-base">0</span>
-                  <button type="button" data-qty-delta="1" data-item="blindbox" class="w-8 h-8 rounded-full bg-berry-700 text-ivory-50 flex items-center justify-center hover:brightness-110 transition-all">+</button>
+                  <button type="button" data-qty-delta="1" data-item="blindbox" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-berry-700 text-ivory-50 flex items-center justify-center hover:brightness-110 transition-all">+</button>
                 </div>
               </div>
 
-              <div id="blindbox-promo-banner" class="hidden rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2"></div>
+              <div id="blindbox-promo-banner" class="hidden rounded-xl px-3.5 sm:px-4 py-2.5 text-xs font-medium flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"></div>
             </div>
           </div>
 
           <!-- Step 2: Live Synced A-Z Letter Customizer -->
-          <div class="rounded-3xl bg-ivory-50 text-pine-900 p-6 sm:p-7 shadow-atelier">
+          <div class="rounded-3xl bg-ivory-50 text-pine-900 p-4 sm:p-7 shadow-atelier">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-full bg-pine-900 text-gold-300 text-xs font-bold flex items-center justify-center">2</span>
-                <h3 class="font-serif text-lg sm:text-xl font-bold">26 字母即時拼字（自動同步防蚊磚數量）</h3>
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 shrink-0 rounded-full bg-pine-900 text-gold-300 text-xs font-bold flex items-center justify-center">2</span>
+                <h3 class="font-serif text-base sm:text-xl font-bold">26 字母即時拼字（自動同步防蚊磚數量）</h3>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" data-preset-word="VIP" class="px-2.5 py-1 rounded-full bg-ivory-200 hover:bg-gold-300/50 text-xs font-semibold transition-colors">VIP</button>
@@ -1199,28 +1263,28 @@
             </div>
 
             <!-- Direct Type + Finish Swatch Selector -->
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-3.5">
               <input id="direct-letter-input" type="text" maxlength="12" placeholder="直接輸入英文字母（輸入即自動同步購買數量）"
-                class="flex-1 min-w-[200px] rounded-xl border border-ivory-300 bg-white px-3.5 py-2 text-xs sm:text-sm uppercase tracking-widest font-semibold text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
-              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                class="w-full sm:flex-1 sm:min-w-[200px] rounded-xl border border-ivory-300 bg-white px-3.5 py-2 text-xs sm:text-sm uppercase tracking-widest font-semibold text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs">
                 <span class="text-ink-400">預覽色調：</span>
-                <button type="button" data-tile-finish="cream" class="finish-btn px-2.5 py-1 rounded-full border border-pine-900 bg-pine-900 text-ivory-50 font-medium">暖杏</button>
-                <button type="button" data-tile-finish="pink" class="finish-btn px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">櫻花粉</button>
-                <button type="button" data-tile-finish="herbal" class="finish-btn px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">草本綠</button>
-                <button type="button" data-tile-finish="goldfoil" class="finish-btn px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">金箔感</button>
+                <button type="button" data-tile-finish="cream" class="finish-btn px-2 sm:px-2.5 py-1 rounded-full border border-pine-900 bg-pine-900 text-ivory-50 font-medium">暖杏</button>
+                <button type="button" data-tile-finish="pink" class="finish-btn px-2 sm:px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">櫻花粉</button>
+                <button type="button" data-tile-finish="herbal" class="finish-btn px-2 sm:px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">草本綠</button>
+                <button type="button" data-tile-finish="goldfoil" class="finish-btn px-2 sm:px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium">金箔感</button>
               </div>
             </div>
 
             <!-- Live 3D Wax Tile Preview Tray (shows synced tiles + empty slots if brick qty > letters) -->
-            <div class="rounded-2xl bg-pine-950 p-5 mb-4 min-h-[104px] flex flex-col items-center justify-center relative overflow-hidden">
-              <div id="letter-preview-tray" class="flex flex-wrap items-center justify-center gap-2.5 relative z-10"></div>
+            <div class="rounded-2xl bg-pine-950 p-4 sm:p-5 mb-4 min-h-[104px] flex flex-col items-center justify-center relative overflow-hidden">
+              <div id="letter-preview-tray" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 relative z-10"></div>
               <div id="letter-sync-tip" class="mt-3 text-[11px] text-gold-300/90 text-center"></div>
             </div>
 
             <!-- Threading Pre-Order Card (label wraps checkbox header only so inner buttons never toggle it) -->
             <div id="threading-service-card"
-              class="rounded-2xl border border-gold-500/45 bg-ivory-100 hover:border-pine-900 px-4 py-3 mb-4 transition-all">
-              <label for="opt-threading" class="flex items-start gap-3 cursor-pointer select-none">
+              class="rounded-2xl border border-gold-500/45 bg-ivory-100 hover:border-pine-900 p-3 sm:px-4 sm:py-3 mb-4 transition-all">
+              <label for="opt-threading" class="flex items-start gap-2.5 sm:gap-3 cursor-pointer select-none">
                 <input id="opt-threading" type="checkbox"
                   class="mt-0.5 w-4 h-4 rounded accent-[#12261F] cursor-pointer shrink-0" />
                 <div class="space-y-0.5">
@@ -1244,9 +1308,9 @@
 
         <!-- Right: Summary + Exact-Change + Form -->
         <div class="lg:col-span-5">
-          <form id="reservation-form" class="rounded-3xl bg-ivory-50 text-pine-900 p-6 sm:p-7 shadow-atelier space-y-5">
+          <form id="reservation-form" class="rounded-3xl bg-ivory-50 text-pine-900 p-4 sm:p-7 shadow-atelier space-y-5">
             <div class="flex items-center gap-2.5 pb-4 border-b border-ivory-300">
-              <span class="w-7 h-7 rounded-full bg-pine-900 text-gold-300 text-xs font-bold flex items-center justify-center">3</span>
+              <span class="w-7 h-7 shrink-0 rounded-full bg-pine-900 text-gold-300 text-xs font-bold flex items-center justify-center">3</span>
               <h3 class="font-serif text-lg sm:text-xl font-bold">填寫預約資料</h3>
             </div>
 
@@ -1254,14 +1318,14 @@
               ⏰ 線上客製預約已於 2026 年 12 月 17 日（週四）16:40 截止，目前已關閉線上預約；歡迎直接前往無人展賣現場選購現貨！
             </div>
 
-            <div class="rounded-2xl bg-ivory-100 border border-ivory-300 p-4 space-y-2.5 text-sm">
-              <div class="flex justify-between text-ink-600">
-                <span>原價小計</span>
+            <div class="rounded-2xl bg-ivory-100 border border-ivory-300 p-3.5 sm:p-4 space-y-2.5 text-sm">
+              <div class="flex justify-between gap-2 text-ink-600">
+                <span class="shrink-0">原價小計</span>
                 <span id="summary-subtotal">0 元</span>
               </div>
-              <div id="summary-discount-row" class="hidden flex justify-between text-berry-700 font-medium">
-                <span>套餐組合優惠折抵</span>
-                <span id="summary-discount">-0 元</span>
+              <div id="summary-discount-row" class="hidden flex justify-between gap-2 text-berry-700 font-medium">
+                <span class="shrink-0">套餐組合優惠折抵</span>
+                <span id="summary-discount" class="text-right">-0 元</span>
               </div>
               <div class="pt-2.5 border-t border-ivory-300 flex items-baseline justify-between">
                 <span class="font-serif font-bold text-pine-900 text-base">現場應付善款</span>
@@ -1356,15 +1420,15 @@
 
       <!-- TAB 2: MY RESERVATIONS HISTORY -->
       <div id="panel-history" class="hidden">
-        <div class="rounded-3xl bg-ivory-50 text-pine-900 p-6 sm:p-8 shadow-atelier">
+        <div class="rounded-3xl bg-ivory-50 text-pine-900 p-4 sm:p-8 shadow-atelier">
           <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-ivory-300">
             <div>
               <h3 class="font-serif text-xl sm:text-2xl font-bold text-pine-900">我的本機預約紀錄</h3>
               <p class="text-xs sm:text-sm text-ink-600 mt-1">紀錄儲存在瀏覽器中，支援關鍵字搜尋、匯出 CSV、下載 PNG 憑證或一鍵複製給組員。</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
               <input id="history-search-input" type="text" placeholder="搜尋編號、姓名或字母…"
-                class="rounded-full border border-ivory-300 bg-white px-4 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+                class="w-full sm:w-auto rounded-full border border-ivory-300 bg-white px-4 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
               <button type="button" id="export-csv-btn"
                 class="px-4 py-2 rounded-full border border-pine-900 text-pine-900 text-xs font-semibold hover:bg-pine-900 hover:text-ivory-50 transition-colors">
                 匯出 CSV
@@ -1382,8 +1446,8 @@
   </section>
 
   <!-- ================= 06. EVENT NOTES, FAQ & TEAM ================= -->
-  <section id="charity" class="py-20 sm:py-28 bg-ivory-100 atelier-grain">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+  <section id="charity" class="py-14 sm:py-28 bg-ivory-100 atelier-grain">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
       <div class="text-center max-w-2xl mx-auto reveal">
         <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold-600">06 · Event Info &amp; FAQ</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine-900 mt-2">活動須知與常見問題</h2>
@@ -1452,7 +1516,7 @@
         </div>
 
         <!-- Team & Packaging Card -->
-        <div class="lg:col-span-5 rounded-3xl bg-ivory-50 border border-ivory-300 p-6 sm:p-7 shadow-card space-y-5">
+        <div class="lg:col-span-5 rounded-3xl bg-ivory-50 border border-ivory-300 p-5 sm:p-7 shadow-card space-y-5">
           <div class="group cursor-pointer rounded-2xl overflow-hidden aspect-[16/10] border border-ivory-300"
                data-lightbox="true" data-lightbox-caption="聖誕雪人封條霧黑禮盒實拍 · 精緻獨立包裝滿載節日心意">
             <img src="assets/images/box-christmas-closed.jpg" alt="聖誕雪人封條霧黑禮盒實拍" class="w-full h-full object-cover object-center img-zoom" />
@@ -1516,9 +1580,9 @@
   </footer>
 
   <!-- ================= RESERVATION TICKET MODAL ================= -->
-  <div id="ticket-modal" class="hidden fixed inset-0 z-[60] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="ticket-modal" class="hidden fixed inset-0 z-[60] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-lg w-full shadow-atelier overflow-hidden border border-gold-400/40 max-h-[92vh] overflow-y-auto">
-      <div class="bg-pine-900 text-ivory-50 px-6 py-5 flex items-center justify-between">
+      <div class="bg-pine-900 text-ivory-50 px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between">
         <div>
           <div class="text-[11px] uppercase tracking-[0.2em] text-gold-300">Reservation Confirmed</div>
           <h3 class="font-serif text-xl font-bold mt-0.5">專屬慈善預約憑證</h3>
@@ -1699,7 +1763,7 @@
   <!-- ================= PRIVATE Q&A BOARD MODAL (ZERO-LOGIN) ================= -->
   <div id="qa-modal" class="hidden fixed inset-0 z-[69] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-lg w-full shadow-atelier overflow-hidden border border-gold-400/50 max-h-[92dvh] flex flex-col">
-      <div class="bg-pine-900 text-ivory-50 px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
+      <div class="bg-pine-900 text-ivory-50 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shrink-0">
         <div>
           <div class="text-[11px] uppercase tracking-[0.2em] text-gold-300">PRIVATE Q&amp;A · 免登入一對一</div>
           <h3 class="font-serif text-lg sm:text-xl font-bold mt-0.5">暖冬手作坊 · 專屬私密提問箱</h3>
@@ -1710,8 +1774,8 @@
         </button>
       </div>
 
-      <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
-        <div class="rounded-2xl bg-amber-50 border border-amber-200/90 px-3.5 py-2.5 text-xs text-amber-950 leading-relaxed">
+      <div class="p-3.5 sm:p-5 space-y-2.5 sm:space-y-3.5 overflow-y-auto flex-1">
+        <div class="rounded-2xl bg-amber-50 border border-amber-200/90 px-3 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-xs text-amber-950 leading-relaxed">
           📱 <strong>貼心提示：</strong>本提問箱免登入帳號，對話紀錄預設保存在目前瀏覽器。建議使用<strong>「同一台裝置＋同一個瀏覽器」</strong>（例如皆在微信內或皆在 Safari／Chrome 開啟）回來查看回覆；若需換裝置或避免清除快取，請務必保存下方<strong>「專屬查詢碼」</strong>。
         </div>
 
@@ -1761,7 +1825,7 @@
         </div>
 
         <div id="qa-messages-list"
-          class="rounded-2xl bg-ivory-100/90 border border-ivory-300 p-3.5 space-y-3 min-h-[168px] max-h-[260px] overflow-y-auto">
+          class="rounded-2xl bg-ivory-100/90 border border-ivory-300 p-3 sm:p-3.5 space-y-2.5 sm:space-y-3 min-h-[120px] sm:min-h-[168px] max-h-[210px] sm:max-h-[260px] overflow-y-auto">
         </div>
 
         <div id="qa-quick-prompts" class="flex flex-wrap gap-1.5">
@@ -1789,7 +1853,7 @@
         </div>
       </div>
 
-      <form id="qa-form" class="px-4 sm:px-5 py-3.5 bg-white border-t border-ivory-300 space-y-2.5 shrink-0">
+      <form id="qa-form" class="px-3.5 sm:px-5 py-3 sm:py-3.5 bg-white border-t border-ivory-300 space-y-2.5 shrink-0">
         <div class="grid sm:grid-cols-2 gap-2">
           <input id="qa-sender-label" type="text" maxlength="30" placeholder="稱呼／班級（選填，可完全匿名）"
             class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
@@ -1816,10 +1880,10 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div class="px-5 py-3 rounded-full bg-pine-950 text-ivory-50 text-xs sm:text-sm font-medium shadow-atelier border border-gold-400/35 flex items-center gap-2 whitespace-nowrap">
-      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-300"></i>
-      <span id="toast-msg"></span>
+  <div id="toast" class="fixed bottom-4 sm:bottom-6 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-[80] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 flex justify-center">
+    <div class="max-w-[calc(100vw-24px)] sm:max-w-xl px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl sm:rounded-full bg-pine-950 text-ivory-50 text-xs sm:text-sm font-medium shadow-atelier border border-gold-400/35 flex items-center gap-2 whitespace-normal sm:whitespace-nowrap">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-300 shrink-0"></i>
+      <span id="toast-msg" class="leading-snug"></span>
     </div>
   </div>
 
@@ -2259,7 +2323,7 @@
           }
         }
 
-        const { subtotal, discount, total, totalCount, bundleSummary, remB, remS } = computeTotals(state.cart);
+        const { subtotal, discount, total, totalCount, bundleSummary, remB, remS, remJ } = computeTotals(state.cart);
         document.getElementById('nav-cart-badge').textContent = totalCount;
         document.getElementById('summary-subtotal').textContent = `${subtotal} 元`;
         document.getElementById('summary-total').textContent = total;
@@ -2273,33 +2337,38 @@
         }
 
         const promoEl = document.getElementById('brick-promo-banner');
-        if (remS > 0 && remB < 3) {
-          const need = 3 - remB;
-          promoEl.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 bg-amber-500/15 text-amber-950 border border-gold-500/40';
-          promoEl.innerHTML = `<span>✨ 已有手工皂！再湊 ${need} 塊防蚊磚即升級「暖冬雙享組」，立省 ${BUNDLES.duo.save} 元更划算！</span><button type="button" id="upgrade-bundle-btn" class="px-2.5 py-1 rounded-full bg-pine-900 text-gold-300 text-[11px] font-semibold shrink-0 hover:brightness-110">一鍵湊套餐</button>`;
+        const curBrick = state.cart.brick || 0;
+        const need = 3 - remB;
+        if (remS > 0 && remB < 3 && curBrick + need <= 500) {
+          const upgradesToImperial = remJ > 0;
+          const targetName = upgradesToImperial ? '御賜尊享全套' : '暖冬雙享組';
+          const targetSave = upgradesToImperial ? BUNDLES.imperial.save : BUNDLES.duo.save;
+          const leadText = upgradesToImperial ? '✨ 已有玉璽與手工皂！' : '✨ 已有手工皂！';
+          promoEl.className = 'rounded-xl px-3.5 sm:px-4 py-2.5 text-xs font-medium flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-amber-500/15 text-amber-950 border border-gold-500/40';
+          promoEl.innerHTML = `<span>${leadText}再湊 ${need} 塊防蚊磚即升級「${targetName}」，立省 ${targetSave} 元更划算！</span><button type="button" id="upgrade-bundle-btn" class="px-3 py-1 rounded-full bg-pine-900 text-gold-300 text-[11px] font-semibold shrink-0 hover:brightness-110">一鍵湊套餐</button>`;
           const upBtn = document.getElementById('upgrade-bundle-btn');
           if (upBtn) {
             upBtn.addEventListener('click', () => {
-              state.cart.brick += need;
+              state.cart.brick = Math.min(500, (state.cart.brick || 0) + need);
               renderCart();
               renderLetters();
-              showToast(`已升級為套餐優惠，現省 ${BUNDLES.duo.save} 元！`);
+              showToast(`已升級為${targetName}，現省 ${targetSave} 元！`);
             });
           }
-        } else if (remB === 2) {
-          promoEl.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 bg-berry-600/10 text-berry-700 border border-berry-600/20';
-          promoEl.innerHTML = `<span>💡 再多選 1 塊防蚊磚即成「字母三重奏」，總價不變免費多拿 1 塊（省 ${BUNDLES.trio.save} 元）！</span><button type="button" id="add-free-brick-btn" class="px-2.5 py-1 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-semibold shrink-0 hover:brightness-110">+ 免費加1塊</button>`;
+        } else if (remB === 2 && curBrick + 1 <= 500) {
+          promoEl.className = 'rounded-xl px-3.5 sm:px-4 py-2.5 text-xs font-medium flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-berry-600/10 text-berry-700 border border-berry-600/20';
+          promoEl.innerHTML = `<span>💡 再多選 1 塊防蚊磚即成「字母三重奏」，總價不變免費多拿 1 塊（省 ${BUNDLES.trio.save} 元）！</span><button type="button" id="add-free-brick-btn" class="px-3 py-1 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-semibold shrink-0 hover:brightness-110">+ 免費加1塊</button>`;
           const freeBtn = document.getElementById('add-free-brick-btn');
           if (freeBtn) {
             freeBtn.addEventListener('click', () => {
-              state.cart.brick += 1;
+              state.cart.brick = Math.min(500, (state.cart.brick || 0) + 1);
               renderCart();
               renderLetters();
               showToast('已加入 1 塊免費防蚊磚，可再挑選 1 個字母！');
             });
           }
         } else if (discount > 0) {
-          promoEl.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 bg-emerald-700/10 text-emerald-800 border border-emerald-700/20';
+          promoEl.className = 'rounded-xl px-3.5 sm:px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 bg-emerald-700/10 text-emerald-800 border border-emerald-700/20';
           promoEl.innerHTML = `<span>🎉 已自動套用套餐優惠（${bundleSummary}），比單買立省 ${discount} 元！</span>`;
         } else {
           promoEl.className = 'hidden';
@@ -2309,20 +2378,20 @@
         const blindEl = document.getElementById('blindbox-promo-banner');
         const blindQty = state.cart.blindbox || 0;
         if (blindEl) {
-          if (blindQty % 2 === 1) {
-            blindEl.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 bg-berry-600/10 text-berry-700 border border-berry-600/20';
-            blindEl.innerHTML = `<span>🎲 神秘盲盒目前為單數（單抽 ${PRODUCTS.blindbox.price} 元），再加 1 個即享「2 個 ${SITE_CONFIG.BLINDBOX_PAIR_PRICE} 元」優惠，剛好湊 5 元硬幣免零錢！</span><button type="button" id="add-pair-blindbox-btn" class="px-2.5 py-1 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-semibold shrink-0 hover:brightness-110">+ 加 1 個湊 5 元</button>`;
+          if (blindQty % 2 === 1 && blindQty + 1 <= 500) {
+            blindEl.className = 'rounded-xl px-3.5 sm:px-4 py-2.5 text-xs font-medium flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-berry-600/10 text-berry-700 border border-berry-600/20';
+            blindEl.innerHTML = `<span>🎲 神秘盲盒目前為單數（單抽 ${PRODUCTS.blindbox.price} 元），再加 1 個即享「2 個 ${SITE_CONFIG.BLINDBOX_PAIR_PRICE} 元」優惠，剛好湊 5 元硬幣免零錢！</span><button type="button" id="add-pair-blindbox-btn" class="px-3 py-1 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-semibold shrink-0 hover:brightness-110">+ 加 1 個湊 5 元</button>`;
             const pairBtn = document.getElementById('add-pair-blindbox-btn');
             if (pairBtn) {
               pairBtn.addEventListener('click', () => {
-                state.cart.blindbox = (state.cart.blindbox || 0) + 1;
+                state.cart.blindbox = Math.min(500, (state.cart.blindbox || 0) + 1);
                 renderCart();
                 showToast('已湊滿雙抽盲盒優惠，2 個只要 5 元！');
               });
             }
           } else if (blindQty >= 2) {
             const pairCnt = blindQty / 2;
-            blindEl.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 bg-emerald-700/10 text-emerald-800 border border-emerald-700/20';
+            blindEl.className = 'rounded-xl px-3.5 sm:px-4 py-2.5 text-xs font-medium flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-emerald-700/10 text-emerald-800 border border-emerald-700/20';
             blindEl.innerHTML = `<span>🎉 已套用盲盒成雙優惠（${blindQty} 個只要 ${pairCnt * SITE_CONFIG.BLINDBOX_PAIR_PRICE} 元，現省 ${pairCnt} 元）！</span>`;
           } else {
             blindEl.className = 'hidden';
@@ -2537,7 +2606,7 @@
             : '';
 
           const errHtml = !validation.ok
-            ? `<div id="threading-validation-error" class="rounded-xl bg-berry-600/10 border border-berry-600/35 px-3 py-2 text-[11px] font-semibold text-berry-700 flex items-center justify-between gap-2"><span>⚠️ ${escapeHtml(validation.message)}</span>${autoBtn}</div>`
+            ? `<div id="threading-validation-error" class="rounded-xl bg-berry-600/10 border border-berry-600/35 px-3 py-2 text-[11px] font-semibold text-berry-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"><span>⚠️ ${escapeHtml(validation.message)}</span>${autoBtn}</div>`
             : '';
 
           bodyHtml = `
@@ -2705,9 +2774,9 @@
           btn.addEventListener('click', () => {
             state.tileFinish = btn.getAttribute('data-tile-finish');
             document.querySelectorAll('.finish-btn').forEach(b => {
-              b.className = 'finish-btn px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium';
+              b.className = 'finish-btn px-2 sm:px-2.5 py-1 rounded-full border border-ivory-300 bg-ivory-100 text-pine-900 font-medium';
             });
-            btn.className = 'finish-btn px-2.5 py-1 rounded-full border border-pine-900 bg-pine-900 text-ivory-50 font-medium';
+            btn.className = 'finish-btn px-2 sm:px-2.5 py-1 rounded-full border border-pine-900 bg-pine-900 text-ivory-50 font-medium';
             renderLetters();
           });
         });
@@ -2835,10 +2904,10 @@
         itemsHtml.push('贈：隨機聖誕主題小防蚊磚（隨機加贈）');
 
         document.getElementById('ticket-details').innerHTML = `
-          <div class="flex justify-between gap-2"><span class="text-ink-400">預約人</span><span class="font-semibold text-pine-900">${escapeHtml(formatOwner(rec))}</span></div>
-          <div class="flex justify-between gap-2"><span class="text-ink-400">預計取貨</span><span class="font-medium text-pine-900">${escapeHtml(rec.pickupDate)}</span></div>
-          <div class="flex justify-between gap-2"><span class="text-ink-400">預約品項</span><span class="font-medium text-pine-900 text-right">${escapeHtml(itemsHtml.join('、'))}</span></div>
-          <div class="flex justify-between gap-2"><span class="text-ink-400">字母與備註</span><span class="font-medium text-pine-900 text-right">${escapeHtml(rec.notes || '無')}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">預約人</span><span class="font-semibold text-pine-900 text-right break-words min-w-0">${escapeHtml(formatOwner(rec))}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">預計取貨</span><span class="font-medium text-pine-900 text-right break-words min-w-0">${escapeHtml(rec.pickupDate)}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">預約品項</span><span class="font-medium text-pine-900 text-right break-words min-w-0">${escapeHtml(itemsHtml.join('、'))}</span></div>
+          <div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">字母與備註</span><span class="font-medium text-pine-900 text-right break-words min-w-0">${escapeHtml(rec.notes || '無')}</span></div>
           <div class="pt-2 border-t border-ivory-200 flex justify-between items-baseline">
             <span class="font-semibold text-pine-900">應付善款（無找零）</span>
             <span class="font-serif text-xl font-bold text-berry-700">${rec.total} 元</span>
@@ -3247,9 +3316,9 @@
           itemsHtml.push('贈：隨機聖誕主題小防蚊磚（隨機加贈）');
 
           document.getElementById('confirm-order-summary').innerHTML = `
-            <div class="flex justify-between gap-2"><span class="text-ink-400">取貨日期</span><span class="font-semibold text-pine-900">${escapeHtml(pickupDate)}</span></div>
-            <div class="flex justify-between gap-2"><span class="text-ink-400">預約品項</span><span class="font-medium text-pine-900 text-right">${escapeHtml(itemsHtml.join('、'))}</span></div>
-            ${notes ? `<div class="flex justify-between gap-2"><span class="text-ink-400">字母備註</span><span class="font-medium text-pine-900 text-right">${escapeHtml(notes)}</span></div>` : ''}
+            <div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">取貨日期</span><span class="font-semibold text-pine-900 text-right break-words min-w-0">${escapeHtml(pickupDate)}</span></div>
+            <div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">預約品項</span><span class="font-medium text-pine-900 text-right break-words min-w-0">${escapeHtml(itemsHtml.join('、'))}</span></div>
+            ${notes ? `<div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">字母備註</span><span class="font-medium text-pine-900 text-right break-words min-w-0">${escapeHtml(notes)}</span></div>` : ''}
             <div class="pt-2 border-t border-ivory-200 flex justify-between items-baseline">
               <span class="font-semibold text-pine-900">現場應付善款</span>
               <span class="font-serif text-xl font-bold text-berry-700">${totals.total} 元</span>
