@@ -305,17 +305,34 @@
       #lightbox-img {
         max-height: 64dvh !important;
       }
-      #ticket-modal > div,
+      #ticket-modal > div {
+        max-height: 92dvh !important;
+        overflow-y: auto !important;
+      }
       #mascot-modal > div,
       #qa-modal > div {
         max-height: 92dvh !important;
-        overflow-y: auto !important;
       }
       #mascot-modal .mascot-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       }
+      #mascot-modal .mascot-card-bow {
+        grid-column: span 1 / span 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+        text-align: center !important;
+      }
+      #mascot-modal .mascot-card-bow p {
+        display: none !important;
+      }
+      #mascot-modal .mascot-card-bow img {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1 !important;
+      }
       #mascot-modal img {
-        max-height: 120px !important;
+        max-height: 110px !important;
       }
     }
 
@@ -325,6 +342,11 @@
     }
     #gallery-grid figcaption > span:last-child {
       flex-shrink: 0;
+    }
+
+    .modal-scroll-body {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
 
     @media (max-width: 639px) {
@@ -1580,8 +1602,8 @@
   </footer>
 
   <!-- ================= RESERVATION TICKET MODAL ================= -->
-  <div id="ticket-modal" class="hidden fixed inset-0 z-[60] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-lg w-full shadow-atelier overflow-hidden border border-gold-400/40 max-h-[92vh] overflow-y-auto">
+  <div id="ticket-modal" class="hidden fixed inset-0 z-[60] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overscroll-contain">
+    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-lg w-full shadow-atelier overflow-hidden border border-gold-400/40 max-h-[90dvh] overflow-y-auto overscroll-contain modal-scroll-body">
       <div class="bg-pine-900 text-ivory-50 px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between">
         <div>
           <div class="text-[11px] uppercase tracking-[0.2em] text-gold-300">Reservation Confirmed</div>
@@ -1666,43 +1688,50 @@
   </div>
 
   <!-- ================= PLAYFUL MASCOT EASTER EGG MODAL ================= -->
-  <div id="mascot-modal" class="hidden fixed inset-0 z-[65] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-xl w-full p-6 shadow-atelier border-2 border-gold-400/50 text-center space-y-4">
-      <div class="flex items-center justify-between">
+  <div id="mascot-modal" class="hidden fixed inset-0 z-[65] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overscroll-contain">
+    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-xl w-full shadow-atelier border-2 border-gold-400/50 max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 flex items-center justify-between border-b border-ivory-200/80 shrink-0">
         <span class="px-3 py-1 rounded-full bg-gold-400/25 text-pine-900 text-xs font-bold">🎉 發現隱藏彩蛋！</span>
-        <button type="button" id="close-mascot-modal" class="w-8 h-8 rounded-full hover:bg-ivory-200 flex items-center justify-center">
+        <button type="button" id="close-mascot-modal" aria-label="關閉彩蛋視窗" class="w-8 h-8 rounded-full hover:bg-ivory-200 flex items-center justify-center transition-colors">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <h3 class="font-serif text-xl font-bold text-pine-900">攤位神秘守護神與製作組員向你問好</h3>
-      <div class="mascot-grid grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="rounded-2xl bg-white p-2.5 border border-ivory-300 shadow-sm">
-          <img src="assets/images/mascot-nailong.jpg" alt="小組玩梗吉祥物奶龍" class="w-full aspect-square object-contain rounded-xl" />
-          <div class="text-xs font-semibold text-pine-900 mt-2">首席試香官 · 奶龍</div>
+      <div class="modal-scroll-body flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4 space-y-3.5 text-center">
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-pine-900 leading-snug">攤位神秘守護神與製作組員向你問好</h3>
+        <div class="mascot-grid grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="rounded-2xl bg-white p-2 sm:p-2.5 border border-ivory-300 shadow-sm flex flex-col">
+            <img src="assets/images/mascot-nailong.jpg" alt="小組玩梗吉祥物奶龍" class="w-full aspect-square max-h-32 sm:max-h-none object-contain rounded-xl mx-auto" />
+            <div class="text-[11px] sm:text-xs font-semibold text-pine-900 mt-1.5 sm:mt-2 leading-tight">首席試香官 · 奶龍</div>
+          </div>
+          <div class="rounded-2xl bg-white p-2 sm:p-2.5 border border-ivory-300 shadow-sm flex flex-col">
+            <img src="assets/images/mascot-ciallo.jpg" alt="Ciallo 吉祥物彩蛋" class="w-full aspect-square max-h-32 sm:max-h-none object-contain rounded-xl mx-auto" />
+            <div class="text-[11px] sm:text-xs font-semibold text-pine-900 mt-1.5 sm:mt-2 leading-tight">Ciallo~(∠・ω&lt; )⌒☆</div>
+          </div>
+          <div class="mascot-card-bow col-span-2 sm:col-span-1 rounded-2xl bg-white p-2.5 border border-ivory-300 shadow-sm flex sm:flex-col items-center gap-3 sm:gap-0 text-left sm:text-center">
+            <img src="assets/images/easter-egg-bow.jpg" alt="組員雙手奉上流蘇禮盒彩蛋" class="w-24 h-24 sm:w-full sm:h-auto sm:aspect-square object-cover rounded-xl shrink-0" />
+            <div class="min-w-0 sm:mt-2">
+              <div class="text-xs font-semibold text-pine-900 leading-snug">組員雙手奉上 · 誠意滿滿</div>
+              <p class="sm:hidden text-[11px] text-ink-400 mt-1 leading-relaxed">雙手獻上聖誕流蘇禮盒，感謝每一位支持公益的你！</p>
+            </div>
+          </div>
         </div>
-        <div class="rounded-2xl bg-white p-2.5 border border-ivory-300 shadow-sm">
-          <img src="assets/images/mascot-ciallo.jpg" alt="Ciallo 吉祥物彩蛋" class="w-full aspect-square object-contain rounded-xl" />
-          <div class="text-xs font-semibold text-pine-900 mt-2">Ciallo~(∠・ω&lt; )⌒☆</div>
-        </div>
-        <div class="rounded-2xl bg-white p-2.5 border border-ivory-300 shadow-sm">
-          <img src="assets/images/easter-egg-bow.jpg" alt="組員雙手奉上流蘇禮盒彩蛋" class="w-full aspect-square object-cover rounded-xl" />
-          <div class="text-xs font-semibold text-pine-900 mt-2">組員雙手奉上 · 誠意滿滿</div>
-        </div>
+        <p class="text-xs text-ink-600 leading-relaxed">
+          雖然我們有可愛玩梗守護神坐鎮，但每一塊防蚊磚與手工皂都是化學老師審核合格的真材實料喔！歡迎 12/17（週四）16:40 前線上預約，或 12/14–18 到場支持公益捐贈！
+        </p>
       </div>
-      <p class="text-xs text-ink-600 leading-relaxed">
-        雖然我們有可愛玩梗守護神坐鎮，但每一塊防蚊磚與手工皂都是化學老師審核合格的真材實料喔！歡迎 12/17（週四）16:40 前線上預約，或 12/14–18 到場支持公益捐贈！
-      </p>
-      <button type="button" id="mascot-go-reserve"
-        class="w-full py-2.5 rounded-full bg-pine-900 text-ivory-50 text-sm font-semibold hover:bg-pine-800 transition-colors">
-        好的，這就去預約好物！
-      </button>
+      <div class="px-4 sm:px-6 py-3 sm:py-3.5 border-t border-ivory-200/80 bg-ivory-50 shrink-0">
+        <button type="button" id="mascot-go-reserve"
+          class="w-full py-2.5 rounded-full bg-pine-900 text-ivory-50 text-sm font-semibold hover:bg-pine-800 transition-colors">
+          好的，這就去預約好物！
+        </button>
+      </div>
     </div>
   </div>
 
 
   <!-- ================= TWO-STEP RESERVATION CONFIRMATION MODAL ================= -->
-  <div id="confirm-order-modal" class="hidden fixed inset-0 z-[68] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-md w-full shadow-atelier overflow-hidden border border-gold-400/50 max-h-[92dvh] overflow-y-auto">
+  <div id="confirm-order-modal" class="hidden fixed inset-0 z-[68] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-md w-full shadow-atelier overflow-hidden border border-gold-400/50 max-h-[92dvh] overflow-y-auto overscroll-contain modal-scroll-body">
       <div class="bg-pine-900 text-ivory-50 px-6 py-4 flex items-center justify-between">
         <div>
           <div class="text-[11px] uppercase tracking-[0.2em] text-gold-300">Please Confirm</div>
@@ -1732,8 +1761,8 @@
   </div>
 
   <!-- ================= CANCEL RESERVATION CONFIRMATION MODAL ================= -->
-  <div id="cancel-confirm-modal" class="hidden fixed inset-0 z-[72] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-sm w-full p-6 shadow-atelier border border-berry-600/30 space-y-4 max-h-[92dvh] overflow-y-auto">
+  <div id="cancel-confirm-modal" class="hidden fixed inset-0 z-[72] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
+    <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-sm w-full p-6 shadow-atelier border border-berry-600/30 space-y-4 max-h-[92dvh] overflow-y-auto overscroll-contain modal-scroll-body">
       <div class="flex items-center justify-between">
         <span class="px-3 py-1 rounded-full bg-berry-600/10 text-berry-700 text-xs font-bold">取消預約確認</span>
         <button type="button" id="close-cancel-confirm-modal" class="w-8 h-8 rounded-full hover:bg-ivory-200 flex items-center justify-center">
@@ -1761,7 +1790,7 @@
   </div>
 
   <!-- ================= PRIVATE Q&A BOARD MODAL (ZERO-LOGIN) ================= -->
-  <div id="qa-modal" class="hidden fixed inset-0 z-[69] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div id="qa-modal" class="hidden fixed inset-0 z-[69] bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overscroll-contain">
     <div class="bg-ivory-50 text-pine-900 rounded-3xl max-w-lg w-full shadow-atelier overflow-hidden border border-gold-400/50 max-h-[92dvh] flex flex-col">
       <div class="bg-pine-900 text-ivory-50 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between shrink-0">
         <div>
@@ -1774,7 +1803,7 @@
         </button>
       </div>
 
-      <div class="p-3.5 sm:p-5 space-y-2.5 sm:space-y-3.5 overflow-y-auto flex-1">
+      <div class="p-3.5 sm:p-5 space-y-2.5 sm:space-y-3.5 overflow-y-auto flex-1 min-h-0 modal-scroll-body overscroll-contain">
         <div class="rounded-2xl bg-amber-50 border border-amber-200/90 px-3 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-xs text-amber-950 leading-relaxed">
           📱 <strong>貼心提示：</strong>本提問箱免登入帳號，對話紀錄預設保存在目前瀏覽器。建議使用<strong>「同一台裝置＋同一個瀏覽器」</strong>（例如皆在微信內或皆在 Safari／Chrome 開啟）回來查看回覆；若需換裝置或避免清除快取，請務必保存下方<strong>「專屬查詢碼」</strong>。
         </div>
@@ -3501,9 +3530,27 @@
           if (e.target.id === 'lightbox-modal') document.getElementById('lightbox-modal').classList.add('hidden');
         });
 
-        // Mascot Easter Egg
+        // Mascot Easter Egg & Modal Body Scroll Lock
+        const MODAL_LOCK_IDS = ['ticket-modal', 'lightbox-modal', 'mascot-modal', 'confirm-order-modal', 'cancel-confirm-modal', 'qa-modal'];
+        const syncModalBodyLock = () => {
+          const anyOpen = MODAL_LOCK_IDS.some(id => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+          });
+          document.body.classList.toggle('overflow-hidden', anyOpen);
+        };
+        const modalLockObserver = new MutationObserver(syncModalBodyLock);
+        MODAL_LOCK_IDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) modalLockObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+        });
+
         const mascotModal = document.getElementById('mascot-modal');
-        document.getElementById('mascot-easter-egg-btn').addEventListener('click', () => mascotModal.classList.remove('hidden'));
+        document.getElementById('mascot-easter-egg-btn').addEventListener('click', () => {
+          mascotModal.classList.remove('hidden');
+          const scrollBody = mascotModal.querySelector('.modal-scroll-body');
+          if (scrollBody) scrollBody.scrollTop = 0;
+        });
         document.getElementById('close-mascot-modal').addEventListener('click', () => mascotModal.classList.add('hidden'));
         mascotModal.addEventListener('click', (e) => { if (e.target === mascotModal) mascotModal.classList.add('hidden'); });
         document.getElementById('mascot-go-reserve').addEventListener('click', () => {
