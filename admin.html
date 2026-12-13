@@ -623,6 +623,22 @@
         return `<div class="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-amber-50 border border-amber-300/80 px-3 py-1.5 text-xs text-pine-900 font-semibold"><span>🧵 打孔穿線：</span><span>${highlighted}</span></div>`;
       }
 
+      function getOrderSoapColorSummary(row) {
+        const direct = String(row.soap_color_summary || '').trim();
+        if (direct) return direct;
+        const notes = String(row.notes || '');
+        const m = notes.match(/雪花皂色[：:]\s*([^｜\n]+)/);
+        return m && m[1] ? m[1].trim() : '';
+      }
+
+      function formatSoapColorBadgeHtml(summary) {
+        if (!summary) return '';
+        const highlighted = escapeHtml(summary)
+          .replace(/冰藍[色]?/g, m => `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 font-bold">${m}</span>`)
+          .replace(/淨白[色]?/g, m => `<span class="px-1.5 py-0.5 rounded bg-white text-slate-700 border border-slate-300 font-bold">${m}</span>`);
+        return `<div class="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-sky-50 border border-sky-200 px-3 py-1.5 text-xs text-pine-900 font-semibold"><span>❄️ 雪花皂色：</span><span>${highlighted}</span></div>`;
+      }
+
       function formatOwner(row) {
         const cls = (row.class_name || '').trim();
         const nm = (row.name || '').trim();
@@ -931,6 +947,7 @@
             : '';
 
           const threadingHtml = formatThreadingBadgeHtml(threadingSummary);
+          const soapColorHtml = formatSoapColorBadgeHtml(getOrderSoapColorSummary(row));
 
           const statusBtns = ['pending', 'packed', 'picked_up', 'cancelled'].map(key => {
             const meta = STATUS_META[key];
@@ -965,6 +982,7 @@
 
                   ${letterHtml}
                   ${threadingHtml}
+                  ${soapColorHtml}
 
                   ${row.notes ? `<div class="text-xs text-ink-600 bg-ivory-100 rounded-xl px-3 py-2 mt-1.5">同學備註：${escapeHtml(row.notes)}</div>` : ''}
                 </div>
