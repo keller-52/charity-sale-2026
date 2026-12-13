@@ -260,7 +260,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 no-print">
         <div>
           <h2 class="font-serif text-2xl font-bold text-pine-900">預約總覽與備料看板</h2>
-          <p class="text-xs text-ink-400 mt-0.5">支援 26 字母統計、打孔穿線紅／藍線提醒與神秘盲盒數量追蹤</p>
+          <p class="text-xs text-ink-400 mt-0.5">支援 26 字母統計、打孔穿線（紅線／藍線／不穿線）提醒與神秘盲盒數量追蹤</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -619,7 +619,8 @@
         if (!summary) return '';
         const highlighted = escapeHtml(summary)
           .replace(/紅線/g, '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300 font-bold">紅線</span>')
-          .replace(/藍線/g, '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 font-bold">藍線</span>');
+          .replace(/藍線/g, '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300 font-bold">藍線</span>')
+          .replace(/不穿線/g, '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 border border-slate-300 font-bold">不穿線</span>');
         return `<div class="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-amber-50 border border-amber-300/80 px-3 py-1.5 text-xs text-pine-900 font-semibold"><span>🧵 打孔穿線：</span><span>${highlighted}</span></div>`;
       }
 

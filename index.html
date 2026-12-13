@@ -655,7 +655,7 @@
                   </div>
                   <div class="pl-4 border-l-2 border-gold-500">
                     <h4 class="text-sm font-bold text-pine-900">26 字母聖誕外觀 · 網站預約專享打孔穿線</h4>
-                    <p class="text-sm text-ink-600 mt-0.5 leading-relaxed">支援自由挑選 A–Z 26 個英文字母（提供暖杏、櫻花粉雙色等多款色調），搭配霧黑質感禮盒。<strong class="text-pine-900 font-semibold">打孔穿線掛飾服務僅限於本網站提前預約勾選（12/17 週四 16:40 前）</strong>，需<strong class="text-pine-900 font-semibold">滿 2 個字母起</strong>開放（只買 1 個不提供穿線），串數自選（上限依每 3 個字母向上取整，每串至少 2 個字母），提供<strong class="text-pine-900 font-semibold">紅線／藍線</strong>選擇（現場現貨與盲盒款不提供打孔）。</p>
+                    <p class="text-sm text-ink-600 mt-0.5 leading-relaxed">支援自由挑選 A–Z 26 個英文字母（提供暖杏、櫻花粉雙色等多款色調），搭配霧黑質感禮盒。<strong class="text-pine-900 font-semibold">打孔穿線掛飾服務僅限於本網站提前預約勾選（12/17 週四 16:40 前）</strong>，需<strong class="text-pine-900 font-semibold">滿 2 個字母起</strong>開放（只買 1 個不提供穿線），串數自選（上限依每 3 個字母向上取整，每串穿線至少 2 個字母），提供<strong class="text-pine-900 font-semibold">紅線／藍線</strong>選擇，亦支援部分字母保留不穿線（現場現貨與盲盒款不提供打孔）。</p>
                   </div>
                   <div class="pl-4 border-l-2 border-gold-500">
                     <h4 class="text-sm font-bold text-pine-900">百搭實用場景</h4>
@@ -1342,9 +1342,9 @@
                 <input id="opt-threading" type="checkbox"
                   class="mt-0.5 w-4 h-4 rounded accent-[#12261F] cursor-pointer shrink-0" />
                 <div class="space-y-0.5">
-                  <div class="text-xs sm:text-sm font-bold text-pine-900">✨ 預約限定：免費「打孔穿線」掛飾服務（紅線／藍線可選）</div>
+                  <div class="text-xs sm:text-sm font-bold text-pine-900">✨ 預約限定：免費「打孔穿線」掛飾服務（紅線／藍線／不穿線可選）</div>
                   <p id="threading-service-desc" class="text-[11px] text-ink-600 leading-relaxed">
-                    滿 2 個字母起開放預約（12/17 週四 16:40 前，只買 1 個不提供穿線）。串數可自選，上限依每 3 個向上取整（2–3 個限 1 串、4–6 個最多 2 串、7–9 個最多 3 串、10–12 個最多 4 串），每串至少需 2 個字母，可自選紅／藍線（現場與盲盒不打孔）。
+                    滿 2 個字母起開放預約（12/17 週四 16:40 前，只買 1 個不提供穿線）。串數可自選，上限依每 3 個向上取整（2–3 個限 1 串、4–6 個最多 2 串、7–9 個最多 3 串、10–12 個最多 4 串），每串穿線至少需 2 個字母，可自由搭配紅線／藍線或指定部分字母「不穿線」（現場與盲盒不打孔）。
                   </p>
                   <div id="threading-min-hint" class="hidden text-[11px] font-semibold text-berry-700 pt-0.5"></div>
                 </div>
@@ -1565,7 +1565,7 @@
               <i data-lucide="chevron-down" class="w-4 h-4 text-gold-600 transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-ink-600 leading-relaxed">
-              無法現場辦理喔！因現場採無人自助展賣，「打孔穿線」需由組員於製作階段預先完成。若希望製作成字母掛飾，請於 12 月 17 日（週四）16:40 前在上方工坊選購<strong class="text-pine-900">至少 2 個</strong>字母防蚊磚（只買 1 個不提供穿線）並勾選「打孔穿線」服務：串數可自選（每 3 個字母向上取整，例如 2–3 個 1 串、4–6 個最多 2 串），每串至少需 2 個字母，並提供紅線／藍線選擇（神秘盲盒款為固定造型擺件，不提供打孔）。
+              無法現場辦理喔！因現場採無人自助展賣，「打孔穿線」需由組員於製作階段預先完成。若希望製作成字母掛飾，請於 12 月 17 日（週四）16:40 前在上方工坊選購<strong class="text-pine-900">至少 2 個</strong>字母防蚊磚（只買 1 個不提供穿線）並勾選「打孔穿線」服務：串數可自選（每 3 個字母向上取整，例如 2–3 個 1 串、4–6 個最多 2 串），每串穿線至少需 2 個字母，並提供紅線／藍線選擇，亦可指定部分字母保留「不穿線」（神秘盲盒款為固定造型擺件，不提供打孔）。
             </div>
           </div>
         </div>
@@ -2050,7 +2050,7 @@
       }
 
       // Default to popular "暖冬雙享" preset package (1 soap + 3 bricks = 15元) with synced 3 letters
-      const CORD_LABEL = { red: '紅線', blue: '藍線' };
+      const CORD_LABEL = { red: '紅線', blue: '藍線', none: '不穿線' };
       const SOAP_COLOR_LABELS = { blue: '冰藍色', white: '淨白色', random: '藍白隨機' };
       const state = {
         cart: { brick: 3, soap: 1, seal: 0, blindbox: 0 },
@@ -2713,9 +2713,25 @@
         return arr;
       }
 
+      function distributeBalancedActiveStrands(len, activeStrandNums) {
+        if (len <= 0 || !activeStrandNums || activeStrandNums.length === 0) return [];
+        const k = activeStrandNums.length;
+        const base = Math.floor(len / k);
+        const extra = len % k;
+        const arr = [];
+        for (let i = 0; i < k; i++) {
+          const cnt = base + (i < extra ? 1 : 0);
+          for (let j = 0; j < cnt; j++) arr.push(activeStrandNums[i]);
+        }
+        return arr;
+      }
+
       function syncThreadingState() {
         const brickQty = state.cart.brick || 0;
         const maxStrands = getMaxStrands(brickQty);
+        while (state.strandColors.length < Math.max(4, maxStrands)) {
+          state.strandColors.push(state.strandColors.length % 2 === 0 ? 'red' : 'blue');
+        }
         if (maxStrands === 0) {
           state.strandCount = 1;
           state.letterStrands = state.letters.map(() => 1);
@@ -2729,22 +2745,52 @@
         }
         const targetLen = state.letters.length;
         const prevLen = state.letterStrands.length;
-        if (targetLen !== prevLen || state.letterStrands.some(v => !v || v < 1 || v > state.strandCount)) {
+        const isValidEntry = v => Number.isInteger(v) && v >= 0 && v <= state.strandCount;
+
+        if (state.strandCount === 1 && targetLen <= 2) {
+          state.letterStrands = Array(targetLen).fill(1);
+          return;
+        }
+
+        if (targetLen !== prevLen || state.letterStrands.some(v => !isValidEntry(v))) {
           if (state.strandCount === 1) {
-            state.letterStrands = Array(targetLen).fill(1);
+            const next = [];
+            for (let i = 0; i < targetLen; i++) {
+              const cur = state.letterStrands[i];
+              next.push(Number.isInteger(cur) && (cur === 0 || cur === 1) ? cur : 1);
+            }
+            state.letterStrands = next;
           } else {
             const balanced = distributeBalancedStrands(targetLen, state.strandCount);
             const next = [];
             for (let i = 0; i < targetLen; i++) {
               const cur = state.letterStrands[i];
-              next.push(cur && cur >= 1 && cur <= state.strandCount ? cur : balanced[i]);
+              next.push(isValidEntry(cur) ? cur : balanced[i]);
             }
             state.letterStrands = next;
           }
         }
-        while (state.strandColors.length < Math.max(4, maxStrands)) {
-          state.strandColors.push(state.strandColors.length % 2 === 0 ? 'red' : 'blue');
-        }
+      }
+
+      function getDirectUnstrungLetters() {
+        syncThreadingState();
+        const chars = [];
+        state.letters.forEach((ch, idx) => {
+          if (state.letterStrands[idx] === 0) chars.push(ch);
+        });
+        return chars;
+      }
+
+      function getUnstrungLetters() {
+        syncThreadingState();
+        const chars = [];
+        state.letters.forEach((ch, idx) => {
+          const sNum = state.letterStrands[idx];
+          if (sNum === 0 || (Number.isInteger(sNum) && sNum >= 1 && state.strandColors[sNum - 1] === 'none')) {
+            chars.push(ch);
+          }
+        });
+        return chars;
       }
 
       function getStrandGroups() {
@@ -2771,23 +2817,35 @@
         if (!state.threadingService || brickQty < 2) return { ok: true };
         syncThreadingState();
         if (state.letters.length === 0) return { ok: true };
-        if (brickQty > 12 && state.letters.length === 12 && brickQty >= state.strandCount * 2) {
+        const groups = getStrandGroups();
+        const activeGroups = groups.filter(g => g.color !== 'none');
+        if (activeGroups.length === 0) return { ok: true };
+
+        if (state.strandCount === 1) {
+          const strungCount = activeGroups[0].letters.length;
+          if (strungCount === 0) return { ok: true };
+          if (brickQty > 12 && state.letters.length === 12) return { ok: true };
+          if (strungCount < 2) {
+            return {
+              ok: false,
+              message: `穿線部分至少需 2 個字母（目前僅 ${strungCount} 個），請點回至少 1 個字母或選擇「不穿線」`
+            };
+          }
           return { ok: true };
         }
-        if (state.letters.length < state.strandCount * 2) {
-          return {
-            ok: false,
-            message: `分成 ${state.strandCount} 串時每串至少需 2 個字母，請先選滿至少 ${state.strandCount * 2} 個字母或減少串數`
-          };
+
+        const totalStrung = activeGroups.reduce((sum, g) => sum + g.letters.length, 0);
+        if (totalStrung === 0) return { ok: true };
+        if (brickQty > 12 && state.letters.length === 12 && brickQty >= activeGroups.length * 2) {
+          return { ok: true };
         }
-        const groups = getStrandGroups();
-        const bad = groups
+        const bad = activeGroups
           .filter(g => g.letters.length < 2)
           .map(g => `第 ${g.strand} 串僅 ${g.letters.length} 個`);
         if (bad.length > 0) {
           return {
             ok: false,
-            message: `每串至少需分配 2 個字母（${bad.join('、')}），請點擊上方字母調整或一鍵平均分配`
+            message: `每串穿線至少需分配 2 個字母（${bad.join('、')}），請點擊上方字母調整、將該串改為「不穿線」，或一鍵平均分配`
           };
         }
         return { ok: true };
@@ -2796,25 +2854,44 @@
       function formatThreadingSummary() {
         if (!state.threadingService || (state.cart.brick || 0) < 2) return '';
         const groups = getStrandGroups();
+        const activeGroups = groups.filter(g => g.color !== 'none');
+        const hasNoneStrand = groups.some(g => g.color === 'none');
+
         if (state.letters.length === 0) {
-          return state.strandCount === 1
-            ? `1 串（${groups[0].colorLabel}，字母見備註）`
-            : `${state.strandCount} 串（每串≥2個，詳見備註）`;
+          if (activeGroups.length === 0) return '';
+          if (activeGroups.length === 1) {
+            return hasNoneStrand
+              ? `1 串（${activeGroups[0].colorLabel}）；部分字母不穿線（字母見備註）`
+              : `1 串（${activeGroups[0].colorLabel}，字母見備註）`;
+          }
+          const parts = activeGroups.map((g, i) => `第${i + 1}串：${g.colorLabel}`);
+          return hasNoneStrand
+            ? `${activeGroups.length} 串（${parts.join('；')}）；部分字母不穿線（詳見備註）`
+            : `${activeGroups.length} 串（${parts.join('；')}，每串≥2個，詳見備註）`;
         }
-        if (state.strandCount === 1) {
-          const g = groups[0];
-          return `1 串【${g.letters.join('-')}】（${g.colorLabel}）`;
+
+        const activeWithLetters = activeGroups.filter(g => g.letters.length > 0);
+        const unstrung = getUnstrungLetters();
+        if (activeWithLetters.length === 0) return '';
+
+        const unstrungSuffix = unstrung.length ? `；不穿線：${unstrung.join('、')}` : '';
+        if (activeWithLetters.length === 1) {
+          const g = activeWithLetters[0];
+          return `1 串【${g.letters.join('-')}】（${g.colorLabel}）${unstrungSuffix}`;
         }
-        const parts = groups.map(g => `第${g.strand}串：${g.letters.length ? g.letters.join('-') : '待定'}｜${g.colorLabel}`);
-        return `${groups.length} 串（${parts.join('；')}）`;
+        const parts = activeWithLetters.map((g, i) => `第${i + 1}串：${g.letters.join('-')}（${g.colorLabel}）`);
+        return `${activeWithLetters.length} 串（${parts.join('；')}）${unstrungSuffix}`;
       }
 
       function renderColorButtonHtml(strand, curColor, colorKey, label, dotClass) {
         const active = curColor === colorKey;
+        const activeCls = colorKey === 'red'
+          ? 'border-berry-700 bg-berry-700 text-ivory-50 font-semibold shadow-sm'
+          : (colorKey === 'blue'
+              ? 'border-sky-700 bg-sky-700 text-white font-semibold shadow-sm'
+              : 'border-slate-600 bg-slate-600 text-white font-semibold shadow-sm');
         const cls = active
-          ? (colorKey === 'red'
-              ? 'border-berry-700 bg-berry-700 text-ivory-50 font-semibold shadow-sm'
-              : 'border-sky-700 bg-sky-700 text-white font-semibold shadow-sm')
+          ? activeCls
           : 'border-ivory-300 bg-white text-pine-900 hover:border-pine-900';
         return `<button type="button" data-strand-color="${strand}|${colorKey}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] transition-all ${cls}"><span class="w-2 h-2 rounded-full ${dotClass}"></span><span>${label}</span></button>`;
       }
@@ -2845,20 +2922,72 @@
           : '<span class="px-2.5 py-1 rounded-full bg-white border border-ivory-300 text-[11px] text-ink-600">預設 1 串（滿 4 個字母可分 2 串）</span>';
 
         const groups = getStrandGroups();
+        const activeGroups = groups.filter(g => g.color !== 'none');
         const validation = validateThreadingStrands();
+        const summary = formatThreadingSummary();
         let bodyHtml = '';
 
         if (state.strandCount === 1) {
           const c = state.strandColors[0] || 'red';
-          const previewText = state.letters.length ? state.letters.join(' - ') : '待選（每串≥2個，可寫於備註）';
-          bodyHtml = `
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-semibold text-pine-900">掛繩顏色：</span>
-                ${renderColorButtonHtml(1, c, 'red', '紅色線', 'bg-rose-400')}
-                ${renderColorButtonHtml(1, c, 'blue', '藍色線', 'bg-sky-400')}
+          const strungCount = groups[0] && c !== 'none' ? groups[0].letters.length : 0;
+          const previewBadgeHtml = (c === 'none' || !summary)
+            ? '<span class="text-[11px] text-slate-700 font-medium bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-300">目前預覽：全部不穿線（不打孔）</span>'
+            : `<span class="text-[11px] text-pine-900 font-medium bg-white/80 px-2.5 py-1 rounded-lg border border-ivory-300">穿線預覽：${escapeHtml(summary)}</span>`;
+
+          let singleExtraHtml = '';
+          if (c === 'none') {
+            singleExtraHtml = `
+              <div class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-[11px] text-slate-700 leading-relaxed">
+                目前設定為全部不穿線（所有字母保留原樣不打孔）；若只要部分字母不穿線，請先選擇「紅色線」或「藍色線」，再點擊想保留不穿線的字母。
               </div>
-              <span class="text-[11px] text-pine-900 font-medium bg-white/80 px-2.5 py-1 rounded-lg border border-ivory-300">穿線預覽：${escapeHtml(previewText)}（${CORD_LABEL[c]}）</span>
+            `;
+          } else if (state.letters.length >= 3) {
+            const chipsHtml = state.letters.map((ch, idx) => {
+              const sNum = Number.isInteger(state.letterStrands[idx]) ? state.letterStrands[idx] : 1;
+              const isUnstrung = sNum === 0;
+              const badgeText = isUnstrung ? '不穿線' : (CORD_LABEL[c] || '紅線');
+              const badgeCls = isUnstrung
+                ? 'bg-slate-200 text-slate-700'
+                : (c === 'blue' ? 'bg-sky-700 text-white' : 'bg-berry-700 text-ivory-50');
+              return `<button type="button" data-cycle-strand="${idx}" title="點擊切換穿線或不穿線" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-ivory-300 hover:border-pine-900 text-xs font-serif font-bold text-pine-900 transition-all"><span>${escapeHtml(ch)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-sans ${badgeCls}">${badgeText}</span></button>`;
+            }).join('');
+
+            let noticeHtml = '';
+            if (strungCount === 0) {
+              noticeHtml = `
+                <div class="rounded-xl bg-slate-100 border border-slate-300 px-3 py-2 text-[11px] font-semibold text-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                  <span>ℹ️ 目前所有字母均設為「不穿線」，送出時將不安排打孔穿線。</span>
+                  <button type="button" id="auto-balance-strands-btn" class="px-2.5 py-1 rounded-full bg-pine-900 text-gold-300 text-[11px] font-semibold shrink-0 hover:brightness-110">全部恢復穿線</button>
+                </div>
+              `;
+            } else if (!validation.ok) {
+              const restoreBtn = state.letters.length >= 2
+                ? '<button type="button" id="auto-balance-strands-btn" class="px-2.5 py-1 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-semibold shrink-0 hover:brightness-110">全部恢復穿線</button>'
+                : '';
+              noticeHtml = `<div id="threading-validation-error" class="rounded-xl bg-berry-600/10 border border-berry-600/35 px-3 py-2 text-[11px] font-semibold text-berry-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"><span>⚠️ ${escapeHtml(validation.message)}</span>${restoreBtn}</div>`;
+            }
+
+            singleExtraHtml = `
+              <div class="space-y-2 pt-1">
+                <div class="text-[11px] font-semibold text-pine-900">點擊字母可單獨設為「不穿線」（穿線字母至少需 2 個）：</div>
+                <div class="flex flex-wrap gap-1.5">${chipsHtml}</div>
+                ${noticeHtml}
+              </div>
+            `;
+          }
+
+          bodyHtml = `
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-semibold text-pine-900">掛繩顏色：</span>
+                  ${renderColorButtonHtml(1, c, 'red', '紅色線', 'bg-rose-400')}
+                  ${renderColorButtonHtml(1, c, 'blue', '藍色線', 'bg-sky-400')}
+                  ${renderColorButtonHtml(1, c, 'none', '不穿線', 'bg-slate-400')}
+                </div>
+                ${previewBadgeHtml}
+              </div>
+              ${singleExtraHtml}
             </div>
           `;
         } else {
@@ -2870,15 +2999,44 @@
           ];
           const assignChipsHtml = state.letters.length
             ? state.letters.map((ch, idx) => {
-                const sNum = state.letterStrands[idx] || 1;
-                const badgeCls = chipPalette[(sNum - 1) % chipPalette.length];
-                return `<button type="button" data-cycle-strand="${idx}" title="點擊切換所屬串別" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-ivory-300 hover:border-pine-900 text-xs font-serif font-bold text-pine-900 transition-all"><span>${escapeHtml(ch)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-sans ${badgeCls}">串${sNum}</span></button>`;
+                const sNum = Number.isInteger(state.letterStrands[idx]) ? state.letterStrands[idx] : 1;
+                let badgeText = '';
+                let badgeCls = '';
+                if (sNum === 0) {
+                  badgeText = '不穿線';
+                  badgeCls = 'bg-slate-200 text-slate-700';
+                } else if ((state.strandColors[sNum - 1] || 'red') === 'none') {
+                  badgeText = `串${sNum}·不穿線`;
+                  badgeCls = 'bg-slate-200 text-slate-600';
+                } else {
+                  badgeText = `串${sNum}`;
+                  badgeCls = chipPalette[(sNum - 1) % chipPalette.length];
+                }
+                return `<button type="button" data-cycle-strand="${idx}" title="點擊切換所屬串別或不穿線" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-ivory-300 hover:border-pine-900 text-xs font-serif font-bold text-pine-900 transition-all"><span>${escapeHtml(ch)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-sans ${badgeCls}">${badgeText}</span></button>`;
               }).join('')
-            : '<span class="text-[11px] text-ink-600">請在下方點選字母（每串至少 2 個字母，或於右側備註寫明）</span>';
+            : '<span class="text-[11px] text-ink-600">請在下方點選字母（每串穿線至少 2 個字母，或於右側備註寫明）</span>';
 
+          const totalStrung = activeGroups.reduce((sum, g) => sum + g.letters.length, 0);
           const strandRowsHtml = groups.map(g => {
+            const isNone = g.color === 'none';
+            if (isNone) {
+              const noneListStr = g.letters.length ? g.letters.join('、') : '未分配字母';
+              return `
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-300 bg-slate-50/90 px-3 py-2">
+                  <div class="text-xs font-medium text-slate-700">
+                    <span class="font-bold">第 ${g.strand} 串（不穿線）：</span>
+                    <span class="font-serif font-bold text-slate-700">${escapeHtml(noneListStr)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${renderColorButtonHtml(g.strand, g.color, 'red', '紅線', 'bg-rose-400')}
+                    ${renderColorButtonHtml(g.strand, g.color, 'blue', '藍線', 'bg-sky-400')}
+                    ${renderColorButtonHtml(g.strand, g.color, 'none', '不穿線', 'bg-slate-400')}
+                  </div>
+                </div>
+              `;
+            }
             const listStr = g.letters.length ? g.letters.join(' - ') : '尚未分配（點擊上方字母加入）';
-            const tooFew = state.letters.length > 0 && g.letters.length < 2;
+            const tooFew = state.letters.length > 0 && totalStrung > 0 && g.letters.length < 2;
             const rowCls = tooFew ? 'border-berry-600/60 bg-berry-600/5' : 'border-ivory-300 bg-white';
             return `
               <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border ${rowCls} px-3 py-2">
@@ -2887,28 +3045,48 @@
                   <span class="font-serif font-bold text-berry-700">${escapeHtml(listStr)}</span>
                   ${tooFew ? '<span class="ml-1.5 text-[10px] font-bold text-berry-700">（至少需 2 個）</span>' : ''}
                 </div>
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   ${renderColorButtonHtml(g.strand, g.color, 'red', '紅線', 'bg-rose-400')}
                   ${renderColorButtonHtml(g.strand, g.color, 'blue', '藍線', 'bg-sky-400')}
+                  ${renderColorButtonHtml(g.strand, g.color, 'none', '不穿線', 'bg-slate-400')}
                 </div>
               </div>
             `;
           }).join('');
 
-          const autoBtn = state.letters.length >= state.strandCount * 2
+          const directUnstrung = getDirectUnstrungLetters();
+          const directUnstrungRowHtml = directUnstrung.length > 0
+            ? `
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-slate-400/80 bg-slate-50 px-3 py-2">
+                <div class="text-xs font-medium text-slate-700">
+                  <span class="font-bold">不穿線（單顆保留）：</span>
+                  <span class="font-serif font-bold text-slate-800">${escapeHtml(directUnstrung.join('、'))}</span>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-600 bg-slate-200/80 px-2 py-0.5 rounded-full">不限個數 · 不打孔</span>
+              </div>
+            `
+            : '';
+
+          const autoBtn = (activeGroups.length > 0 && state.letters.length >= activeGroups.length * 2)
             ? '<button type="button" id="auto-balance-strands-btn" class="px-2.5 py-1 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-semibold shrink-0 hover:brightness-110">一鍵平均分配</button>'
             : '';
 
-          const errHtml = !validation.ok
-            ? `<div id="threading-validation-error" class="rounded-xl bg-berry-600/10 border border-berry-600/35 px-3 py-2 text-[11px] font-semibold text-berry-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"><span>⚠️ ${escapeHtml(validation.message)}</span>${autoBtn}</div>`
-            : '';
+          let statusHtml = '';
+          if (!validation.ok) {
+            statusHtml = `<div id="threading-validation-error" class="rounded-xl bg-berry-600/10 border border-berry-600/35 px-3 py-2 text-[11px] font-semibold text-berry-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"><span>⚠️ ${escapeHtml(validation.message)}</span>${autoBtn}</div>`;
+          } else if (state.letters.length > 0 && !summary) {
+            const restoreBtn = activeGroups.length > 0 && state.letters.length >= activeGroups.length * 2
+              ? '<button type="button" id="auto-balance-strands-btn" class="px-2.5 py-1 rounded-full bg-pine-900 text-gold-300 text-[11px] font-semibold shrink-0 hover:brightness-110">一鍵平均分配</button>'
+              : '';
+            statusHtml = `<div class="rounded-xl bg-slate-100 border border-slate-300 px-3 py-2 text-[11px] font-semibold text-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"><span>ℹ️ 目前全部設定為「不穿線」，送出後將依原樣不打孔出貨。</span>${restoreBtn}</div>`;
+          }
 
           bodyHtml = `
             <div class="space-y-2">
-              <div class="text-[11px] font-semibold text-pine-900">點擊字母切換分配至第幾串（每串至少 2 個字母，可獨立選紅／藍線）：</div>
+              <div class="text-[11px] font-semibold text-pine-900">點擊字母切換分配至第幾串或「不穿線」（每串穿線至少 2 個字母，各串可獨立選紅線／藍線／不穿線）：</div>
               <div class="flex flex-wrap gap-1.5">${assignChipsHtml}</div>
-              <div class="space-y-1.5 pt-1">${strandRowsHtml}</div>
-              ${errHtml}
+              <div class="space-y-1.5 pt-1">${strandRowsHtml}${directUnstrungRowHtml}</div>
+              ${statusHtml}
             </div>
           `;
         }
@@ -2919,7 +3097,7 @@
             <div class="flex flex-wrap items-center gap-1.5">${strandBtnsHtml}</div>
           </div>
           ${bodyHtml}
-          <p class="text-[11px] text-ink-400">💡 規則：滿 2 個字母起可穿線，每 3 個向上取整決定最多串數，每串至少 2 個字母；亦可於備註補充順序。</p>
+          <p class="text-[11px] text-ink-400">💡 規則：滿 2 個字母起可穿線，每 3 個向上取整決定最多串數，每串穿線至少 2 個字母；想保留部分字母單顆使用，可直接點字母或選擇「不穿線」。</p>
         `;
 
         panel.querySelectorAll('[data-set-strands]').forEach(btn => {
@@ -2935,7 +3113,11 @@
           btn.addEventListener('click', () => {
             const [sStr, colorKey] = btn.getAttribute('data-strand-color').split('|');
             const idx = Math.max(0, Number(sStr) - 1);
-            state.strandColors[idx] = colorKey === 'blue' ? 'blue' : 'red';
+            const nextColor = colorKey === 'blue' ? 'blue' : (colorKey === 'none' ? 'none' : 'red');
+            state.strandColors[idx] = nextColor;
+            if (state.strandCount === 1 && nextColor !== 'none' && state.letters.length > 0 && state.letterStrands.every(v => v === 0)) {
+              state.letterStrands = Array(state.letters.length).fill(1);
+            }
             renderLetters();
           });
         });
@@ -2943,8 +3125,8 @@
         panel.querySelectorAll('[data-cycle-strand]').forEach(btn => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.getAttribute('data-cycle-strand'));
-            const cur = state.letterStrands[idx] || 1;
-            state.letterStrands[idx] = (cur % state.strandCount) + 1;
+            const cur = Number.isInteger(state.letterStrands[idx]) ? state.letterStrands[idx] : 1;
+            state.letterStrands[idx] = cur >= state.strandCount ? 0 : cur + 1;
             renderLetters();
           });
         });
@@ -2952,9 +3134,18 @@
         const balBtn = document.getElementById('auto-balance-strands-btn');
         if (balBtn) {
           balBtn.addEventListener('click', () => {
-            state.letterStrands = distributeBalancedStrands(state.letters.length, state.strandCount);
+            const activeNums = [];
+            for (let s = 1; s <= state.strandCount; s++) {
+              if ((state.strandColors[s - 1] || 'red') !== 'none') activeNums.push(s);
+            }
+            if (activeNums.length === 0) {
+              state.strandColors[0] = 'red';
+              state.letterStrands = Array(state.letters.length).fill(1);
+            } else {
+              state.letterStrands = distributeBalancedActiveStrands(state.letters.length, activeNums);
+            }
             renderLetters();
-            showToast('已自動平均分配各串字母！');
+            showToast(state.strandCount === 1 ? '已將所有字母恢復為穿線！' : '已自動平均分配各串字母！');
           });
         }
       }
@@ -3009,7 +3200,11 @@
           tray.innerHTML = tilesHtml + emptyHtml;
           tray.querySelectorAll('[data-remove-letter]').forEach(btn => {
             btn.addEventListener('click', () => {
-              state.letters.splice(Number(btn.getAttribute('data-remove-letter')), 1);
+              const rmIdx = Number(btn.getAttribute('data-remove-letter'));
+              state.letters.splice(rmIdx, 1);
+              if (rmIdx >= 0 && rmIdx < state.letterStrands.length) {
+                state.letterStrands.splice(rmIdx, 1);
+              }
               syncCartFromLetters();
             });
           });
@@ -3595,8 +3790,8 @@
           const name = document.getElementById('res-name').value.trim();
           const contact = document.getElementById('res-contact').value.trim();
           const soapColorSummary = (state.cart.soap || 0) > 0 ? formatSoapColorSummary() : '';
-          const wantsThreading = Boolean(state.threadingService && (state.cart.brick || 0) >= 2);
-          const threadingSummary = wantsThreading ? formatThreadingSummary() : '';
+          const threadingSummary = (state.threadingService && (state.cart.brick || 0) >= 2) ? formatThreadingSummary() : '';
+          const wantsThreading = Boolean(threadingSummary);
           let notes = document.getElementById('res-letters').value.trim();
           if (soapColorSummary && !notes.includes('雪花皂色')) {
             notes = notes ? `${notes}｜雪花皂色：${soapColorSummary}` : `雪花皂色：${soapColorSummary}`;
