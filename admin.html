@@ -927,23 +927,11 @@
             const sa = String(a.id || ''), sb = String(b.id || '');
             return sa < sb ? -1 : sa > sb ? 1 : 0;
           });
-        const dayCounters = {};
-        const dayTotals = {};
-        active.forEach(o => {
-          const d = String(o.pickup_date || '');
-          dayTotals[d] = (dayTotals[d] || 0) + 1;
-        });
         const map = {};
         active.forEach((o, idx) => {
-          const d = String(o.pickup_date || '');
-          dayCounters[d] = (dayCounters[d] || 0) + 1;
-          const dayRank = dayCounters[d];
           map[o.id] = {
-            dayRank,
-            dayTotal: dayTotals[d],
             overallRank: idx + 1,
-            overallTotal: active.length,
-            guaranteed: dayRank <= 10
+            overallTotal: active.length
           };
         });
         return map;
@@ -971,9 +959,9 @@
           const fin = FINISH_META[row.tile_finish] || FINISH_META.cream;
           const rankInfo = rankMap[row.id];
           const rankHtml = row.status === 'cancelled'
-            ? `<span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[11px] font-medium">已取消（不計入排位）</span>`
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[11px] font-medium">已取消（不計入順位）</span>`
             : (rankInfo
-                ? `<span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${rankInfo.guaranteed ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-800'}">當日 #${rankInfo.dayRank}（${rankInfo.guaranteed ? '保底前10單' : '超出保底·不保準時'}）· 全站 #${rankInfo.overallRank}</span>`
+                ? `<span class="px-2.5 py-0.5 rounded-full border bg-amber-50 border-amber-300 text-amber-900 text-[11px] font-bold">總順位 #${rankInfo.overallRank} / ${rankInfo.overallTotal}</span>`
                 : '');
           const letters = extractOrderLetters(row);
           const blindboxQty = getOrderBlindboxQty(row);

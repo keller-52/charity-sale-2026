@@ -1165,7 +1165,7 @@
             </div>
             <div id="live-total-orders-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-pine-800/90 border border-gold-400/45 text-[11px] sm:text-sm font-semibold text-ivory-50 shadow-sm">
               <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
-              <span id="live-total-orders-count">實時累計預約讀取中…（每日保證前 10 單）</span>
+              <span id="live-total-orders-count">目前全站實時累計預約讀取中…</span>
             </div>
           </div>
         </div>
@@ -1380,11 +1380,11 @@
 
             <div id="capacity-notice-banner" class="rounded-2xl bg-amber-50 border border-amber-300/90 text-amber-950 px-4 py-3 text-xs leading-relaxed shadow-sm space-y-1">
               <div class="font-bold flex flex-wrap items-center justify-between gap-2 text-berry-700">
-                <span>🔥 爆單緊急公告：每日保證交付前 10 單，第 11 單起恕不保證準時完成</span>
+                <span>🔥 爆單提醒：因訂單數量過多，恕不保證能準時交付</span>
                 <span id="form-live-total" class="px-2.5 py-0.5 rounded-full bg-berry-700 text-ivory-50 text-[11px] font-bold">目前全站累計：讀取中…</span>
               </div>
               <p class="text-[11px] text-amber-900/90">
-                感謝同學們熱情支持！由於目前訂單數量過多，每日僅保證準時交付<strong class="text-pine-900">當日前 10 筆有效預約（依下單時間排位）</strong>；第 11 單起將依序趕製並可能順延交付，請優先選擇仍有保底名額的取貨日，或於「我的預約紀錄／憑證」隨時查看個人即時排位。
+                感謝同學們熱情支持！由於目前訂單數量過多，組員將依全站下單先後順位逐筆手工製作，<strong class="text-pine-900">恕不保證可於預計取貨日準時交付</strong>；送出後可於憑證或「我的預約紀錄」查看全站目前總單數與個人順位。
               </p>
             </div>
 
@@ -1429,7 +1429,6 @@
                 <option value="2026-12-18（週五 · 閉幕取貨日）" data-cutoff="2026-12-17T16:40:00+08:00" data-base-label="12月18日（週五 · 閉幕取貨日）">12月18日（週五 · 閉幕取貨日）</option>
               </select>
               <p id="pickup-cutoff-hint" class="text-[11px] text-ink-600 mt-1.5 leading-relaxed"></p>
-              <div id="pickup-queue-preview" class="mt-2"></div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-3.5">
@@ -1503,7 +1502,7 @@
                 class="w-full sm:w-auto rounded-full border border-ivory-300 bg-white px-4 py-1.5 text-xs text-pine-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
               <button type="button" id="refresh-history-rank-btn"
                 class="px-4 py-2 rounded-full border border-pine-900/30 bg-white text-pine-900 text-xs font-semibold hover:bg-ivory-100 transition-colors">
-                ↻ 重新整理實時排位
+                ↻ 重新整理即時順位
               </button>
               <button type="button" id="export-csv-btn"
                 class="px-4 py-2 rounded-full border border-pine-900 text-pine-900 text-xs font-semibold hover:bg-pine-900 hover:text-ivory-50 transition-colors">
@@ -1678,7 +1677,7 @@
         </div>
 
         <div id="ticket-queue-box" class="rounded-2xl border border-ivory-300 bg-ivory-50 px-4 py-3 text-xs leading-relaxed text-ink-600">
-          正在向雲端查詢此筆預約的即時排位與累計單數…
+          正在向雲端查詢此筆預約的即時順位與全站總單數…
         </div>
 
         <div id="ticket-details" class="text-sm space-y-2 text-ink-600 bg-white rounded-2xl p-4 border border-ivory-300"></div>
@@ -2011,7 +2010,6 @@
           reservationDeadline: '2026-12-17T16:40:00+08:00',
           exhibitionEnd: '2026-12-18T18:00:00+08:00',
           deadlineLabel: '12月17日（週四）16:40 前',
-          dailyGuaranteeLimit: 10,
           pickupCutoffs: {
             '2026-12-14（週一 · 開幕日）': '2026-12-13T16:00:00+08:00',
             '2026-12-15（週二）': '2026-12-14T16:00:00+08:00',
@@ -2204,16 +2202,15 @@
       }
 
       function updateQueueGlobalIndicators() {
-        const limit = Number((state.queueStats && state.queueStats.daily_guarantee_limit) || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10);
         const liveEl = document.getElementById('live-total-orders-count');
         const formTotalEl = document.getElementById('form-live-total');
         if (state.queueStats && typeof state.queueStats.total_active === 'number') {
           const total = state.queueStats.total_active;
-          if (liveEl) liveEl.textContent = `🔥 全站實時累計預約 ${total} 單（每日保證交付前 ${limit} 單）`;
-          if (formTotalEl) formTotalEl.textContent = `目前全站實時累計：${total} 單`;
+          if (liveEl) liveEl.textContent = `🔥 目前全站實時累計預約 ${total} 單（訂單過多，恕不保證準時交付）`;
+          if (formTotalEl) formTotalEl.textContent = `目前全站累計：${total} 單`;
         } else {
-          if (liveEl) liveEl.textContent = `每日保證交付前 ${limit} 單 · 第 ${limit + 1} 單起恕不保證準時`;
-          if (formTotalEl) formTotalEl.textContent = `每日保證前 ${limit} 單`;
+          if (liveEl) liveEl.textContent = '🔥 訂單數量過多，恕不保證能準時交付（將依總順位製作）';
+          if (formTotalEl) formTotalEl.textContent = '訂單踴躍 · 依序製作';
         }
       }
 
@@ -2223,7 +2220,6 @@
         if (queueStatsPromise && !force) return queueStatsPromise;
         if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
           updateQueueGlobalIndicators();
-          if (typeof renderPickupQueuePreview === 'function') renderPickupQueuePreview();
           return null;
         }
         const reqPromise = (async () => {
@@ -2244,8 +2240,6 @@
             if (data && typeof data === 'object') {
               state.queueStats = {
                 total_active: Number(data.total_active || 0),
-                daily_guarantee_limit: Number(data.daily_guarantee_limit || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10),
-                by_date: (data.by_date && typeof data.by_date === 'object') ? data.by_date : {},
                 updated_at: data.updated_at || new Date().toISOString()
               };
             }
@@ -2256,7 +2250,6 @@
             if (queueStatsPromise === reqPromise) queueStatsPromise = null;
           }
           updateQueueGlobalIndicators();
-          if (typeof syncPickupDateAvailability === 'function') syncPickupDateAvailability();
           return state.queueStats;
         })();
         queueStatsPromise = reqPromise;
@@ -2324,7 +2317,7 @@
         if (state.activeTicket && !document.getElementById('ticket-modal').classList.contains('hidden')) {
           renderTicketQueueBox(state.activeTicket);
         }
-        if (showFeedback) showToast('已同步最新雲端排位與總單數！');
+        if (showFeedback) showToast('已同步最新雲端總單數與個人順位！');
       }
 
       let toastTimer = null;
@@ -2375,89 +2368,6 @@
         return nowMs < new Date(cutoffIso).getTime();
       }
 
-      function renderPickupQueuePreview() {
-        const preview = document.getElementById('pickup-queue-preview');
-        const sel = document.getElementById('res-date');
-        if (!preview || !sel) return;
-
-        const stats = state.queueStats;
-        const limit = Number((stats && stats.daily_guarantee_limit) || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10);
-        const openOpts = Array.from(sel.options)
-          .filter(opt => !opt.disabled)
-          .map(opt => {
-            const base = opt.getAttribute('data-base-label') || opt.textContent;
-            const shortDate = /^\d{4}-\d{2}-\d{2}/.test(opt.value)
-              ? opt.value.slice(5, 10).replace('-', '/')
-              : base;
-            const count = stats && stats.by_date ? Number(stats.by_date[opt.value] || 0) : null;
-            return { value: opt.value, base, shortDate, count };
-          });
-
-        if (openOpts.length === 0) {
-          preview.innerHTML = stats
-            ? `<div class="rounded-xl border border-ivory-300 bg-ivory-100 px-3 py-2 text-[11px] text-ink-600">全站目前已累計 <strong class="text-pine-900">${stats.total_active}</strong> 單（各日場次已全數截止）。</div>`
-            : '';
-          return;
-        }
-
-        if (!stats || !stats.by_date) {
-          preview.innerHTML = `<div class="rounded-xl border border-ivory-300 bg-white px-3 py-2 text-[11px] text-ink-600">⏳ 正在向雲端讀取各日即時接單名額（每日僅保證交付前 ${limit} 單，第 ${limit + 1} 單起恕不保證準時）…</div>`;
-          return;
-        }
-
-        const selectedVal = sel.value;
-        const curCount = Number(stats.by_date[selectedVal] || 0);
-        const estRank = curCount + 1;
-        const altGuaranteed = openOpts.find(x => x.value !== selectedVal && x.count !== null && x.count < limit);
-
-        let statusBox = '';
-        if (estRank <= limit) {
-          statusBox = `
-            <div class="rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2.5 text-[11px] text-emerald-900 space-y-1">
-              <div class="font-bold flex flex-wrap items-center justify-between gap-1.5">
-                <span>✅ 本日尚餘保底名額：現在下單預計排「當日第 ${estRank} 順位」</span>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-700 text-ivory-50 text-[10px]">剩 ${limit - curCount} 個準時名額</span>
-              </div>
-              <p class="text-emerald-800/90">此日目前已有 ${curCount} 單，屬於每日保證交付前 ${limit} 單範圍內；送出後可隨時在憑證查看即時排位。</p>
-            </div>
-          `;
-        } else {
-          const switchBtn = altGuaranteed
-            ? `<button type="button" data-switch-pickup-date="${escapeHtml(altGuaranteed.value)}"
-                 class="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pine-900 text-ivory-50 text-[11px] font-semibold hover:bg-pine-800 transition-colors shadow-sm">
-                 <span>💡 一鍵改選仍有保底名額的「${escapeHtml(altGuaranteed.base)}」（僅 ${altGuaranteed.count}/${limit} 單）</span>
-               </button>`
-            : `<div class="text-[11px] text-berry-800 font-semibold mt-1">目前其餘開放場次亦接近或超過前 ${limit} 單保底上限，下單後組員將按排位順序盡力趕製。</div>`;
-          statusBox = `
-            <div class="rounded-xl border border-berry-600/35 bg-berry-700/5 px-3 py-2.5 text-[11px] text-berry-900 space-y-1">
-              <div class="font-bold text-berry-700">⚠️ 此日已超過每日 ${limit} 單保底上限（預計排第 ${estRank} 順位）</div>
-              <p class="leading-relaxed">此日目前已有 <strong>${curCount}</strong> 單，第 ${limit + 1} 單起<strong>恕不保證能於該日準時完成</strong>，可能需順延交付。</p>
-              ${switchBtn}
-            </div>
-          `;
-        }
-
-        const pillsHtml = openOpts.map(item => {
-          const isCur = item.value === selectedVal;
-          const isFull = item.count >= limit;
-          const pillCls = isCur
-            ? (isFull ? 'border-berry-700 bg-berry-700 text-ivory-50' : 'border-pine-900 bg-pine-900 text-ivory-50')
-            : (isFull ? 'border-amber-300 bg-amber-50 text-amber-900 hover:border-berry-600' : 'border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-pine-900');
-          const cntText = isFull ? `${item.count}單 · 已過前${limit}保底` : `${item.count}/${limit}單`;
-          return `<button type="button" data-switch-pickup-date="${escapeHtml(item.value)}" class="px-2.5 py-1 rounded-full border text-[10px] font-semibold transition-colors ${pillCls}">${escapeHtml(item.shortDate)}（${cntText}）</button>`;
-        }).join('');
-
-        preview.innerHTML = `
-          <div class="space-y-2">
-            ${statusBox}
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[10px] text-ink-400 mr-0.5">可選日即時名額：</span>
-              ${pillsHtml}
-            </div>
-          </div>
-        `;
-      }
-
       function syncPickupDateAvailability(nowMs = Date.now()) {
         const sel = document.getElementById('res-date');
         const hintEl = document.getElementById('pickup-cutoff-hint');
@@ -2465,8 +2375,6 @@
         let availableCount = 0;
         let firstAvailableValue = '';
         let closedCount = 0;
-        const stats = state.queueStats;
-        const limit = Number((stats && stats.daily_guarantee_limit) || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10);
 
         Array.from(sel.options).forEach(opt => {
           const base = opt.getAttribute('data-base-label') || opt.textContent.replace(/（已過備料截單）$/, '');
@@ -2474,15 +2382,7 @@
           const cutoffIso = opt.getAttribute('data-cutoff') || (SITE_CONFIG.SCHEDULE.pickupCutoffs && SITE_CONFIG.SCHEDULE.pickupCutoffs[opt.value]);
           const ok = cutoffIso ? nowMs < new Date(cutoffIso).getTime() : !isReservationClosed();
           opt.disabled = !ok;
-          let nextLabel = base;
-          if (!ok) {
-            nextLabel = `${base}（已過備料截單）`;
-          } else if (stats && stats.by_date) {
-            const cnt = Number(stats.by_date[opt.value] || 0);
-            nextLabel = cnt >= limit
-              ? `${base} 〔已有 ${cnt} 單｜超前${limit}單不保準時〕`
-              : `${base} 〔已有 ${cnt}/${limit} 單｜剩 ${limit - cnt} 保底〕`;
-          }
+          const nextLabel = ok ? base : `${base}（已過備料截單）`;
           if (opt.textContent !== nextLabel) opt.textContent = nextLabel;
           if (ok) {
             availableCount++;
@@ -2507,7 +2407,6 @@
             hintEl.textContent = '🛠️ 每日放學後 16:00 集中手作備料，若當日超過 16:00 才下單，隔日場次將自動截止並延至下一取貨日。';
           }
         }
-        renderPickupQueuePreview();
         return { availableCount, firstAvailableValue };
       }
 
@@ -3534,12 +3433,11 @@
         lines.push('- 隨單驚喜加贈：隨機聖誕主題小防蚊磚（款式與數量隨機，送完即止）');
 
         const qp = rec.queuePosition && rec.queuePosition.found ? rec.queuePosition : null;
-        const limit = (qp && qp.daily_guarantee_limit) || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10;
-        let rankLine = `交付說明：每日保證交付前 ${limit} 單，第 ${limit + 1} 單起恕不保證準時完成`;
+        let rankLine = '交付說明：因目前訂單數量過多，恕不保證能準時交付，將依全站總順位趕製';
         if (qp && qp.status === 'cancelled') {
-          rankLine = '訂單狀態：已於雲端取消（不計入每日排位）';
-        } else if (qp && qp.day_rank) {
-          rankLine = `訂單排位：當日第 ${qp.day_rank} 順位（${qp.is_guaranteed ? `每日保證交付前 ${limit} 單內` : `超出每日 ${limit} 單保底，恕不保證準時完成`}）｜全站累計第 ${qp.overall_rank}/${qp.overall_total} 單`;
+          rankLine = '訂單狀態：已於雲端取消（不計入順位）';
+        } else if (qp && qp.overall_rank) {
+          rankLine = `訂單順位：目前排第 ${qp.overall_rank} 順位／全站共 ${qp.overall_total} 單（因訂單過多，恕不保證準時交付）`;
         }
 
         return [
@@ -3601,18 +3499,17 @@
         if ((rc.blindbox || 0) > 0) items.push(`神秘盲盒 × ${rc.blindbox}`);
 
         const qp = rec.queuePosition && rec.queuePosition.found ? rec.queuePosition : null;
-        const limit = (qp && qp.daily_guarantee_limit) || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10;
-        let rankRowText = `每日保證交付前 ${limit} 單（其餘依序趕製不保準時）`;
+        let rankRowText = '因訂單數量過多，恕不保證能準時交付（將依總順位製作）';
         if (qp && qp.status === 'cancelled') {
-          rankRowText = '已於雲端取消（不計入每日排位）';
-        } else if (qp && qp.day_rank) {
-          rankRowText = `當日第 ${qp.day_rank} 順位（${qp.is_guaranteed ? `保底前 ${limit} 單內` : `超每日 ${limit} 單 · 不保準時`}）｜全站第 ${qp.overall_rank}/${qp.overall_total} 單`;
+          rankRowText = '已於雲端取消（不計入全站順位）';
+        } else if (qp && qp.overall_rank) {
+          rankRowText = `第 ${qp.overall_rank} 順位／全站共 ${qp.overall_total} 單（因訂單過多，恕不保證準時交付）`;
         }
 
         const rows = [
           ['預約人', `${formatOwner(rec)}${rec.contact ? ' (' + rec.contact + ')' : ''}`],
           ['自助取貨', `${rec.pickupDate} · 現場已打包並標註編號與價格`],
-          ['訂單排位', rankRowText],
+          ['訂單順位', rankRowText],
           ['預約品項', items.length ? items.join('  /  ') : '預約商品'],
           ['字母備註', rec.notes || '無特別備註'],
           ['應付善款', `${rec.total} 元（無找零）${rec.discount > 0 ? ' · 套餐立省 ' + rec.discount + ' 元' : ''}`],
@@ -3626,7 +3523,7 @@
           ctx.fillText(label, 54, y);
           ctx.fillStyle = label === '應付善款'
             ? '#892424'
-            : (label === '訂單排位' && qp && qp.day_rank ? (qp.is_guaranteed ? '#065F46' : '#892424') : '#1D2320');
+            : (label === '訂單順位' && qp ? (qp.status === 'cancelled' ? '#892424' : '#92400E') : '#1D2320');
           ctx.font = label === '應付善款' ? 'bold 24px sans-serif' : '500 21px sans-serif';
           ctx.fillText(String(val || ''), 184, y, 718);
           ctx.strokeStyle = '#E6DACA';
@@ -3654,7 +3551,6 @@
       function renderTicketQueueBox(rec) {
         const box = document.getElementById('ticket-queue-box');
         if (!box || !rec) return;
-        const limit = Number((rec.queuePosition && rec.queuePosition.daily_guarantee_limit) || (state.queueStats && state.queueStats.daily_guarantee_limit) || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10);
         const qp = rec.queuePosition && rec.queuePosition.found ? rec.queuePosition : null;
 
         if (!rec.cloudSynced) {
@@ -3663,57 +3559,48 @@
             : '';
           box.className = 'rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900 space-y-1';
           box.innerHTML = `
-            <div class="font-bold">⚠️ 此筆預約僅儲存在本機，尚未計入雲端排位${escapeHtml(totalInfo)}</div>
-            <p class="text-[11px]">每日僅保證交付前 ${limit} 單；建議於「我的預約紀錄」點擊「補傳雲端」，成功同步後即可取得即時排位。</p>
+            <div class="font-bold">⚠️ 此筆預約僅儲存在本機，尚未計入全站順位${escapeHtml(totalInfo)}</div>
+            <p class="text-[11px]">因目前訂單數量過多，恕不保證準時交付；建議於「我的預約紀錄」點擊「補傳雲端」，成功同步後即可查看即時順位。</p>
           `;
           return;
         }
 
         if (rec._queueLoading && !qp) {
           box.className = 'rounded-2xl border border-ivory-300 bg-ivory-50 px-4 py-3 text-xs leading-relaxed text-ink-600';
-          box.innerHTML = `<div class="flex items-center justify-between gap-2"><span>⏳ 正在向雲端查詢此筆訂單的即時排位與累計總單數…</span></div>`;
+          box.innerHTML = `<div class="flex items-center justify-between gap-2"><span>⏳ 正在向雲端查詢此筆訂單的目前順位與全站實時總單數…</span></div>`;
           return;
         }
 
         if (qp && qp.status === 'cancelled') {
           box.className = 'rounded-2xl border border-berry-600/35 bg-berry-700/5 px-4 py-3 text-xs leading-relaxed text-berry-900 space-y-1';
           box.innerHTML = `
-            <div class="font-bold text-berry-700">❌ 此筆預約已於雲端取消（不列入排位）</div>
-            <p class="text-[11px]">目前全站實時累計有效預約：<strong>${qp.overall_total}</strong> 單（該日尚有 ${qp.day_total} 單）。</p>
+            <div class="font-bold text-berry-700">❌ 此筆預約已於雲端取消（不計入順位）</div>
+            <p class="text-[11px]">目前全站實時累計有效訂單：<strong>${qp.overall_total}</strong> 單。</p>
           `;
           return;
         }
 
-        if (qp && qp.day_rank) {
-          const guaranteed = Boolean(qp.is_guaranteed);
-          box.className = guaranteed
-            ? 'rounded-2xl border border-emerald-300 bg-emerald-50/90 px-4 py-3.5 text-xs leading-relaxed text-emerald-950 space-y-2'
-            : 'rounded-2xl border border-berry-600/35 bg-amber-50 px-4 py-3.5 text-xs leading-relaxed text-amber-950 space-y-2';
-          const statusTitle = guaranteed
-            ? `✅ 每日保證前 ${limit} 單內 · 保證準時完成`
-            : `⚠️ 第 ${qp.day_rank} 順位 · 超出每日 ${limit} 單保底，恕不保證準時完成`;
-          const statusSub = guaranteed
-            ? `你位於所選取貨日前 ${limit} 單保底名單中，組員將按排位準時完成製作與打包。`
-            : `由於訂單數量過多，每日僅保證交付前 ${limit} 單；第 ${limit + 1} 單起將依排位盡力趕製，若前方有訂單取消，排位會自動往前遞補。`;
+        if (qp && qp.overall_rank) {
+          box.className = 'rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3.5 text-xs leading-relaxed text-amber-950 space-y-2';
           box.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold ${guaranteed ? 'text-emerald-800' : 'text-berry-700'}">${statusTitle}</span>
+              <span class="font-bold text-berry-700">📌 目前排位：第 ${qp.overall_rank} 順位 / 全站共 ${qp.overall_total} 單</span>
               <button type="button" id="ticket-refresh-rank-btn"
                 class="px-2.5 py-1 rounded-full bg-white border border-ivory-300 text-pine-900 text-[11px] font-semibold hover:bg-ivory-100 transition-colors">
-                ${rec._queueLoading ? '更新中…' : '↻ 重新整理排位'}
+                ${rec._queueLoading ? '更新中…' : '↻ 重新整理順位'}
               </button>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div class="rounded-xl bg-white/90 border border-ivory-300 px-3 py-2">
-                <div class="text-[10px] text-ink-400">當日製作排位</div>
-                <div class="font-serif text-base font-bold ${guaranteed ? 'text-emerald-800' : 'text-berry-700'}">第 ${qp.day_rank} 順位 <span class="font-sans text-[11px] font-normal text-ink-600">/ 共 ${qp.day_total} 單</span></div>
+                <div class="text-[10px] text-ink-400">此筆訂單目前順位</div>
+                <div class="font-serif text-base font-bold text-berry-700">第 ${qp.overall_rank} 順位</div>
               </div>
               <div class="rounded-xl bg-white/90 border border-ivory-300 px-3 py-2">
-                <div class="text-[10px] text-ink-400">全站實時累計</div>
-                <div class="font-serif text-base font-bold text-pine-900">第 ${qp.overall_rank} 單 <span class="font-sans text-[11px] font-normal text-ink-600">/ 總計 ${qp.overall_total} 單</span></div>
+                <div class="text-[10px] text-ink-400">全站實時總單數</div>
+                <div class="font-serif text-base font-bold text-pine-900">共 ${qp.overall_total} 單</div>
               </div>
             </div>
-            <p class="text-[11px] ${guaranteed ? 'text-emerald-800/90' : 'text-amber-900/90'}">${statusSub}</p>
+            <p class="text-[11px] text-amber-900/90">🔥 溫馨提示：因目前訂單數量過多，恕不保證能於預計日期準時交付；組員將依上述全站下單先後順位逐筆趕製，若前方有訂單取消，你的順位也會自動往前遞補。</p>
           `;
         } else {
           const totalInfo = state.queueStats && typeof state.queueStats.total_active === 'number'
@@ -3721,7 +3608,7 @@
             : '';
           box.className = 'rounded-2xl border border-ivory-300 bg-ivory-50 px-4 py-3 text-xs leading-relaxed text-ink-600 flex flex-wrap items-center justify-between gap-2';
           box.innerHTML = `
-            <span>無法讀取個人即時排位${escapeHtml(totalInfo)}，請檢查網路後重試（每日保證前 ${limit} 單，第 ${limit + 1} 單起恕不保證準時）。</span>
+            <span>暫無法讀取此筆訂單的即時順位${escapeHtml(totalInfo)}，請檢查網路後重試（因訂單過多，恕不保證能準時交付）。</span>
             ${rec.cancelToken ? `<button type="button" id="ticket-refresh-rank-btn" class="px-2.5 py-1 rounded-full bg-white border border-ivory-300 text-pine-900 text-[11px] font-semibold hover:bg-ivory-100 transition-colors">↻ 重試查詢</button>` : ''}
           `;
         }
@@ -3740,7 +3627,7 @@
             if (state.activeTicket && state.activeTicket.code === rec.code) {
               renderTicketQueueBox(rec);
             }
-            showToast('已更新此筆預約的最新排位！');
+            showToast('已更新此筆預約的最新順位！');
           });
         }
       }
@@ -3834,21 +3721,15 @@
             ? `<span class="px-2 py-0.5 rounded-full bg-emerald-700/15 text-emerald-800 text-[11px] font-semibold">已同步雲端</span>`
             : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">僅存本機</span>`;
           const qp = rec.queuePosition && rec.queuePosition.found ? rec.queuePosition : null;
-          const limit = (qp && qp.daily_guarantee_limit) || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10;
           let rankPills = '';
           if (qp && qp.status === 'cancelled') {
             rankPills = `<span class="px-2.5 py-0.5 rounded-full bg-berry-700/10 text-berry-700 text-[11px] font-semibold">已於雲端取消</span>`;
-          } else if (qp && qp.day_rank) {
-            const rankCls = qp.is_guaranteed
-              ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
-              : 'bg-amber-50 border border-amber-300 text-amber-900';
-            const statusText = qp.is_guaranteed ? `保底前 ${limit} 單` : `超每日 ${limit} 單 · 不保準時`;
+          } else if (qp && qp.overall_rank) {
             rankPills = `
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${rankCls}">當日第 ${qp.day_rank} 順位（${statusText}）</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-pine-900/10 text-pine-900 text-[11px] font-semibold">全站第 ${qp.overall_rank}/${qp.overall_total} 單</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold">目前總順位：第 ${qp.overall_rank} / ${qp.overall_total} 單</span>
             `;
           } else if (rec.cloudSynced === true && rec._queueLoading) {
-            rankPills = `<span class="px-2 py-0.5 rounded-full bg-ivory-200 text-ink-600 text-[11px]">即時排位更新中…</span>`;
+            rankPills = `<span class="px-2 py-0.5 rounded-full bg-ivory-200 text-ink-600 text-[11px]">即時順位更新中…</span>`;
           }
           const retryBtn = rec.cloudSynced === true
             ? ''
@@ -3893,7 +3774,7 @@
               ]);
               saveReservations();
               renderHistory();
-              showToast(`編號 ${rec.code} 已補傳至雲端並更新排位！`);
+              showToast(`編號 ${rec.code} 已補傳至雲端並更新順位！`);
             } else {
               btn.disabled = false;
               btn.textContent = '補傳雲端';
@@ -4117,31 +3998,12 @@
           syncCartFromLetters();
         });
 
-        // Tabs & History Search & CSV Export & Queue Preview Controls
+        // Tabs & History Search & CSV Export & Queue Refresh Controls
         document.getElementById('tab-studio-btn').addEventListener('click', () => switchTab('studio'));
         document.getElementById('tab-history-btn').addEventListener('click', () => switchTab('history'));
         document.getElementById('back-to-studio-btn').addEventListener('click', () => switchTab('studio'));
         document.getElementById('history-search-input').addEventListener('input', renderHistory);
 
-        const resDateSelect = document.getElementById('res-date');
-        if (resDateSelect) {
-          resDateSelect.addEventListener('change', renderPickupQueuePreview);
-        }
-        const pickupQueuePreviewEl = document.getElementById('pickup-queue-preview');
-        if (pickupQueuePreviewEl) {
-          pickupQueuePreviewEl.addEventListener('click', (e) => {
-            const btn = e.target.closest('[data-switch-pickup-date]');
-            if (!btn || !resDateSelect) return;
-            const targetDate = btn.getAttribute('data-switch-pickup-date');
-            if (!targetDate) return;
-            const targetOpt = Array.from(resDateSelect.options).find(o => o.value === targetDate && !o.disabled);
-            if (!targetOpt) return;
-            resDateSelect.value = targetDate;
-            renderPickupQueuePreview();
-            const label = targetOpt.getAttribute('data-base-label') || targetDate;
-            showToast(`已切換預計取貨日為：${label}`);
-          });
-        }
         const refreshHistoryBtn = document.getElementById('refresh-history-rank-btn');
         if (refreshHistoryBtn) {
           refreshHistoryBtn.addEventListener('click', async () => {
@@ -4259,12 +4121,10 @@
           itemsHtml.push('贈：隨機聖誕主題小防蚊磚（隨機加贈）');
 
           const qs = state.queueStats;
-          const dayCnt = qs && qs.by_date ? Number(qs.by_date[pickupDate] || 0) : null;
-          const estRank = dayCnt !== null ? dayCnt + 1 : null;
-          const dailyLimit = Number((qs && qs.daily_guarantee_limit) || SITE_CONFIG.SCHEDULE.dailyGuaranteeLimit || 10);
-          const queueEstimateRow = estRank !== null
-            ? `<div class="flex justify-between gap-3 items-start"><span class="text-ink-400 shrink-0">當日排位預估</span><span class="font-semibold text-right break-words min-w-0 ${estRank <= dailyLimit ? 'text-emerald-800' : 'text-berry-700'}">${estRank <= dailyLimit ? `預計排第 ${estRank} 順位（保底前 ${dailyLimit} 單內 · 保證準時）` : `預計排第 ${estRank} 順位（超每日 ${dailyLimit} 單 · 恕不保證準時完成）`}</span></div>`
-            : `<div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">交付說明</span><span class="font-medium text-amber-800 text-right break-words min-w-0">每日保證交付前 ${dailyLimit} 單，第 ${dailyLimit + 1} 單起恕不保證準時</span></div>`;
+          const totalActive = qs && typeof qs.total_active === 'number' ? qs.total_active : null;
+          const queueEstimateRow = totalActive !== null
+            ? `<div class="flex justify-between gap-3 items-start"><span class="text-ink-400 shrink-0">目前總順位預估</span><span class="font-semibold text-right break-words min-w-0 text-amber-800">目前全站已累計 ${totalActive} 單，送出後預計排第 ${totalActive + 1} 順位（因訂單過多，恕不保證準時交付）</span></div>`
+            : `<div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">交付提醒</span><span class="font-medium text-amber-800 text-right break-words min-w-0">因訂單數量過多，恕不保證能準時交付</span></div>`;
 
           document.getElementById('confirm-order-summary').innerHTML = `
             <div class="flex justify-between gap-3"><span class="text-ink-400 shrink-0">取貨日期</span><span class="font-semibold text-pine-900 text-right break-words min-w-0">${escapeHtml(pickupDate)}</span></div>
@@ -4357,8 +4217,8 @@
           btn.textContent = origBtnText;
           openTicketModal(record, { skipQueueFetch: true });
           launchConfetti();
-          const submittedRank = record.queuePosition && record.queuePosition.found && record.queuePosition.day_rank
-            ? `（當日第 ${record.queuePosition.day_rank} 順位）`
+          const submittedRank = record.queuePosition && record.queuePosition.found && record.queuePosition.overall_rank
+            ? `（目前總順位第 ${record.queuePosition.overall_rank}/${record.queuePosition.overall_total} 單）`
             : '';
           showToast(record.cloudSynced
             ? `預約成功！已同步雲端，取貨編號 ${code}${submittedRank}`
@@ -5162,7 +5022,6 @@
         renderLetters();
         renderHistory();
         updateQueueGlobalIndicators();
-        renderPickupQueuePreview();
         fetchPublicQueueStats();
         setInterval(() => fetchPublicQueueStats(), 60000);
         initQaBoard();
