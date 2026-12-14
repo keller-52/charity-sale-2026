@@ -911,10 +911,49 @@
         });
       }
 
+      function computeAdminQueueRankMap(orders) {
+        const active = (Array.isArray(orders) ? orders : [])
+          .filter(o => o && o.status !== 'cancelled')
+          .slice()
+          .sort((a, b) => {
+            const ta = new Date(a.created_at || 0).getTime();
+            const tb = new Date(b.created_at || 0).getTime();
+            if (ta !== tb) return ta - tb;
+            const ca = String(a.created_at || '');
+            const cb = String(b.created_at || '');
+            if (ca !== cb) return ca < cb ? -1 : 1;
+            const na = Number(a.id), nb = Number(b.id);
+            if (Number.isFinite(na) && Number.isFinite(nb) && String(a.id).trim() !== '') return na - nb;
+            const sa = String(a.id || ''), sb = String(b.id || '');
+            return sa < sb ? -1 : sa > sb ? 1 : 0;
+          });
+        const dayCounters = {};
+        const dayTotals = {};
+        active.forEach(o => {
+          const d = String(o.pickup_date || '');
+          dayTotals[d] = (dayTotals[d] || 0) + 1;
+        });
+        const map = {};
+        active.forEach((o, idx) => {
+          const d = String(o.pickup_date || '');
+          dayCounters[d] = (dayCounters[d] || 0) + 1;
+          const dayRank = dayCounters[d];
+          map[o.id] = {
+            dayRank,
+            dayTotal: dayTotals[d],
+            overallRank: idx + 1,
+            overallTotal: active.length,
+            guaranteed: dayRank <= 10
+          };
+        });
+        return map;
+      }
+
       function renderOrders() {
         const filtered = getFilteredOrders();
+        const rankMap = computeAdminQueueRankMap(adminState.orders);
         document.getElementById('order-list-summary').textContent =
-          `顯示 ${filtered.length} 筆預約（雲端共 ${adminState.orders.length} 筆）`;
+          `顯示 ${filtered.length} 筆預約（有效 ${Object.keys(rankMap).length} 單 / 雲端共 ${adminState.orders.length} 筆）`;
 
         const container = document.getElementById('orders-container');
         if (filtered.length === 0) {
@@ -930,6 +969,12 @@
         container.innerHTML = filtered.map(row => {
           const st = STATUS_META[row.status] || STATUS_META.pending;
           const fin = FINISH_META[row.tile_finish] || FINISH_META.cream;
+          const rankInfo = rankMap[row.id];
+          const rankHtml = row.status === 'cancelled'
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-500 text-[11px] font-medium">已取消（不計入排位）</span>`
+            : (rankInfo
+                ? `<span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${rankInfo.guaranteed ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-800'}">當日 #${rankInfo.dayRank}（${rankInfo.guaranteed ? '保底前10單' : '超出保底·不保準時'}）· 全站 #${rankInfo.overallRank}</span>`
+                : '');
           const letters = extractOrderLetters(row);
           const blindboxQty = getOrderBlindboxQty(row);
           const threadingSummary = getOrderThreadingSummary(row);
@@ -967,6 +1012,7 @@
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="font-mono text-base font-bold text-pine-900">${escapeHtml(row.code)}</span>
                     <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${st.cls}">${st.label}</span>
+                    ${rankHtml}
                     <span class="px-2.5 py-0.5 rounded-full bg-ivory-200 text-pine-900 text-xs font-medium">${escapeHtml(formatOwner(row))}</span>
                     ${row.contact ? `<span class="px-2.5 py-0.5 rounded-full bg-ivory-100 border border-ivory-300 text-ink-600 text-[11px]">聯絡：${escapeHtml(row.contact)}</span>` : ''}
                   </div>
