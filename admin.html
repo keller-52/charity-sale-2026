@@ -282,6 +282,14 @@
         </div>
       </div>
 
+      <!-- Postponement Reminder Banner -->
+      <div class="rounded-2xl bg-amber-50 border border-amber-300/90 px-4 py-3 text-xs text-amber-950 leading-relaxed flex flex-wrap items-center justify-between gap-2 no-print">
+        <div>
+          <strong class="text-berry-700">📦 原料補貨統一延期提醒：</strong>
+          因原料不足、新進原料需至週五（12/18）完成製作，前台已公告全部訂單統一延期至 <strong>2026-12-18（週五）</strong> 取貨；資料庫仍完整保留同學原始所選取貨日期紀錄供備料核對。
+        </div>
+      </div>
+
       <!-- KPI Summary Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print-break-avoid">
         <div class="rounded-2xl bg-ivory-50 border border-ivory-300 p-5 shadow-card print-flat">
@@ -1006,7 +1014,7 @@
                   </div>
 
                   <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-600">
-                    <span>取貨日期：<strong class="text-pine-900">${escapeHtml(row.pickup_date)}</strong></span>
+                    <span>取貨日期：<strong class="text-pine-900">${escapeHtml(row.pickup_date)}</strong>${row.status !== 'cancelled' && !String(row.pickup_date || '').startsWith('2026-12-18') ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold">→ 統一延期至 12/18 週五</span>' : ''}</span>
                     <span>下單時間：${escapeHtml(formatTime(row.created_at))}</span>
                   </div>
 
